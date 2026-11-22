@@ -6,11 +6,11 @@ Research and pitch materials for starting a Sunday certified farmers' market aro
 
 | File | What it is | Who it's for |
 |---|---|---|
-| [`reports/01_Market_Analysis_Report.pdf`](reports/01_Market_Analysis_Report.pdf) | Findings, existing Sunday markets, where the gap is, recommendation, value proposition, permits, next steps (11 pages) | Our team, the farmer partner |
-| [`reports/02_Site_and_Contact_Directory.pdf`](reports/02_Site_and_Contact_Directory.pdf) | All 61 candidate sites with owner, manager, contact, phone, email, concerns and sources (36 pages) | Our team, for outreach |
+| [`reports/01_Market_Analysis_Report.pdf`](reports/01_Market_Analysis_Report.pdf) | Findings, existing Sunday markets, where the gap is, recommendation, value proposition, permits, next steps (12 pages) | Our team, the farmer partner |
+| [`reports/02_Site_and_Contact_Directory.pdf`](reports/02_Site_and_Contact_Directory.pdf) | All 124 candidate sites (61 from round 1, 63 added in round 2 covering Daly City, the coast and more of the north and mid county) with owner, manager, contact, phone, email, concerns and sources (70 pages) | Our team, for outreach |
 | [`decks/01_Farmer_Partner_Pitch.pptx`](decks/01_Farmer_Partner_Pitch.pptx) ([PDF](decks/01_Farmer_Partner_Pitch.pdf)) | 11-slide pitch to the farmer partner | Farmer partner meeting |
 | [`decks/02_Landlord_Pitch.pptx`](decks/02_Landlord_Pitch.pptx) ([PDF](decks/02_Landlord_Pitch.pdf)) | 6-slide proposal for property owners. Fill in `[Property name]` and the rent terms before sending | Site owners and managers |
-| [`data/Sunday_Market_Sites_Contacts.xlsx`](data/Sunday_Market_Sites_Contacts.xlsx) | Call tracker: all 61 sites, plus Status, Date contacted and Notes columns | Our team |
+| [`data/Sunday_Market_Sites_Contacts.xlsx`](data/Sunday_Market_Sites_Contacts.xlsx) | Call tracker: all 124 sites, plus Status, Date contacted and Notes columns | Our team |
 | [`web/Peninsula_Sunday_Market_Study.html`](web/Peninsula_Sunday_Market_Study.html) | Interactive version with a searchable site directory. Open it in a browser. | Anyone |
 
 ## Key findings
