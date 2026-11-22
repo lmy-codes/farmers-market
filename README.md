@@ -1,0 +1,55 @@
+# Peninsula Sunday Market Study
+
+Research and pitch materials for starting a Sunday certified farmers' market around San Mateo, CA. The plan: our team finds the site and runs the market, and a certified-producer partner holds the market certificate and brings the farmers. Research date: **Nov 22, 2026**.
+
+## Start here
+
+| File | What it is | Who it's for |
+|---|---|---|
+| [`reports/01_Market_Analysis_Report.pdf`](reports/01_Market_Analysis_Report.pdf) | Findings, existing Sunday markets, where the gap is, recommendation, value proposition, permits, next steps (11 pages) | Our team, the farmer partner |
+| [`reports/02_Site_and_Contact_Directory.pdf`](reports/02_Site_and_Contact_Directory.pdf) | All 61 candidate sites with owner, manager, contact, phone, email, concerns and sources (36 pages) | Our team, for outreach |
+| [`decks/01_Farmer_Partner_Pitch.pptx`](decks/01_Farmer_Partner_Pitch.pptx) ([PDF](decks/01_Farmer_Partner_Pitch.pdf)) | 11-slide pitch to the farmer partner | Farmer partner meeting |
+| [`decks/02_Landlord_Pitch.pptx`](decks/02_Landlord_Pitch.pptx) ([PDF](decks/02_Landlord_Pitch.pdf)) | 6-slide proposal for property owners. Fill in `[Property name]` and the rent terms before sending | Site owners and managers |
+| [`data/Sunday_Market_Sites_Contacts.xlsx`](data/Sunday_Market_Sites_Contacts.xlsx) | Call tracker: all 61 sites, plus Status, Date contacted and Notes columns | Our team |
+| [`web/Peninsula_Sunday_Market_Study.html`](web/Peninsula_Sunday_Market_Study.html) | Interactive version with a searchable site directory. Open it in a browser. | Anyone |
+
+## Key findings
+
+1. **Four Sunday markets already run near San Mateo:** Burlingame, Belmont, San Carlos and Menlo Park, all 9am–1pm and year-round.
+2. **The City of San Mateo itself has no Sunday market right now.** Downtown tried one in July 2025, and it moved to Thursdays by spring 2026. Bay Meadows ran one in 2018–19, and it also ended.
+3. **Real gaps:**
+   - east and south San Mateo
+   - Foster City
+   - Redwood City and Redwood Shores
+   - the north county: South SF, San Bruno and Millbrae
+4. **Only a certified producer, a nonprofit or a government agency may operate a certified farmers' market** (3 CCR § 1392.2(a)). The farmer partner's certificate is what makes the deal legal.
+
+## Folder layout
+
+```
+reports/   PDF reports (analysis + site directory)
+decks/     Slide decks (.pptx) with PDF exports
+data/      sites.json / sites.csv / call-tracker .xlsx
+research/  Full research notes with source URLs, one per research area
+web/       Interactive HTML version of the report
+build/     Scripts that regenerate the PDFs and decks from data/sites.json
+```
+
+## Rebuilding
+
+Edit `data/sites.json`, then:
+
+```bash
+python3 build/make_pdfs.py && node build/render_pdfs.js   # needs Playwright + Chromium
+node build/make_decks.js                                   # needs pptxgenjs, react, react-dom, react-icons, sharp
+```
+
+## Caveats
+
+Every fact comes from a page cited in `research/` or in each site's `sources`. Still unverified:
+- the county certification fee and the current Environmental Health fee
+- why the downtown and Bay Meadows Sunday markets ended
+- several property owners
+- most lot sizes
+
+Distances are straight-line estimates, not drive times. Stall-revenue figures are our own arithmetic from published fee schedules. Confirm the deal structure with a lawyer and the San Mateo County Agricultural Commissioner.

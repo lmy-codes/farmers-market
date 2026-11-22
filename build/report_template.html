@@ -1,0 +1,325 @@
+<title>Peninsula Sunday Market Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (~72ch) for analysis, widening to a full-bleed directory for the 61 sites. Market-stall signage feel: condensed bold heads, tag-like chips. */
+:root{
+  --bg:#F5F7F2; --surface:#FFFFFF; --ink:#18241C; --muted:#5A6B5F; --line:#D9E1D6;
+  --leaf:#2E6B3B; --leaf-soft:#E2EEE1; --marigold:#C98A0E; --marigold-soft:#FBEFD2;
+  --tomato:#B5432F; --tomato-soft:#F7E1DC; --sky:#2F5E86; --sky-soft:#E1EBF4;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111813; --surface:#18211B; --ink:#E6EEE6; --muted:#9DB0A2; --line:#2B382F;
+  --leaf:#7CC48A; --leaf-soft:#1E3324; --marigold:#E8B54A; --marigold-soft:#352A12;
+  --tomato:#EE8A75; --tomato-soft:#3A201B; --sky:#86B6DE; --sky-soft:#1A2A38; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111813; --surface:#18211B; --ink:#E6EEE6; --muted:#9DB0A2; --line:#2B382F;
+  --leaf:#7CC48A; --leaf-soft:#1E3324; --marigold:#E8B54A; --marigold-soft:#352A12;
+  --tomato:#EE8A75; --tomato-soft:#3A201B; --sky:#86B6DE; --sky-soft:#1A2A38; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+a{color:var(--leaf);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto}
+.col{max-width:760px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;font-stretch:85%;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;font-stretch:90%}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header.top{padding-block:48px 28px;border-bottom:2px solid var(--ink);display:grid;gap:14px}
+.lede{font-size:1.15rem;color:var(--ink);max-width:720px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;color:var(--muted)}
+section{padding-block:44px 8px;display:grid;gap:18px}
+section > .head{display:grid;gap:6px}
+.stack{display:grid;gap:12px}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.finding{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start}
+.finding .k{font-family:var(--f-display);font-size:1.6rem;font-weight:800;font-stretch:85%;line-height:1}
+.finding.warn .k{color:var(--tomato)} .finding.good .k{color:var(--leaf)} .finding.key .k{color:var(--marigold)}
+.callout{border-left:4px solid var(--tomato);background:var(--tomato-soft);padding:14px 16px;border-radius:0 6px 6px 0}
+.callout.ok{border-color:var(--leaf);background:var(--leaf-soft)}
+.callout.gold{border-color:var(--marigold);background:var(--marigold-soft)}
+/* corridor strip */
+.corridor{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(62px,1fr));min-width:930px;position:relative}
+.strip::before{content:"";position:absolute;left:0;right:0;top:27px;height:3px;background:var(--line)}
+.stop{display:grid;justify-items:center;gap:6px;text-align:center;position:relative;padding-inline:2px}
+.dot{width:20px;height:20px;border-radius:50%;margin-top:18px;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--line);background:var(--bg)}
+.dot.sun{background:var(--leaf);box-shadow:0 0 0 2px var(--leaf)}
+.dot.gap{background:var(--marigold);box-shadow:0 0 0 2px var(--marigold)}
+.dot.moved{background:var(--bg);box-shadow:0 0 0 2px var(--tomato)}
+.stop .nm{font-size:.78rem;font-weight:600;line-height:1.2}
+.stop .sub{font-size:.68rem;color:var(--muted);line-height:1.25}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.panel ul,.col ul,.col ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:3px;font-weight:500;white-space:nowrap}
+.t1{background:var(--marigold-soft);color:var(--marigold);border:1px solid var(--marigold)}
+.t2{background:var(--leaf-soft);color:var(--leaf);border:1px solid transparent}
+.t3{background:var(--tomato-soft);color:var(--tomato);border:1px solid transparent}
+.pitch{background:var(--ink);color:var(--bg);border-radius:6px;padding:24px;display:grid;gap:12px}
+.pitch p{font-size:1.08rem;max-width:68ch}
+.pitch .eyebrow{color:var(--bg);opacity:.7}
+.template{font-family:var(--f-mono);font-size:.82rem;white-space:pre-wrap;background:var(--surface);border:1px dashed var(--line);border-radius:6px;padding:16px;overflow-x:auto}
+.btn{font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;padding:4px 10px;cursor:pointer}
+.btn:hover{border-color:var(--leaf)}
+/* directory */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.controls input,.controls select{font:inherit;font-size:.9rem;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);min-width:0}
+.controls input{flex:1 1 220px}
+.count{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.site{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.site.tier1{border-color:var(--marigold)}
+.site .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.site .num{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.site h3{font-size:1.05rem}
+.site .addr{font-size:.82rem;color:var(--muted)}
+.site .why{font-size:.88rem;font-weight:500}
+dl.contact{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:.84rem;background:var(--bg);border-radius:4px;padding:10px}
+dl.contact dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;color:var(--muted);padding-top:2px}
+dl.contact dd{margin:0;overflow-wrap:anywhere;user-select:text}
+details{font-size:.84rem}
+details summary{cursor:pointer;color:var(--leaf);font-weight:500}
+details .body{display:grid;gap:8px;padding-top:8px}
+details .lbl{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;color:var(--muted)}
+.srcs{display:grid;gap:3px;overflow-wrap:anywhere;font-size:.78rem}
+.small{font-size:.85rem;color:var(--muted)}
+footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-size:.82rem;color:var(--muted);display:grid;gap:8px}
+@media (prefers-reduced-motion:no-preference){.site{transition:border-color .15s}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Market &amp; site analysis · San Mateo County, CA · Researched Nov 22, 2026</div>
+  <h1>Peninsula Sunday Market Study</h1>
+  <p class="lede">Where a new Sunday certified farmers’ market around San Mateo can work, the 61 sites we could approach, who to call at each one, and the pitch to the farmer partner. Every fact links to its source. Anything we couldn’t confirm is marked unverified.</p>
+  <div class="meta-row"><span>61 sites · 13 priority</span><span>12 cities</span><span>4 existing Sunday markets in the corridor</span></div>
+</header>
+
+<section>
+  <div class="head"><div class="eyebrow">Bottom line</div><h2>The opening is real, but smaller and more specific than we assumed</h2></div>
+  <div class="findings">
+    <div class="finding warn"><div class="k">4 markets</div><p><strong>Sunday markets already run between Burlingame and Menlo Park:</strong> Burlingame, Belmont, San Carlos and Menlo Park, all 9am–1pm, year-round. “There’s no Sunday market near San Mateo” is not accurate, and the farmer will know that.</p></div>
+    <div class="finding key"><div class="k">0 in San Mateo</div><p><strong>The City of San Mateo (pop. 103,006) has no Sunday market right now.</strong> One opened downtown in July 2025 and moved to Thursdays by spring 2026. We need to find out why before we commit.</p></div>
+    <div class="finding good"><div class="k">Real gaps</div><p><strong>No Sunday market:</strong> east and south San Mateo (Hillsdale, Bay Meadows, the fairgrounds), Foster City, Redwood City and Redwood Shores, and the whole north county (South SF, San Bruno, Millbrae).</p></div>
+    <div class="finding key"><div class="k">The farmer is key</div><p><strong>California only lets a certified producer, a nonprofit or a government agency operate a certified market.</strong> A for-profit company can’t hold the certificate, so the farmer’s certificate is what the whole deal rests on.</p></div>
+  </div>
+  <div class="callout col"><strong>About Cupertino.</strong> The Cupertino Sunday market is at De Anza College. PCFMA has run it since August 2024, when it took over from West Coast Farmers Market Association (WCFMA). WCFMA’s founder said at the time that about 50 vendors would need a new home (<a href="https://sanjosespotlight.com/popular-cupertino-de-anza-community-college-farmers-market-up-for-grabs-a-second-time/" target="_blank" rel="noopener">San José Spotlight</a>). That displacement may be what your farmer is seeing. We found no source showing farmers go to Cupertino <em>because</em> San Mateo has no Sunday market.</div>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">Competitive landscape</div><h2>Sunday markets along the Peninsula, north to south</h2></div>
+  <div class="corridor" role="figure" aria-label="Sunday market coverage by city along the Peninsula">
+    <div class="strip" id="strip"></div>
+    <div class="legend"><span><i style="background:var(--leaf)"></i>Sunday market running</span><span><i style="background:var(--marigold)"></i>No Sunday market (opening)</span><span><i style="background:var(--bg);box-shadow:0 0 0 2px var(--tomato)"></i>Sunday market tried, moved to Thursday</span><span><i style="background:var(--bg);box-shadow:0 0 0 2px var(--line)"></i>Covered from next door</span></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Sunday market</th><th>Where</th><th>Hours</th><th>Operator</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Burlingame Fresh Market</td><td>Park Rd at Burlingame Ave</td><td class="num">9–1</td><td>Burlingame Chamber of Commerce, (650) 344-1735</td><td>About 1.6 mi from downtown San Mateo</td></tr>
+      <tr><td>Belmont</td><td>Caltrain lot, 1201 El Camino Real</td><td class="num">9–1</td><td>PCFMA</td><td>About 21 vendors listed. Shows a Caltrain lot can host a market.</td></tr>
+      <tr><td>San Carlos</td><td>600 block of Laurel St</td><td class="num">9–1</td><td>Urban Village (UVFM)</td><td>Moved from Thursday nights to Sunday around 2022</td></tr>
+      <tr><td>Menlo Park</td><td>Chestnut St lot</td><td class="num">9–1</td><td>Lions Club (older sources; current operator unverified)</td><td></td></tr>
+      <tr><td>Palo Alto, California Ave</td><td>Cal Ave near El Camino</td><td class="num">9–1</td><td>UVFM</td><td></td></tr>
+      <tr><td>Mountain View</td><td>Caltrain lot, 600 W Evelyn</td><td class="num">9–1</td><td>CA Farmers’ Markets Assn.</td><td></td></tr>
+      <tr><td>Cupertino, De Anza College</td><td>21250 Stevens Creek Blvd</td><td class="num">9–1</td><td>PCFMA (since Aug 2024)</td><td>About 47 vendors, about 7,000 visitors a week (2024)</td></tr>
+      <tr><td>Stonestown, SF</td><td>501 Buckingham Way</td><td class="num">9–1</td><td>Agricultural Institute of Marin</td><td>70+ vendors. Serves Daly City.</td></tr>
+      <tr><td><s>Downtown San Mateo</s></td><td>222 E 4th Ave (former Draeger’s lot)</td><td class="num">—</td><td>WCFMA</td><td>Sundays July 2025, then Thursdays 3–7pm from spring 2026. The lot is slated for redevelopment. The county’s list still shows it as a Sunday market, which is out of date.</td></tr>
+      <tr><td><s>Bay Meadows, San Mateo</s></td><td>Delaware St &amp; E 31st Ave</td><td class="num">—</td><td>Not identified</td><td>Ran on Sundays in 2018–19, then ended. Reason unknown.</td></tr>
+    </tbody></table></div>
+  <p class="small">Sources: <a href="https://www.smcgov.org/agwm/find-certified-farmers-market" target="_blank" rel="noopener">San Mateo County certified market list</a>, <a href="https://www.pcfma.org/visit" target="_blank" rel="noopener">PCFMA</a>, <a href="https://www.uvfm.org/" target="_blank" rel="noopener">UVFM</a>, <a href="https://dsma.org/newsletters/may-2026-community-newsletter/" target="_blank" rel="noopener">DSMA May 2026 newsletter</a>, <a href="https://baymeadows.com/2019/04/03/theres-a-new-farmers-market-in-town-at-bay-meadows/" target="_blank" rel="noopener">Bay Meadows 2019</a>. Weekday markets in the area (for example CSM on Saturdays with about 100 vendors, and Foster City on Saturdays) are in the full research notes.</p>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">Recommendation</div><h2>Run two tracks and lead with the Event Center</h2></div>
+  <div class="two">
+    <div class="panel"><span class="chip t1">Track A · Fill the San Mateo gap</span><h3>East and south San Mateo, Foster City</h3>
+      <p>This is the largest and wealthiest customer base: San Mateo’s median household income is $152,669 and the county’s is $158,855. Downtown markets have tight parking, and big lots here could offer what they can’t: room for 60+ stalls and free parking. That advantage is our hypothesis, not a proven fact.</p>
+      <ul><li><strong>San Mateo County Event Center.</strong> 3,687 spaces, and its own website lists farmers markets as a use.</li><li>Hillsdale Caltrain lots, Bay Meadows, Bridgepointe, and Leo J. Ryan Park in Foster City</li></ul>
+      <p class="small"><strong>Risk:</strong> this track draws on the same Sunday farmers and shoppers as Burlingame, Belmont and San Carlos (2–4 mi away), and the downtown Sunday attempt didn’t last.</p></div>
+    <div class="panel"><span class="chip t1">Track B · Take the north county</span><h3>South San Francisco, San Bruno, Millbrae</h3>
+      <p>These cities have no Sunday market. The nearest ones are Burlingame (5–6 mi) and Stonestown in SF. Daly City (101,418 people) is only partly served, by Stonestown.</p>
+      <ul><li><strong>Skyline College.</strong> The college says its lots are rentable and has a named events contact.</li><li>Orange Memorial Park (city-owned), the Oyster Point campus, and Tanforan (only until redevelopment)</li></ul>
+      <p class="small"><strong>Risk:</strong> smaller and less affluent market, Skyline is a hilltop site with little drive-by traffic, and Tanforan is only a temporary option.</p></div>
+  </div>
+  <div class="callout gold col"><strong>Do these two things before signing anything.</strong> (1) Ask WCFMA, the operator of the downtown San Mateo Sunday market, why it moved to Thursday, and ask Bay Meadows why its 2018–19 Sunday market ended. (2) Ask your farmer partner how many farms in his network have a free Sunday or a second crew. The landscape research found that farms like Medina Berry already sell at both Cupertino and Belmont on the same Sunday. What limits us is how many farmers are available, not where they currently sell.</div>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">The deal</div><h2>Value proposition to the farmer partner</h2>
+  <p class="col">He provides the certificate, the paperwork and the industry knowledge. If he thinks we just “found a parking lot,” we lose him. Here is what we bring, with the work that sits behind each item.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>What we deliver</th><th>What it saves him</th><th>Proof we can show today</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Site pipeline and landlord deals</strong></td><td>Months of cold calls to find a lot whose owner will say yes, plus negotiating rent, Sunday access, blackout dates and insurance terms.</td><td>61 researched sites, 13 priority, each with its owner/manager and contact. Caltrain and the Event Center already list farmers markets as allowed uses.</td></tr>
+      <tr><td><strong>Every permit except his certificate</strong></td><td>The county needs a property-owner authorization letter and proof of zoning before it certifies a market. We get both, plus the city special-event or temporary-use permit (90 days’ notice in San Mateo), the Environmental Health market permit, and the site map.</td><td>We’ve mapped the permit office, fees and lead time for each of 12 cities (see the contacts section below).</td></tr>
+      <tr><td><strong>Market-day operations</strong></td><td>Setup and teardown, stall layout, traffic and parking, toilets within 200 ft of booths (a county rule), trash and greywater, vendor check-in and fee collection.</td><td>Our team on site every Sunday, so he can sell instead of manage.</td></tr>
+      <tr><td><strong>Customers</strong></td><td>A market dies when shoppers don’t come and vendors stop making money. That is why the Redwood City Tuesday market closed in 2013.</td><td>Local marketing to San Mateo’s 103k residents, nearby office campuses and neighborhood groups, and a customer email list we own.</td></tr>
+      <tr><td><strong>Vendor recruiting support</strong></td><td>Filling non-farm stalls (prepared food, bakeries, food trucks), which pay $65–$130 a day compared with about $55 for farmers.</td><td>A starting list of farms already selling at Sunday markets (De Anza, Belmont) and the roughly 50 vendors WCFMA moved in 2024.</td></tr>
+      <tr><td><strong>Compliance admin</strong></td><td>Quarterly CDFA participation reports and the $2 per vendor per day state fee, the insurance certificates landlords require, and keeping records.</td><td>We prepare the reports and he signs them as operator.</td></tr>
+    </tbody></table></div>
+  <div class="two">
+    <div class="panel"><h3>What he brings</h3><ul><li>A current Certified Producer Certificate, so he can legally be the market operator (3 CCR § 1392.2(a))</li><li>Market rules, which state law requires (admission, removal, appeals)</li><li>His relationships with farmers and his credibility with them</li><li>His knowledge of product mix and certification</li></ul></div>
+    <div class="panel"><h3>Ways to structure the deal</h3><ul><li><strong>A. He is the operator of record</strong> and our company runs the market under contract. The regulations allow a market manager “empowered by the market operator” (§ 1392.2(q)). We’d be paid a management fee or a share of stall revenue.</li><li><strong>B. We form a nonprofit</strong> to operate the market. This is slower, and he becomes a partner rather than the operator.</li><li><strong>C. We sublease the site</strong> to an existing operator and only collect rent. This is the least upside.</li></ul><p class="small">Before choosing A, confirm with a lawyer and the Agricultural Commissioner how the fees can be split. That point is unverified.</p></div>
+  </div>
+  <div class="pitch">
+    <div class="eyebrow">The pitch, in about 60 seconds</div>
+    <p>“The Peninsula already has four Sunday markets, and they’re all downtown with tight parking. The City of San Mateo, with 100,000 people and a median household income over $150,000, has none. The downtown one moved to Thursdays this year. We’ve researched 61 sites from South San Francisco to Menlo Park and found who controls each one. The Event Center lists farmers markets as a use and has 3,700 parking spaces. Caltrain lists farmers markets as an allowed use for its lots.</p>
+    <p>You bring the certificate and the farmers. We bring the site, the landlord deal, every city and county permit, the Sunday crew and the customers. You sell; we run the market. Let’s choose two sites together this month and file permits so we can open in spring.”</p>
+  </div>
+  <div class="two">
+    <div class="panel"><h3>Questions he will ask</h3>
+      <p><strong>“Belmont and Burlingame are right there.”</strong> We’re leading with sites 3+ miles from them that have big lots and free parking, and we have a north-county option with no competition at all.</p>
+      <p><strong>“The downtown San Mateo Sunday market didn’t last.”</strong> We’ll know why before we sign. That site was a small downtown lot about to be redeveloped. Ours aren’t.</p>
+      <p><strong>“My certificate is on the line.”</strong> We carry the landlord’s required insurance ($1–2M liability naming the owner or city), run the county checklist and prepare every report for his signature.</p></div>
+    <div class="panel"><h3>What a Sunday could bring in (stall fees only)</h3>
+      <div class="tbl"><table><thead><tr><th>Stalls</th><th>Per Sunday at ~$55</th><th>Per year (50 Sundays)</th></tr></thead><tbody>
+        <tr><td class="num">25</td><td class="num">$1,375</td><td class="num">$68,750</td></tr>
+        <tr><td class="num">40</td><td class="num">$2,200</td><td class="num">$110,000</td></tr>
+        <tr><td class="num">60</td><td class="num">$3,300</td><td class="num">$165,000</td></tr></tbody></table></div>
+      <p class="small">These are our own calculations from published farmer rates: PCFMA $44–$60 in summer, UVFM $55, AIM $60–$65, all per 10×10 stall per day. Prepared-food stalls pay more. Before profit, take out site rent, toilets, insurance, permits and staff. For scale, De Anza’s police and cleaning reportedly cost about $1,100 a week.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">Landlord outreach</div><h2>What the property owner gets, and a first email</h2></div>
+  <div class="two">
+    <div class="panel"><h3>Why a landlord says yes</h3><ul><li>Rent from a lot that sits empty on Sunday mornings</li><li>Weekly foot traffic for retail tenants, and activity on campuses trying to lease space</li><li>Liability insurance naming the owner as additional insured; markets in this area typically carry $1–2M</li><li>We clean the lot every Sunday and are gone by mid-afternoon</li><li>The county asks the owner for one thing: a signed authorization letter</li></ul></div>
+    <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Email template</h3><button class="btn" id="copyTpl" type="button">Copy</button></div>
+<div class="template" id="tpl">Subject: Sunday-morning use of your parking lot for a certified farmers' market
+
+Hi [Name],
+
+We're organizing a weekly certified farmers' market in [city] and think [property] is a strong fit, because the lot is largely unused on Sunday mornings.
+
+What we're proposing:
+- Sundays only, about 7am setup, 9am–1pm market, lot cleared and clean by 3pm
+- About [30–50] 10x10 vendor tents on part of the lot; the rest is for customer parking
+- Run by a certified producer with California certification; county and city permits handled by us
+- Liability insurance naming [owner] as additional insured; rent of [$__] per market day / month
+
+Could we set up a 15-minute call or a short site walk in the next two weeks?
+
+[Your name] · [phone]</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">Site directory · 61 locations</div><h2>Every site, who to call, and what to watch for</h2>
+  <p class="small col">Tier 1 (13 sites): call these first. They are in a Sunday gap, large, or already open to markets. Tier 2 (37): workable. Tier 3 (11): within about 2 miles of an existing Sunday market, or ruled out. Where no named person was published, we list the leasing office or department. Owners marked “unverified” should be checked against San Mateo County Assessor parcel records. The same data is in the call-tracker spreadsheet.</p></div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name, city, contact…" aria-label="Search sites">
+    <select id="tier" aria-label="Tier"><option value="">All tiers</option><option value="1">Tier 1 · call first</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select>
+    <select id="region" aria-label="Region"><option value="">All regions</option><option>San Mateo / Foster City</option><option>North county</option><option>Redwood City / south</option></select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="sites" id="sites"></div>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">Permits</div><h2>County, state and city contacts</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Agency</th><th>What they approve</th><th>Contact</th><th>Lead time / fee</th></tr></thead>
+    <tbody>
+      <tr><td>SM County Agriculture / Weights &amp; Measures</td><td>Certified farmers’ market certificate (valid 12 months)</td><td>Koren J. Widdel, Commissioner · (650) 363-4700 · smateoag@smcgov.org · 728 Heller St, Redwood City</td><td>Apply at least 2 weeks ahead through cfm.cdfa.ca.gov. Needs zoning proof, site map, owner letter. Fee unverified.</td></tr>
+      <tr><td>SM County Environmental Health</td><td>Market coordinator health permit</td><td>Joanne Jarin · EHSpecialEvents@smcgov.org · 650-372-6200</td><td>2 weeks after the Ag certificate. About $976–$1,742/yr on an older fee schedule; fees rose about 15% in 2025 and again in 2026.</td></tr>
+      <tr><td>CDFA, Certified Farmers’ Market program</td><td>State fee and quarterly reports</td><td>cfm@cdfa.ca.gov · 916-900-5030</td><td>$2 per vendor per market day, paid quarterly</td></tr>
+      <tr><td>City of San Mateo</td><td>Special Community Event Permit (names farmers markets)</td><td>Public Works · publicworks@cityofsanmateo.org · 650-522-7300</td><td>90 days ahead. $2M general liability and $1M auto on city property. $31 per vendor license.</td></tr>
+      <tr><td>Foster City</td><td>City land: Special Event Permit. Private lots: Temporary Use Permit</td><td>Parks &amp; Rec Dir. Derek Schweigart, 650-286-3390 · Planning cdd@fostercity.org, 650-286-3225</td><td>Uses longer than 35 days in a row need consent from neighboring owners</td></tr>
+      <tr><td>South San Francisco</td><td>Special Event Permit (Police)</td><td>650-877-8927 · Park rentals: Mike Mulkerrins, FacilityRequests@ssfca.gov, (650) 877-8679</td><td>60 days ahead, $250</td></tr>
+      <tr><td>San Bruno</td><td>Temporary Use Permit</td><td>planning@sanbruno.ca.gov · (650) 616-7074</td><td>60 days ahead, $247–$368</td></tr>
+      <tr><td>Millbrae</td><td>Special Event Application</td><td>recreation@ci.millbrae.ca.us · 650-259-2360</td><td>$628.92 application plus $2,016.86 permit (FY26–27)</td></tr>
+      <tr><td>Redwood City</td><td>Special event permit (Police). Courthouse Square events.</td><td>Lucas Wilder, lwilder@redwoodcity.org · Parks 650-780-7250</td><td>Needs Council approval if for-profit or on city property. $1M/$2M insurance.</td></tr>
+      <tr><td>San Carlos</td><td>Special Event Permit</td><td>(650) 802-4109 · hpacheco@cityofsancarlos.org</td><td>60 days ahead</td></tr>
+      <tr><td>Menlo Park</td><td>Special event permit (Police)</td><td>specialeventpermit@menlopark.gov · 650-330-2223</td><td>6 weeks, about $250</td></tr>
+      <tr><td>Caltrain (JPB) real estate</td><td>Leases of station lots; farmers markets are a listed use</td><td>leasing@caltrain.com · permits: 3pp@samtrans.com</td><td>Leases of 1–10 years, at least $500/month. Uses of 6+ months need corridor review.</td></tr>
+      <tr><td>SM Union High School District</td><td>Use of high school facilities (Hillsdale, Aragon, Mills, Capuchino, Burlingame)</td><td>Kelvin Coggins · kcoggins@smuhsd.org · 650-558-2416</td><td>Ask whether parking lots can be rented</td></tr>
+    </tbody></table></div>
+  <p class="small">Sources: <a href="https://smcgov.org/agwm/how-start-certified-farmers-market-cfm" target="_blank" rel="noopener">County: How to start a CFM</a>, <a href="https://www.cdfa.ca.gov/is/docs/DirectMktg_Adopted_Text.pdf" target="_blank" rel="noopener">CDFA regulations (3 CCR § 1392)</a>, <a href="https://smchealth.org/division/divisions/environmental-health-services/permits-business-services/food-program/certified-farmers-market/" target="_blank" rel="noopener">Environmental Health CFM page</a>, <a href="https://www.cityofsanmateo.org/4801/Special-Community-Events-Permit-Guide-an" target="_blank" rel="noopener">San Mateo event permit guide</a>, <a href="https://www.caltrain.com/about-caltrain/doing-business/real-estate-and-transit-oriented-development" target="_blank" rel="noopener">Caltrain real estate</a>. City sources are linked in each site’s details.</p>
+</section>
+
+<section class="col">
+  <div class="head"><div class="eyebrow">Next 30 days</div><h2>Sequence</h2></div>
+  <ol>
+    <li><strong>Week 1:</strong> Call WCFMA (wcfma.org, Instagram @wcfma, founder Jerry Lami) about the downtown market’s move to Thursday, and Bay Meadows (offices@baymeadows.com) about its 2019 market.</li>
+    <li><strong>Week 1:</strong> Call the Agricultural Commissioner at (650) 363-4700 to confirm structure A, the certificate fee, and how long certification takes.</li>
+    <li><strong>Week 1–2:</strong> Meet the farmer partner and confirm how many Sunday-available farms he can bring, which decides the size of the market.</li>
+    <li><strong>Week 2–3:</strong> Contact the 13 Tier 1 sites, starting with the Event Center (Sharon Lee, (650) 574-3247), leasing@caltrain.com, Skyline College and Bridgepointe.</li>
+    <li><strong>Week 3–4:</strong> Walk the two best sites with the farmer, then get an attorney to review the operator and management agreement.</li>
+    <li><strong>Week 4:</strong> File the city permit. San Mateo’s 90-day notice means spring 2027 is the earliest realistic opening.</li>
+  </ol>
+</section>
+
+<footer>
+  <p><strong>Not yet verified:</strong> the county certificate fee and current Environmental Health fee; why the downtown and Bay Meadows Sunday markets ended; WCFMA’s and CAFM’s stall fees; zoning rules for a recurring market on private lots; owners of Borel Square, Laurelwood, Marlin Cove, Edgewater Place, Westborough Square and Carlmont Village; lot sizes for most sites. Distances are straight-line estimates, not drive times.</p>
+  <p>Method: web research of official county, city, operator, school-district and leasing-broker pages, Nov 22, 2026, with addresses checked against OpenStreetMap. Some pages blocked automated access. Details taken from a search-engine summary are marked as such in each site’s sources. No email addresses were guessed.</p>
+</footer>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+(function(){
+  var SITES=JSON.parse(document.getElementById('data').textContent);
+  var strip=[
+    ['Daly City','gap-ish','Stonestown (SF) nearby'],['South SF','gap','No Sunday market'],['San Bruno','gap','No Sunday market'],['Millbrae','gap','Sat only'],
+    ['Burlingame','sun','Sun 9–1'],['San Mateo','moved','Downtown: Sun→Thu 2026'],['Foster City','gap','Sat & Tue only'],['Belmont','sun','Sun 9–1'],
+    ['Redwood Shores','gap','None'],['San Carlos','sun','Sun 9–1'],['Redwood City','gap','Sat Apr–Nov only'],['Menlo Park','sun','Sun 9–1'],
+    ['Palo Alto','sun','Cal Ave Sun 9–1'],['Mountain View','sun','Sun 9–1'],['Cupertino','sun','De Anza Sun 9–1']];
+  var s=document.getElementById('strip');
+  strip.forEach(function(x){var d=document.createElement('div');d.className='stop';
+    var cls=x[1]==='gap-ish'?'':x[1];
+    d.innerHTML='<span class="dot '+cls+'"></span><span class="nm"></span><span class="sub"></span>';
+    d.querySelector('.nm').textContent=x[0];d.querySelector('.sub').textContent=x[2];s.appendChild(d);});
+
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function linkify(t){var e=esc(t);return e.replace(/(https?:\/\/[^\s|;,)]+)/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\/(www\.)?/,'').slice(0,70)+'</a>';});}
+  var tierLabel={1:'Tier 1 · call first',2:'Tier 2',3:'Tier 3'};
+  var box=document.getElementById('sites');
+  SITES.forEach(function(x){
+    var el=document.createElement('article');el.className='site'+(x.tier===1?' tier1':'');
+    var contactName=[x.contact_name,x.contact_title].filter(Boolean).join(', ');
+    var rows=[['Contact',contactName],['Phone',x.phone],['Email',x.email],['Web',x.contact_url],['Owner',x.owner],['Manager',x.manager]]
+      .filter(function(r){return r[1]&&String(r[1]).trim();})
+      .map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[0]==='Web'?linkify(r[1]):esc(r[1]))+'</dd>';}).join('');
+    var srcs=(x.sources||[]).map(function(u){return '<div>'+linkify(u)+'</div>';}).join('');
+    el.innerHTML='<div class="top"><span class="num">#'+x.n+' · '+esc(x.region)+'</span><span class="chip t'+x.tier+'">'+tierLabel[x.tier]+'</span></div>'+
+      '<div><h3>'+esc(x.name)+'</h3><div class="addr">'+esc(x.address)+'</div></div>'+
+      (x.why?'<p class="why">'+esc(x.why)+'</p>':'')+
+      '<dl class="contact">'+rows+'</dl>'+
+      '<details><summary>Size, Sunday fit, concerns, sources</summary><div class="body">'+
+      '<div><div class="lbl">Type · size</div>'+esc(x.site_type)+(x.size?' · '+esc(x.size):'')+'</div>'+
+      '<div><div class="lbl">Sunday fit</div>'+esc(x.sunday_fit)+'</div>'+
+      '<div><div class="lbl">Concerns</div>'+esc(x.concerns)+'</div>'+
+      '<div><div class="lbl">Sources</div><div class="srcs">'+srcs+'</div></div></div></details>';
+    el.dataset.tier=x.tier;el.dataset.region=x.region;
+    el.dataset.text=[x.name,x.address,x.city,x.contact_name,x.manager,x.owner,x.site_type,x.email].join(' ').toLowerCase();
+    box.appendChild(el);
+  });
+  var q=document.getElementById('q'),t=document.getElementById('tier'),r=document.getElementById('region'),c=document.getElementById('count');
+  function apply(){var qq=q.value.trim().toLowerCase(),n=0;
+    Array.prototype.forEach.call(box.children,function(el){var ok=(!t.value||el.dataset.tier===t.value)&&(!r.value||el.dataset.region===r.value)&&(!qq||el.dataset.text.indexOf(qq)>-1);el.hidden=!ok;if(ok)n++;});
+    c.textContent=n+' of '+SITES.length+' sites';}
+  [q,t,r].forEach(function(e){e.addEventListener('input',apply);});apply();
+  document.getElementById('copyTpl').addEventListener('click',function(){var b=this,txt=document.getElementById('tpl').textContent;
+    function sel(){var rg=document.createRange();rg.selectNodeContents(document.getElementById('tpl'));var s=getSelection();s.removeAllRanges();s.addRange(rg);b.textContent='Selected, press Ctrl+C';}
+    try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied';},sel);}catch(e){sel();}});
+})();
+</script>

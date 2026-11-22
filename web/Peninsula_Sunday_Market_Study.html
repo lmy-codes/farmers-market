@@ -1,0 +1,1937 @@
+<title>Peninsula Sunday Market Study</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column (~72ch) for analysis, widening to a full-bleed directory for the 61 sites. Market-stall signage feel: condensed bold heads, tag-like chips. */
+:root{
+  --bg:#F5F7F2; --surface:#FFFFFF; --ink:#18241C; --muted:#5A6B5F; --line:#D9E1D6;
+  --leaf:#2E6B3B; --leaf-soft:#E2EEE1; --marigold:#C98A0E; --marigold-soft:#FBEFD2;
+  --tomato:#B5432F; --tomato-soft:#F7E1DC; --sky:#2F5E86; --sky-soft:#E1EBF4;
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111813; --surface:#18211B; --ink:#E6EEE6; --muted:#9DB0A2; --line:#2B382F;
+  --leaf:#7CC48A; --leaf-soft:#1E3324; --marigold:#E8B54A; --marigold-soft:#352A12;
+  --tomato:#EE8A75; --tomato-soft:#3A201B; --sky:#86B6DE; --sky-soft:#1A2A38; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111813; --surface:#18211B; --ink:#E6EEE6; --muted:#9DB0A2; --line:#2B382F;
+  --leaf:#7CC48A; --leaf-soft:#1E3324; --marigold:#E8B54A; --marigold-soft:#352A12;
+  --tomato:#EE8A75; --tomato-soft:#3A201B; --sky:#86B6DE; --sky-soft:#1A2A38; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+a{color:var(--leaf);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--marigold);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto}
+.col{max-width:760px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;font-stretch:85%;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.4vw,2.1rem);font-weight:800;font-stretch:90%}
+h3{font-size:1.15rem;font-weight:700}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header.top{padding-block:48px 28px;border-bottom:2px solid var(--ink);display:grid;gap:14px}
+.lede{font-size:1.15rem;color:var(--ink);max-width:720px}
+.meta-row{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.85rem;color:var(--muted)}
+section{padding-block:44px 8px;display:grid;gap:18px}
+section > .head{display:grid;gap:6px}
+.stack{display:grid;gap:12px}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.finding{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start}
+.finding .k{font-family:var(--f-display);font-size:1.6rem;font-weight:800;font-stretch:85%;line-height:1}
+.finding.warn .k{color:var(--tomato)} .finding.good .k{color:var(--leaf)} .finding.key .k{color:var(--marigold)}
+.callout{border-left:4px solid var(--tomato);background:var(--tomato-soft);padding:14px 16px;border-radius:0 6px 6px 0}
+.callout.ok{border-color:var(--leaf);background:var(--leaf-soft)}
+.callout.gold{border-color:var(--marigold);background:var(--marigold-soft)}
+/* corridor strip */
+.corridor{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(62px,1fr));min-width:930px;position:relative}
+.strip::before{content:"";position:absolute;left:0;right:0;top:27px;height:3px;background:var(--line)}
+.stop{display:grid;justify-items:center;gap:6px;text-align:center;position:relative;padding-inline:2px}
+.dot{width:20px;height:20px;border-radius:50%;margin-top:18px;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--line);background:var(--bg)}
+.dot.sun{background:var(--leaf);box-shadow:0 0 0 2px var(--leaf)}
+.dot.gap{background:var(--marigold);box-shadow:0 0 0 2px var(--marigold)}
+.dot.moved{background:var(--bg);box-shadow:0 0 0 2px var(--tomato)}
+.stop .nm{font-size:.78rem;font-weight:600;line-height:1.2}
+.stop .sub{font-size:.68rem;color:var(--muted);line-height:1.25}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin-top:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--bg)}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--f-mono);white-space:nowrap}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:grid;gap:10px;align-content:start;min-width:0}
+.panel ul,.col ul,.col ol{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.chip{display:inline-block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:3px;font-weight:500;white-space:nowrap}
+.t1{background:var(--marigold-soft);color:var(--marigold);border:1px solid var(--marigold)}
+.t2{background:var(--leaf-soft);color:var(--leaf);border:1px solid transparent}
+.t3{background:var(--tomato-soft);color:var(--tomato);border:1px solid transparent}
+.pitch{background:var(--ink);color:var(--bg);border-radius:6px;padding:24px;display:grid;gap:12px}
+.pitch p{font-size:1.08rem;max-width:68ch}
+.pitch .eyebrow{color:var(--bg);opacity:.7}
+.template{font-family:var(--f-mono);font-size:.82rem;white-space:pre-wrap;background:var(--surface);border:1px dashed var(--line);border-radius:6px;padding:16px;overflow-x:auto}
+.btn{font:inherit;font-size:.8rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:4px;padding:4px 10px;cursor:pointer}
+.btn:hover{border-color:var(--leaf)}
+/* directory */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding-block:10px;z-index:5;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.controls input,.controls select{font:inherit;font-size:.9rem;padding:7px 10px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);min-width:0}
+.controls input{flex:1 1 220px}
+.count{font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.sites{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.site{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:10px;align-content:start;min-width:0}
+.site.tier1{border-color:var(--marigold)}
+.site .top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.site .num{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.site h3{font-size:1.05rem}
+.site .addr{font-size:.82rem;color:var(--muted)}
+.site .why{font-size:.88rem;font-weight:500}
+dl.contact{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:.84rem;background:var(--bg);border-radius:4px;padding:10px}
+dl.contact dt{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;color:var(--muted);padding-top:2px}
+dl.contact dd{margin:0;overflow-wrap:anywhere;user-select:text}
+details{font-size:.84rem}
+details summary{cursor:pointer;color:var(--leaf);font-weight:500}
+details .body{display:grid;gap:8px;padding-top:8px}
+details .lbl{font-family:var(--f-mono);font-size:.68rem;text-transform:uppercase;color:var(--muted)}
+.srcs{display:grid;gap:3px;overflow-wrap:anywhere;font-size:.78rem}
+.small{font-size:.85rem;color:var(--muted)}
+footer{margin-top:48px;padding-top:18px;border-top:2px solid var(--ink);font-size:.82rem;color:var(--muted);display:grid;gap:8px}
+@media (prefers-reduced-motion:no-preference){.site{transition:border-color .15s}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Market &amp; site analysis · San Mateo County, CA · Researched Nov 22, 2026</div>
+  <h1>Peninsula Sunday Market Study</h1>
+  <p class="lede">Where a new Sunday certified farmers’ market around San Mateo can work, the 61 sites we could approach, who to call at each one, and the pitch to the farmer partner. Every fact links to its source. Anything we couldn’t confirm is marked unverified.</p>
+  <div class="meta-row"><span>61 sites · 13 priority</span><span>12 cities</span><span>4 existing Sunday markets in the corridor</span></div>
+</header>
+
+<section>
+  <div class="head"><div class="eyebrow">Bottom line</div><h2>The opening is real, but smaller and more specific than we assumed</h2></div>
+  <div class="findings">
+    <div class="finding warn"><div class="k">4 markets</div><p><strong>Sunday markets already run between Burlingame and Menlo Park:</strong> Burlingame, Belmont, San Carlos and Menlo Park, all 9am–1pm, year-round. “There’s no Sunday market near San Mateo” is not accurate, and the farmer will know that.</p></div>
+    <div class="finding key"><div class="k">0 in San Mateo</div><p><strong>The City of San Mateo (pop. 103,006) has no Sunday market right now.</strong> One opened downtown in July 2025 and moved to Thursdays by spring 2026. We need to find out why before we commit.</p></div>
+    <div class="finding good"><div class="k">Real gaps</div><p><strong>No Sunday market:</strong> east and south San Mateo (Hillsdale, Bay Meadows, the fairgrounds), Foster City, Redwood City and Redwood Shores, and the whole north county (South SF, San Bruno, Millbrae).</p></div>
+    <div class="finding key"><div class="k">The farmer is key</div><p><strong>California only lets a certified producer, a nonprofit or a government agency operate a certified market.</strong> A for-profit company can’t hold the certificate, so the farmer’s certificate is what the whole deal rests on.</p></div>
+  </div>
+  <div class="callout col"><strong>About Cupertino.</strong> The Cupertino Sunday market is at De Anza College. PCFMA has run it since August 2024, when it took over from West Coast Farmers Market Association (WCFMA). WCFMA’s founder said at the time that about 50 vendors would need a new home (<a href="https://sanjosespotlight.com/popular-cupertino-de-anza-community-college-farmers-market-up-for-grabs-a-second-time/" target="_blank" rel="noopener">San José Spotlight</a>). That displacement may be what your farmer is seeing. We found no source showing farmers go to Cupertino <em>because</em> San Mateo has no Sunday market.</div>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">Competitive landscape</div><h2>Sunday markets along the Peninsula, north to south</h2></div>
+  <div class="corridor" role="figure" aria-label="Sunday market coverage by city along the Peninsula">
+    <div class="strip" id="strip"></div>
+    <div class="legend"><span><i style="background:var(--leaf)"></i>Sunday market running</span><span><i style="background:var(--marigold)"></i>No Sunday market (opening)</span><span><i style="background:var(--bg);box-shadow:0 0 0 2px var(--tomato)"></i>Sunday market tried, moved to Thursday</span><span><i style="background:var(--bg);box-shadow:0 0 0 2px var(--line)"></i>Covered from next door</span></div>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Sunday market</th><th>Where</th><th>Hours</th><th>Operator</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Burlingame Fresh Market</td><td>Park Rd at Burlingame Ave</td><td class="num">9–1</td><td>Burlingame Chamber of Commerce, (650) 344-1735</td><td>About 1.6 mi from downtown San Mateo</td></tr>
+      <tr><td>Belmont</td><td>Caltrain lot, 1201 El Camino Real</td><td class="num">9–1</td><td>PCFMA</td><td>About 21 vendors listed. Shows a Caltrain lot can host a market.</td></tr>
+      <tr><td>San Carlos</td><td>600 block of Laurel St</td><td class="num">9–1</td><td>Urban Village (UVFM)</td><td>Moved from Thursday nights to Sunday around 2022</td></tr>
+      <tr><td>Menlo Park</td><td>Chestnut St lot</td><td class="num">9–1</td><td>Lions Club (older sources; current operator unverified)</td><td></td></tr>
+      <tr><td>Palo Alto, California Ave</td><td>Cal Ave near El Camino</td><td class="num">9–1</td><td>UVFM</td><td></td></tr>
+      <tr><td>Mountain View</td><td>Caltrain lot, 600 W Evelyn</td><td class="num">9–1</td><td>CA Farmers’ Markets Assn.</td><td></td></tr>
+      <tr><td>Cupertino, De Anza College</td><td>21250 Stevens Creek Blvd</td><td class="num">9–1</td><td>PCFMA (since Aug 2024)</td><td>About 47 vendors, about 7,000 visitors a week (2024)</td></tr>
+      <tr><td>Stonestown, SF</td><td>501 Buckingham Way</td><td class="num">9–1</td><td>Agricultural Institute of Marin</td><td>70+ vendors. Serves Daly City.</td></tr>
+      <tr><td><s>Downtown San Mateo</s></td><td>222 E 4th Ave (former Draeger’s lot)</td><td class="num">—</td><td>WCFMA</td><td>Sundays July 2025, then Thursdays 3–7pm from spring 2026. The lot is slated for redevelopment. The county’s list still shows it as a Sunday market, which is out of date.</td></tr>
+      <tr><td><s>Bay Meadows, San Mateo</s></td><td>Delaware St &amp; E 31st Ave</td><td class="num">—</td><td>Not identified</td><td>Ran on Sundays in 2018–19, then ended. Reason unknown.</td></tr>
+    </tbody></table></div>
+  <p class="small">Sources: <a href="https://www.smcgov.org/agwm/find-certified-farmers-market" target="_blank" rel="noopener">San Mateo County certified market list</a>, <a href="https://www.pcfma.org/visit" target="_blank" rel="noopener">PCFMA</a>, <a href="https://www.uvfm.org/" target="_blank" rel="noopener">UVFM</a>, <a href="https://dsma.org/newsletters/may-2026-community-newsletter/" target="_blank" rel="noopener">DSMA May 2026 newsletter</a>, <a href="https://baymeadows.com/2019/04/03/theres-a-new-farmers-market-in-town-at-bay-meadows/" target="_blank" rel="noopener">Bay Meadows 2019</a>. Weekday markets in the area (for example CSM on Saturdays with about 100 vendors, and Foster City on Saturdays) are in the full research notes.</p>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">Recommendation</div><h2>Run two tracks and lead with the Event Center</h2></div>
+  <div class="two">
+    <div class="panel"><span class="chip t1">Track A · Fill the San Mateo gap</span><h3>East and south San Mateo, Foster City</h3>
+      <p>This is the largest and wealthiest customer base: San Mateo’s median household income is $152,669 and the county’s is $158,855. Downtown markets have tight parking, and big lots here could offer what they can’t: room for 60+ stalls and free parking. That advantage is our hypothesis, not a proven fact.</p>
+      <ul><li><strong>San Mateo County Event Center.</strong> 3,687 spaces, and its own website lists farmers markets as a use.</li><li>Hillsdale Caltrain lots, Bay Meadows, Bridgepointe, and Leo J. Ryan Park in Foster City</li></ul>
+      <p class="small"><strong>Risk:</strong> this track draws on the same Sunday farmers and shoppers as Burlingame, Belmont and San Carlos (2–4 mi away), and the downtown Sunday attempt didn’t last.</p></div>
+    <div class="panel"><span class="chip t1">Track B · Take the north county</span><h3>South San Francisco, San Bruno, Millbrae</h3>
+      <p>These cities have no Sunday market. The nearest ones are Burlingame (5–6 mi) and Stonestown in SF. Daly City (101,418 people) is only partly served, by Stonestown.</p>
+      <ul><li><strong>Skyline College.</strong> The college says its lots are rentable and has a named events contact.</li><li>Orange Memorial Park (city-owned), the Oyster Point campus, and Tanforan (only until redevelopment)</li></ul>
+      <p class="small"><strong>Risk:</strong> smaller and less affluent market, Skyline is a hilltop site with little drive-by traffic, and Tanforan is only a temporary option.</p></div>
+  </div>
+  <div class="callout gold col"><strong>Do these two things before signing anything.</strong> (1) Ask WCFMA, the operator of the downtown San Mateo Sunday market, why it moved to Thursday, and ask Bay Meadows why its 2018–19 Sunday market ended. (2) Ask your farmer partner how many farms in his network have a free Sunday or a second crew. The landscape research found that farms like Medina Berry already sell at both Cupertino and Belmont on the same Sunday. What limits us is how many farmers are available, not where they currently sell.</div>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">The deal</div><h2>Value proposition to the farmer partner</h2>
+  <p class="col">He provides the certificate, the paperwork and the industry knowledge. If he thinks we just “found a parking lot,” we lose him. Here is what we bring, with the work that sits behind each item.</p></div>
+  <div class="tbl"><table>
+    <thead><tr><th>What we deliver</th><th>What it saves him</th><th>Proof we can show today</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Site pipeline and landlord deals</strong></td><td>Months of cold calls to find a lot whose owner will say yes, plus negotiating rent, Sunday access, blackout dates and insurance terms.</td><td>61 researched sites, 13 priority, each with its owner/manager and contact. Caltrain and the Event Center already list farmers markets as allowed uses.</td></tr>
+      <tr><td><strong>Every permit except his certificate</strong></td><td>The county needs a property-owner authorization letter and proof of zoning before it certifies a market. We get both, plus the city special-event or temporary-use permit (90 days’ notice in San Mateo), the Environmental Health market permit, and the site map.</td><td>We’ve mapped the permit office, fees and lead time for each of 12 cities (see the contacts section below).</td></tr>
+      <tr><td><strong>Market-day operations</strong></td><td>Setup and teardown, stall layout, traffic and parking, toilets within 200 ft of booths (a county rule), trash and greywater, vendor check-in and fee collection.</td><td>Our team on site every Sunday, so he can sell instead of manage.</td></tr>
+      <tr><td><strong>Customers</strong></td><td>A market dies when shoppers don’t come and vendors stop making money. That is why the Redwood City Tuesday market closed in 2013.</td><td>Local marketing to San Mateo’s 103k residents, nearby office campuses and neighborhood groups, and a customer email list we own.</td></tr>
+      <tr><td><strong>Vendor recruiting support</strong></td><td>Filling non-farm stalls (prepared food, bakeries, food trucks), which pay $65–$130 a day compared with about $55 for farmers.</td><td>A starting list of farms already selling at Sunday markets (De Anza, Belmont) and the roughly 50 vendors WCFMA moved in 2024.</td></tr>
+      <tr><td><strong>Compliance admin</strong></td><td>Quarterly CDFA participation reports and the $2 per vendor per day state fee, the insurance certificates landlords require, and keeping records.</td><td>We prepare the reports and he signs them as operator.</td></tr>
+    </tbody></table></div>
+  <div class="two">
+    <div class="panel"><h3>What he brings</h3><ul><li>A current Certified Producer Certificate, so he can legally be the market operator (3 CCR § 1392.2(a))</li><li>Market rules, which state law requires (admission, removal, appeals)</li><li>His relationships with farmers and his credibility with them</li><li>His knowledge of product mix and certification</li></ul></div>
+    <div class="panel"><h3>Ways to structure the deal</h3><ul><li><strong>A. He is the operator of record</strong> and our company runs the market under contract. The regulations allow a market manager “empowered by the market operator” (§ 1392.2(q)). We’d be paid a management fee or a share of stall revenue.</li><li><strong>B. We form a nonprofit</strong> to operate the market. This is slower, and he becomes a partner rather than the operator.</li><li><strong>C. We sublease the site</strong> to an existing operator and only collect rent. This is the least upside.</li></ul><p class="small">Before choosing A, confirm with a lawyer and the Agricultural Commissioner how the fees can be split. That point is unverified.</p></div>
+  </div>
+  <div class="pitch">
+    <div class="eyebrow">The pitch, in about 60 seconds</div>
+    <p>“The Peninsula already has four Sunday markets, and they’re all downtown with tight parking. The City of San Mateo, with 100,000 people and a median household income over $150,000, has none. The downtown one moved to Thursdays this year. We’ve researched 61 sites from South San Francisco to Menlo Park and found who controls each one. The Event Center lists farmers markets as a use and has 3,700 parking spaces. Caltrain lists farmers markets as an allowed use for its lots.</p>
+    <p>You bring the certificate and the farmers. We bring the site, the landlord deal, every city and county permit, the Sunday crew and the customers. You sell; we run the market. Let’s choose two sites together this month and file permits so we can open in spring.”</p>
+  </div>
+  <div class="two">
+    <div class="panel"><h3>Questions he will ask</h3>
+      <p><strong>“Belmont and Burlingame are right there.”</strong> We’re leading with sites 3+ miles from them that have big lots and free parking, and we have a north-county option with no competition at all.</p>
+      <p><strong>“The downtown San Mateo Sunday market didn’t last.”</strong> We’ll know why before we sign. That site was a small downtown lot about to be redeveloped. Ours aren’t.</p>
+      <p><strong>“My certificate is on the line.”</strong> We carry the landlord’s required insurance ($1–2M liability naming the owner or city), run the county checklist and prepare every report for his signature.</p></div>
+    <div class="panel"><h3>What a Sunday could bring in (stall fees only)</h3>
+      <div class="tbl"><table><thead><tr><th>Stalls</th><th>Per Sunday at ~$55</th><th>Per year (50 Sundays)</th></tr></thead><tbody>
+        <tr><td class="num">25</td><td class="num">$1,375</td><td class="num">$68,750</td></tr>
+        <tr><td class="num">40</td><td class="num">$2,200</td><td class="num">$110,000</td></tr>
+        <tr><td class="num">60</td><td class="num">$3,300</td><td class="num">$165,000</td></tr></tbody></table></div>
+      <p class="small">These are our own calculations from published farmer rates: PCFMA $44–$60 in summer, UVFM $55, AIM $60–$65, all per 10×10 stall per day. Prepared-food stalls pay more. Before profit, take out site rent, toilets, insurance, permits and staff. For scale, De Anza’s police and cleaning reportedly cost about $1,100 a week.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">Landlord outreach</div><h2>What the property owner gets, and a first email</h2></div>
+  <div class="two">
+    <div class="panel"><h3>Why a landlord says yes</h3><ul><li>Rent from a lot that sits empty on Sunday mornings</li><li>Weekly foot traffic for retail tenants, and activity on campuses trying to lease space</li><li>Liability insurance naming the owner as additional insured; markets in this area typically carry $1–2M</li><li>We clean the lot every Sunday and are gone by mid-afternoon</li><li>The county asks the owner for one thing: a signed authorization letter</li></ul></div>
+    <div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Email template</h3><button class="btn" id="copyTpl" type="button">Copy</button></div>
+<div class="template" id="tpl">Subject: Sunday-morning use of your parking lot for a certified farmers' market
+
+Hi [Name],
+
+We're organizing a weekly certified farmers' market in [city] and think [property] is a strong fit, because the lot is largely unused on Sunday mornings.
+
+What we're proposing:
+- Sundays only, about 7am setup, 9am–1pm market, lot cleared and clean by 3pm
+- About [30–50] 10x10 vendor tents on part of the lot; the rest is for customer parking
+- Run by a certified producer with California certification; county and city permits handled by us
+- Liability insurance naming [owner] as additional insured; rent of [$__] per market day / month
+
+Could we set up a 15-minute call or a short site walk in the next two weeks?
+
+[Your name] · [phone]</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">Site directory · 61 locations</div><h2>Every site, who to call, and what to watch for</h2>
+  <p class="small col">Tier 1 (13 sites): call these first. They are in a Sunday gap, large, or already open to markets. Tier 2 (37): workable. Tier 3 (11): within about 2 miles of an existing Sunday market, or ruled out. Where no named person was published, we list the leasing office or department. Owners marked “unverified” should be checked against San Mateo County Assessor parcel records. The same data is in the call-tracker spreadsheet.</p></div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Search name, city, contact…" aria-label="Search sites">
+    <select id="tier" aria-label="Tier"><option value="">All tiers</option><option value="1">Tier 1 · call first</option><option value="2">Tier 2</option><option value="3">Tier 3</option></select>
+    <select id="region" aria-label="Region"><option value="">All regions</option><option>San Mateo / Foster City</option><option>North county</option><option>Redwood City / south</option></select>
+    <span class="count" id="count"></span>
+  </div>
+  <div class="sites" id="sites"></div>
+</section>
+
+<section>
+  <div class="head"><div class="eyebrow">Permits</div><h2>County, state and city contacts</h2></div>
+  <div class="tbl"><table>
+    <thead><tr><th>Agency</th><th>What they approve</th><th>Contact</th><th>Lead time / fee</th></tr></thead>
+    <tbody>
+      <tr><td>SM County Agriculture / Weights &amp; Measures</td><td>Certified farmers’ market certificate (valid 12 months)</td><td>Koren J. Widdel, Commissioner · (650) 363-4700 · smateoag@smcgov.org · 728 Heller St, Redwood City</td><td>Apply at least 2 weeks ahead through cfm.cdfa.ca.gov. Needs zoning proof, site map, owner letter. Fee unverified.</td></tr>
+      <tr><td>SM County Environmental Health</td><td>Market coordinator health permit</td><td>Joanne Jarin · EHSpecialEvents@smcgov.org · 650-372-6200</td><td>2 weeks after the Ag certificate. About $976–$1,742/yr on an older fee schedule; fees rose about 15% in 2025 and again in 2026.</td></tr>
+      <tr><td>CDFA, Certified Farmers’ Market program</td><td>State fee and quarterly reports</td><td>cfm@cdfa.ca.gov · 916-900-5030</td><td>$2 per vendor per market day, paid quarterly</td></tr>
+      <tr><td>City of San Mateo</td><td>Special Community Event Permit (names farmers markets)</td><td>Public Works · publicworks@cityofsanmateo.org · 650-522-7300</td><td>90 days ahead. $2M general liability and $1M auto on city property. $31 per vendor license.</td></tr>
+      <tr><td>Foster City</td><td>City land: Special Event Permit. Private lots: Temporary Use Permit</td><td>Parks &amp; Rec Dir. Derek Schweigart, 650-286-3390 · Planning cdd@fostercity.org, 650-286-3225</td><td>Uses longer than 35 days in a row need consent from neighboring owners</td></tr>
+      <tr><td>South San Francisco</td><td>Special Event Permit (Police)</td><td>650-877-8927 · Park rentals: Mike Mulkerrins, FacilityRequests@ssfca.gov, (650) 877-8679</td><td>60 days ahead, $250</td></tr>
+      <tr><td>San Bruno</td><td>Temporary Use Permit</td><td>planning@sanbruno.ca.gov · (650) 616-7074</td><td>60 days ahead, $247–$368</td></tr>
+      <tr><td>Millbrae</td><td>Special Event Application</td><td>recreation@ci.millbrae.ca.us · 650-259-2360</td><td>$628.92 application plus $2,016.86 permit (FY26–27)</td></tr>
+      <tr><td>Redwood City</td><td>Special event permit (Police). Courthouse Square events.</td><td>Lucas Wilder, lwilder@redwoodcity.org · Parks 650-780-7250</td><td>Needs Council approval if for-profit or on city property. $1M/$2M insurance.</td></tr>
+      <tr><td>San Carlos</td><td>Special Event Permit</td><td>(650) 802-4109 · hpacheco@cityofsancarlos.org</td><td>60 days ahead</td></tr>
+      <tr><td>Menlo Park</td><td>Special event permit (Police)</td><td>specialeventpermit@menlopark.gov · 650-330-2223</td><td>6 weeks, about $250</td></tr>
+      <tr><td>Caltrain (JPB) real estate</td><td>Leases of station lots; farmers markets are a listed use</td><td>leasing@caltrain.com · permits: 3pp@samtrans.com</td><td>Leases of 1–10 years, at least $500/month. Uses of 6+ months need corridor review.</td></tr>
+      <tr><td>SM Union High School District</td><td>Use of high school facilities (Hillsdale, Aragon, Mills, Capuchino, Burlingame)</td><td>Kelvin Coggins · kcoggins@smuhsd.org · 650-558-2416</td><td>Ask whether parking lots can be rented</td></tr>
+    </tbody></table></div>
+  <p class="small">Sources: <a href="https://smcgov.org/agwm/how-start-certified-farmers-market-cfm" target="_blank" rel="noopener">County: How to start a CFM</a>, <a href="https://www.cdfa.ca.gov/is/docs/DirectMktg_Adopted_Text.pdf" target="_blank" rel="noopener">CDFA regulations (3 CCR § 1392)</a>, <a href="https://smchealth.org/division/divisions/environmental-health-services/permits-business-services/food-program/certified-farmers-market/" target="_blank" rel="noopener">Environmental Health CFM page</a>, <a href="https://www.cityofsanmateo.org/4801/Special-Community-Events-Permit-Guide-an" target="_blank" rel="noopener">San Mateo event permit guide</a>, <a href="https://www.caltrain.com/about-caltrain/doing-business/real-estate-and-transit-oriented-development" target="_blank" rel="noopener">Caltrain real estate</a>. City sources are linked in each site’s details.</p>
+</section>
+
+<section class="col">
+  <div class="head"><div class="eyebrow">Next 30 days</div><h2>Sequence</h2></div>
+  <ol>
+    <li><strong>Week 1:</strong> Call WCFMA (wcfma.org, Instagram @wcfma, founder Jerry Lami) about the downtown market’s move to Thursday, and Bay Meadows (offices@baymeadows.com) about its 2019 market.</li>
+    <li><strong>Week 1:</strong> Call the Agricultural Commissioner at (650) 363-4700 to confirm structure A, the certificate fee, and how long certification takes.</li>
+    <li><strong>Week 1–2:</strong> Meet the farmer partner and confirm how many Sunday-available farms he can bring, which decides the size of the market.</li>
+    <li><strong>Week 2–3:</strong> Contact the 13 Tier 1 sites, starting with the Event Center (Sharon Lee, (650) 574-3247), leasing@caltrain.com, Skyline College and Bridgepointe.</li>
+    <li><strong>Week 3–4:</strong> Walk the two best sites with the farmer, then get an attorney to review the operator and management agreement.</li>
+    <li><strong>Week 4:</strong> File the city permit. San Mateo’s 90-day notice means spring 2027 is the earliest realistic opening.</li>
+  </ol>
+</section>
+
+<footer>
+  <p><strong>Not yet verified:</strong> the county certificate fee and current Environmental Health fee; why the downtown and Bay Meadows Sunday markets ended; WCFMA’s and CAFM’s stall fees; zoning rules for a recurring market on private lots; owners of Borel Square, Laurelwood, Marlin Cove, Edgewater Place, Westborough Square and Carlmont Village; lot sizes for most sites. Distances are straight-line estimates, not drive times.</p>
+  <p>Method: web research of official county, city, operator, school-district and leasing-broker pages, Nov 22, 2026, with addresses checked against OpenStreetMap. Some pages blocked automated access. Details taken from a search-engine summary are marked as such in each site’s sources. No email addresses were guessed.</p>
+</footer>
+</div>
+
+<script id="data" type="application/json">[
+{
+"rank": 1,
+"name": "San Mateo County Event Center - main parking lot",
+"address": "2495 S. Delaware St (admin); event parking entrances 1346 Saratoga Dr / 2701 S. Delaware St, San Mateo, CA 94403",
+"city": "San Mateo",
+"site_type": "County fairgrounds / event venue surface lot",
+"owner": "Unverified as to title. Venue is run by the San Mateo County Exposition and Fair(grounds) Association 'in partnership with the County of San Mateo' (smcec.co release)",
+"manager": "San Mateo County Event Center (San Mateo County Exposition and Fair Association); CEO Dana Stoehr",
+"contact_name": "Sharon Lee",
+"contact_title": "Event Sales and Services Manager",
+"phone": "(650) 574-3247 / (800) 338-EXPO",
+"email": "none published (use web form)",
+"contact_url": "https://smcec.co/smcec-sales/ (Sales Inquiry form); staff page https://smcec.co/sharon-lee/",
+"size": "600,000 sq ft lot (~1,000 x 600 ft), 3,687 parking spaces (smcec.co/parking-lot)",
+"sunday_fit": "Purpose-built rentable event lot; venue's own page lists 'farmers' markets' among lot uses; ample space for 60 tents plus customer parking; near Hwy 101/92 and Hillsdale/Hayward Park Caltrain.",
+"concerns": "Recurring weekly use competes with venue's own bookings (County Fair in summer, other large events) - expect blackout Sundays; rental fee likely higher than private lot; Sales office hours M-F only. (Note: the downtown San Mateo Sunday market moved to Thursdays in spring 2026.) ",
+"sources": [
+"https://smcec.co/parking-lot/",
+"https://smcec.co/contact-us",
+"https://smcec.co/sharon-lee/",
+"https://smcec.co/smcec-sales/",
+"https://smcec.co/2026/06/01/san-mateo-county-event-center-celebrates-grand-opening-of-redwood-resiliency-hall-and-community-kitchen/",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "San Mateo / Foster City",
+"tier": 1,
+"why": "Biggest lot in the study (3,687 spaces). The venue already lists farmers markets as a use. No Sunday market in east San Mateo.",
+"id": "sm1",
+"n": 1
+},
+{
+"rank": 2,
+"name": "Bay Meadows - Town Square / Delaware St & E. 31st Ave area (former Sunday market location)",
+"address": "Corner of E. 31st Ave & Delaware St, San Mateo, CA 94403 (2018 listing: 301 E 28th Ave / Delaware & Franklin)",
+"city": "San Mateo",
+"site_type": "Master-planned mixed-use district plaza / private streets",
+"owner": "Stockbridge and Wilson Meany credited as owner/developer on baymeadows.com/about (parcel-level title unverified)",
+"manager": "Bay Meadows (Stockbridge / Wilson Meany)",
+"contact_name": "named contact not found",
+"contact_title": "Office leasing / retail leasing desks",
+"phone": "(650) 341-5800 (office leasing)",
+"email": "offices@baymeadows.com; retail@baymeadows.com (retail leasing, Town Square & Delaware St)",
+"contact_url": "https://baymeadows.com/about/",
+"size": "not sourced",
+"sunday_fit": "Strong precedent: Bay Meadows hosted a Sunday 'Farmers Market at Bay Meadows' (2018 and 2019 seasons) at this corner; office buildings empty on Sundays; adjacent to Hillsdale Caltrain and Hillsdale mall.",
+"concerns": "Market appears to have lapsed (no 2025-26 evidence) - ask why it ended; residential neighbors; parking is mostly in garages/street, so customer parking must be shared with Caltrain/garages; operator of the earlier market not identified.",
+"sources": [
+"https://baymeadows.com/about/",
+"https://baymeadows.com/?p=8523",
+"https://www.sfstation.com/farmers-market-at-bay-meadows-e2350247"
+],
+"region": "San Mateo / Foster City",
+"tier": 1,
+"why": "Hosted a Sunday market in 2018–19, so the owner has done this before. Find out why it ended.",
+"id": "sm2",
+"n": 2
+},
+{
+"rank": 3,
+"name": "Hillsdale Caltrain Station parking lots",
+"address": "50 E. 28th Ave, San Mateo, CA (lots between 25th-28th Aves and 28th-31st Aves)",
+"city": "San Mateo",
+"site_type": "Transit agency surface lots",
+"owner": "Peninsula Corridor Joint Powers Board (Caltrain)",
+"manager": "Caltrain Real Estate & Transit-Oriented Development",
+"contact_name": "named contact not found",
+"contact_title": "Caltrain Real Estate (leasing)",
+"phone": "not published on page",
+"email": "leasing@caltrain.com (leasing incl. farmers markets, parking); 3pp@samtrans.com (right-of-entry / license / special use permits)",
+"contact_url": "https://www.caltrain.com/about-caltrain/doing-business/real-estate-and-transit-oriented-development",
+"size": "two lots; space count not published",
+"sunday_fit": "Commuter lots are lightly used on Sundays; Caltrain explicitly lists farmers' markets as a leasing use and as a typical Lease Agreement use; precedent: Belmont's Sunday market runs in a Caltrain lot (1201 El Camino Real). Transit access; next to Bay Meadows and Hillsdale mall.",
+"concerns": "Recurring use needs Lease Agreement (1-10 yr) and Rail Corridor Use Policy review for uses >= 6 months - slow; processing fee ~ $2,700 FY2026 per search-indexed policy (verify); weekend train riders still park.",
+"sources": [
+"https://www.caltrain.com/station/hillsdale",
+"https://www.caltrain.com/about-caltrain/doing-business/real-estate-and-transit-oriented-development",
+"https://www.caltrain.com/caltrain-property-access-agreement-process",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "San Mateo / Foster City",
+"tier": 1,
+"why": "Caltrain lists recurring farmers markets as a leasing use. Belmont’s Sunday market runs on a Caltrain lot.",
+"id": "sm3",
+"n": 3
+},
+{
+"rank": 5,
+"name": "Leo J. Ryan Park / Foster City Civic Center & Community Center lots",
+"address": "Community Center 650 Shell Blvd; City Hall 610 Foster City Blvd, Foster City, CA 94404",
+"city": "Foster City",
+"site_type": "City park + civic center parking",
+"owner": "City of Foster City",
+"manager": "Foster City Parks & Recreation",
+"contact_name": "Derek Schweigart (dept head); Dusty Landwehr (facility/park reservations)",
+"contact_title": "Parks & Recreation Director; Facility Reservations",
+"phone": "Director 650-286-3390; reservations 650-286-3374; Recreation front desk 650-286-3380",
+"email": "events@fostercity.org (special event applications, per city FAQ as indexed); recreation@fostercity.org; personal emails behind web form",
+"contact_url": "https://www.fostercity.org/539/Special-Event-Permit ; https://www.fostercity.org/245/Parks-Recreation",
+"size": "not sourced",
+"sunday_fit": "City's main event park (Summer Days, concerts, Halloween festival at Leo Ryan Park Meadow); civic lots idle on Sunday; no Sunday market in Foster City (existing FC markets are Tue at PJCC and Sat at Metro Center).",
+"concerns": "Requires Special Event Permit + IDEC review; weekly use of park may face council/community scrutiny and fees (base fee figures ~$1,021-$1,062 per indexed FAQs - confirm); conflicts with city summer events; residential edges.",
+"sources": [
+"https://www.fostercity.org/539/Special-Event-Permit",
+"https://www.fostercity.org/245/Parks-Recreation",
+"https://www.fostercity.org/541/Foster-City-Park-Rentals",
+"https://www.fostercity.org/501/Community-Special-Events",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "San Mateo / Foster City",
+"tier": 1,
+"why": "City-owned land, and Foster City (about 34,000 people) has no Sunday market.",
+"id": "sm5",
+"n": 4
+},
+{
+"rank": 6,
+"name": "Bridgepointe Shopping Center",
+"address": "3000 Bridgepointe Pkwy, San Mateo, CA 94404",
+"city": "San Mateo",
+"site_type": "Power center surface lot",
+"owner": "Sterling Organization (bought with Cohen & Steers from TIAA, Dec 2024, per news headlines - sale article not directly readable)",
+"manager": "Sterling Organization",
+"contact_name": "Tommy Ballas (property manager); Ivan Aguilera (leasing)",
+"contact_title": "Property Manager; Leasing Associate",
+"phone": "(704) 815-0481 (Ballas); (855) 647-0738 (Aguilera)",
+"email": "tballas@sterlingorganization.com; iaguilera@sterlingorganization.com",
+"contact_url": "https://www.sterlingorganization.com/properties/bridgepointe-shopping-center/",
+"size": "226,683 sq ft GLA; parking count not sourced",
+"sunday_fit": "Big open-air lot at Hwy 92/Mariners Island Blvd; easy access from Foster City and east San Mateo; a corner of the lot could host 30-60 tents in morning.",
+"concerns": "Target, Total Wine, restaurants generate Sunday traffic; tenant leases may restrict lot use/competing food sales (Target, Total Wine); management based out of state.",
+"sources": [
+"https://www.sterlingorganization.com/properties/bridgepointe-shopping-center/",
+"https://therealdeal.com/sanfrancisco/2024/12/30/cohen-steers-sterling-pay-127-million-for-san-mateo-retail-center"
+],
+"region": "San Mateo / Foster City",
+"tier": 1,
+"why": "Large shopping center on the San Mateo / Foster City line, and the property manager’s direct email is published.",
+"id": "sm6",
+"n": 5
+},
+{
+"rank": 1,
+"name": "Skyline College – Lot L and other campus parking lots",
+"address": "3300 College Drive, San Bruno, CA 94066",
+"city": "San Bruno",
+"site_type": "Community college campus parking lot",
+"owner": "San Mateo County Community College District (SMCCCD) – public district that operates Skyline College",
+"manager": "Skyline College Events/Conferences office; SMCCCD facilities",
+"contact_name": "Allison McMahon (events) / Annie Trinh (accounting)",
+"contact_title": "Pacific Dining Director of Marketing and Special Events / Senior Accounting Coordinator",
+"phone": "(650) 574-6184 or (650) 738-7905 (McMahon); (650) 738-4431 (Trinh)",
+"email": "mcmahona@smccd.edu; trinha@smccd.edu",
+"contact_url": "https://skylinecollege.edu/eventsconferences/contact.php",
+"size": "Lot L: expanded to ~500 paved spaces (SMCCCD project page, listed complete Dec 2017); other lots on campus, counts not sourced",
+"sunday_fit": "Strong. College says 'Parking lots are also available for rent.' Commuter campus lots are mostly empty on Sunday mornings. San Bruno has no certified farmers market on the county's current list. The same district already hosts a Saturday market at College of San Mateo.",
+"concerns": "Hilltop site off Skyline Blvd, ~9 mi straight-line from downtown San Mateo, with low drive-by visibility. Fog and wind. The rentals page names no parking-lot contact, so the events office is a best guess. A district rental policy and fee schedule applies (Cañada's schedule shows $3.75/space for a sister campus, not confirmed for Skyline). An earlier SMCCCD guide named a Public Safety contact for parking; not re-verified.",
+"sources": [
+"https://skylinecollege.edu/eventsconferences/availablefacilities.php",
+"https://skylinecollege.edu/eventsconferences/contact.php",
+"https://smccd.edu/facilities/projects/sky/skylotlexp.php",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "North county",
+"tier": 1,
+"why": "Real Sunday gap. The college says its lots are rentable; Lot L has about 500 spaces. Named events contact.",
+"id": "n1",
+"n": 6
+},
+{
+"rank": 5,
+"name": "Shops at Tanforan – El Camino Real-facing surface lot (interim use)",
+"address": "1150 El Camino Real, San Bruno, CA 94066",
+"city": "San Bruno",
+"site_type": "Regional mall slated for redevelopment",
+"owner": "Alexandria Real Estate Equities (bought from QIC in 2022), redeveloping with Strada Investment Group",
+"manager": "Alexandria Real Estate Equities",
+"contact_name": "named contact not found",
+"contact_title": "Alexandria SF Bay Area office (switchboard)",
+"phone": "415-554-8844 (SF office, per are.com contact page shown in search results; direct page fetch returned empty) ; HQ 626-578-0777",
+"email": "corporateinformation@are.com (investor/corporate inbox, verified on investor.are.com)",
+"contact_url": "https://www.are.com/contact-us.html",
+"size": "44-acre site (Final EIR coverage). Lot space count not sourced.",
+"sunday_fit": "Proven. A San Bruno Sunday market ran in this mall lot facing El Camino Real, 9am–1pm, in 2012 (Patch), then moved to San Mateo Ave in 2013. The indoor mall is emptying, so surface lots are underused. Next to San Bruno BART.",
+"concerns": "Short horizon. Final EIR posted Oct 2026, Planning Commission hearing continued, and Council action expected ~Nov 10, 2026 (outcome not confirmed). Demolition and site prep expected 2027. Target, Century theater and their garages stay. Any deal would be a short interim license. Named contact not found. Mall phone 650-873-2000 appears only in third-party directories (unverified).",
+"sources": [
+"https://patch.com/california/sanbruno/2012-san-bruno-farmers-market-grand-opening",
+"https://www.cbsnews.com/sanfrancisco/news/tanforan-mall-in-san-bruno-to-close-permanently",
+"https://carmenmiranda.com/blog/tanforan-has-no-closing-date-its-final-eir-already-shows-what-stays",
+"https://news.theregistrysf.com/alexandrias-44-acre-tanforan-redevelopment-heads-toward-san-bruno-city-council-vote-with-up-to-1514-homes/",
+"https://investor.are.com/corporate-profile/default.aspx",
+"https://www.are.com/contact-us.html"
+],
+"region": "North county",
+"tier": 1,
+"why": "Gap city. A Sunday market ran here in 2012. Interim only: the site is being redeveloped.",
+"id": "n5",
+"n": 7
+},
+{
+"rank": 7,
+"name": "Kilroy Oyster Point campus (promenade/amphitheatre + garages)",
+"address": "Management office: 365 Oyster Point Blvd, Suite 100; garages at 352 and 355 Oyster Point Blvd, South San Francisco, CA 94080",
+"city": "South San Francisco",
+"site_type": "Life-science office campus",
+"owner": "Kilroy Realty (campus branded 'Kilroy Oyster Point' on kilroyrealty.com)",
+"manager": "On-site Kilroy building management team",
+"contact_name": "Sean Staley (garages); management office",
+"contact_title": "Garage Manager; Management Office",
+"phone": "415-819-8239 (Staley); 650-243-6710 (management office)",
+"email": "KilroyOysterPoint@kilroyrealty.com",
+"contact_url": "https://kilroyoysterpoint.kilroyrealty.com/property-overview/on-site-amenities/",
+"size": "Phase 2 garage ~1,961 spaces (Clark Pacific). Promenade and outdoor amphitheatre on site.",
+"sunday_fit": "Fair. Office/lab parking is empty on Sundays, and the bayfront promenade and Bay Trail draw weekend visitors. Nearby Oyster Point ferry.",
+"concerns": "Parking is in structured garages, not surface lots. Tents would need the promenade or plaza areas. Private campus with tenant-only amenities, so the owner may decline public retail. ~7.7 mi from San Mateo.",
+"sources": [
+"https://kilroyoysterpoint.kilroyrealty.com/property-overview/on-site-amenities/",
+"https://www.clarkpacific.com/project/kilroy-oyster-point/"
+],
+"region": "North county",
+"tier": 1,
+"why": "Biotech campus with an empty promenade on Sundays, in South SF, which has no Sunday market.",
+"id": "n7",
+"n": 8
+},
+{
+"rank": 9,
+"name": "Orange Memorial Park (Fernekes Building area / park lots)",
+"address": "781 Tennis Drive, South San Francisco, CA 94080",
+"city": "South San Francisco",
+"site_type": "City park",
+"owner": "City of South San Francisco",
+"manager": "SSF Parks & Recreation – Rentals",
+"contact_name": "Mike Mulkerrins",
+"contact_title": "Recreation & Community Services Supervisor",
+"phone": "(650) 877-8679; rentals office (650) 829-3800",
+"email": "FacilityRequests@ssfca.gov",
+"contact_url": "https://www.ssfca.gov/Departments/Parks-Recreation/Divisions/Recreation-Division/Rentals",
+"size": "not sourced",
+"sunday_fit": "Fair. A proven market venue: the county lists the Saturday 'Orange Park CFM' here, 9am–1pm, year-round, and the city has sponsored a market here.",
+"concerns": "The city already runs or sponsors a Saturday market here, so it may not want a second competing market. Weekend park and sports demand. City special-event permit through SSF Police (see notes).",
+"sources": [
+"https://www.ssfca.gov/Departments/Parks-Recreation/Divisions/Recreation-Division/Rentals",
+"https://www.smcgov.org/agwm/find-certified-farmers-market",
+"https://www.smdailyjournal.com/news/local/south-san-francisco-s-farmers-market-opens-this-saturday/article_6c379936-f07f-11ed-be8f-3ffa04743c2d.html"
+],
+"region": "North county",
+"tier": 1,
+"why": "City park in South SF. Uncontested Sunday market area; named rentals contact.",
+"id": "n9",
+"n": 9
+},
+{
+"rank": 1,
+"name": "Pacific Shores Center (office campus)",
+"address": "1100-2100 Seaport Blvd (11 buildings), Redwood City, CA 94063",
+"city": "Redwood City",
+"site_type": "Corporate office campus (surface lots)",
+"owner": "Farallon Capital Management owns 9 of 11 bldgs (1100-1900 Seaport) after buying from Google (CommercialSearch, May 2026); Informatica owns/occupies 2000 & 2100 Seaport Blvd",
+"manager": "unverified (on-site property manager not identified)",
+"contact_name": "Brian Beswick; Payam Tabar; Mina Mohamadi (CBRE leasing brokers for 1200/1500/1700/1800 Seaport)",
+"contact_title": "CBRE brokers (titles not listed); CA Lic. 01034738 / 01759028 / 01944499",
+"phone": "not listed on fetched page",
+"email": "not listed on fetched page",
+"contact_url": "https://www.cbre.com/properties/properties-for-lease/office/details/US-SMPL-99713/pacific-shores-center-seaport-boulevard-redwood-city-ca-94063",
+"size": "106 acres, ~4,000 parking spaces (Wikipedia); ~1.4M SF office",
+"sunday_fit": "Excellent: office campus with multiple buildings marketed as vacant/for lease -> lots essentially empty on Sunday mornings; 4,000 spaces; Bay Trail access draws weekend walkers/cyclists; no Sunday market in Redwood City.",
+"concerns": "East of US-101 next to the Port, so it is a drive-to location rather than walkable from neighborhoods; ownership split (Farallon vs Informatica) means two approvals possible; brokers are leasing agents, not the asset manager - ask CBRE to route to Farallon's asset manager; new owner may be repositioning campus.",
+"sources": [
+"https://www.commercialsearch.com/news/exclusive-google-exits-bay-area-office-campus-with-14msf-sale/",
+"https://en.wikipedia.org/wiki/Pacific_Shores_Center",
+"https://www.cbre.com/properties/properties-for-lease/office/details/US-SMPL-99713/pacific-shores-center-seaport-boulevard-redwood-city-ca-94063"
+],
+"region": "Redwood City / south",
+"tier": 1,
+"why": "About 4,000 spaces on a campus that sits empty on Sundays, east of 101 and away from downtown markets. New owner as of May 2026.",
+"id": "s1",
+"n": 10
+},
+{
+"rank": 2,
+"name": "Oracle Parkway campus - 100, 200 & 300 Oracle Parkway",
+"address": "100, 200 & 300 Oracle Parkway, Redwood City (Redwood Shores), CA 94065",
+"city": "Redwood City (Redwood Shores)",
+"site_type": "Corporate HQ campus being marketed for lease (surface + garage parking)",
+"owner": "unverified (JLL brochure refers only to 'Owner'; historically Oracle's HQ campus)",
+"manager": "JLL (leasing agent; Jones Lang LaSalle Brokerage, Inc. Lic #01856260)",
+"contact_name": "Clarke Funkhouser; Tony Guglielmi",
+"contact_title": "Senior Managing Director (Funkhouser, CA Lic 01252763); Managing Director (Guglielmi, CA Lic 01785436), JLL",
+"phone": "+1 650 480 2042 (Funkhouser); +1 650 480 2191 (Guglielmi)",
+"email": "Clarke.Funkhouser@jll.com; Tony.Guglielmi@jll.com",
+"contact_url": "https://res.cloudinary.com/jll-global-sandbox/image/upload/v1787876147/MyListing/public/prod/property-612002/oracle-parkway-brochure-8-26.pdf",
+"size": "±15,000-700,000 RSF available, 'full buildings available'; brochure cites 'ample on-site surface and garage parking' (space count not stated)",
+"sunday_fit": "Excellent: buildings offered as full-building vacancies, so surface lots are idle on Sundays; Redwood Shores residential population has no farmers market; near Marine Pkwy/101 with visibility; lagoon-side setting.",
+"concerns": "Owner identity not confirmed - ask JLL to present to ownership; a landlord marketing to HQ tenants may hesitate on recurring public use; Oracle may still occupy other buildings (e.g., 500 Oracle Pkwy) - confirm which lots are free.",
+"sources": [
+"https://res.cloudinary.com/jll-global-sandbox/image/upload/v1787876147/MyListing/public/prod/property-612002/oracle-parkway-brochure-8-26.pdf"
+],
+"region": "Redwood City / south",
+"tier": 1,
+"why": "Large Redwood Shores campus. JLL brokers’ direct phones and emails are published.",
+"id": "s2",
+"n": 11
+},
+{
+"rank": 4,
+"name": "Redwood City Caltrain Station lots",
+"address": "1 James Ave, Redwood City, CA 94063 (Station Lot between Winklebleck & James Ave; Perry St. Lot between Brewster Ave & Broadway; garage under CVS)",
+"city": "Redwood City",
+"site_type": "Transit agency parking lots (Peninsula Corridor JPB)",
+"owner": "Peninsula Corridor Joint Powers Board (Caltrain)",
+"manager": "Caltrain Real Estate",
+"contact_name": "named contact not found (Caltrain Real Estate/Leasing team)",
+"contact_title": "",
+"phone": "not listed",
+"email": "leasing@caltrain.com (lease inquiries); 3pp@samtrans.com (other third-party agreements)",
+"contact_url": "https://www.caltrain.com/about-caltrain/doing-business/real-estate-and-transit-oriented-development",
+"size": "557 spaces across 3 lots (Caltrain station page)",
+"sunday_fit": "Good: commuter lots are lightly used on Sundays; downtown, transit-accessible; Caltrain explicitly lists farmers' markets as a Lease Agreement use (1-10 yr, fair-market rent, min $500/mo); precedent: Belmont's Sunday market runs in the Belmont Caltrain lot.",
+"concerns": "Redwood City Kiwanis market is Saturdays on Arguello St (a few blocks away) - different day but same vendor pool/shoppers; lots are split into 3 pieces - the Station Lot alone may be too small for 60 tents; Caltrain electrification/grade-separation and Sequoia Station redevelopment could affect availability; $1,600+ processing fee for Special Use Permit.",
+"sources": [
+"https://caltrain.com/station/redwoodcity",
+"https://www.caltrain.com/about-caltrain/doing-business/real-estate-and-transit-oriented-development",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "Redwood City / south",
+"tier": 1,
+"why": "Caltrain lists farmers markets as an allowed lease use; 557 spaces. Redwood City has no Sunday market.",
+"id": "s4",
+"n": 12
+},
+{
+"rank": 5,
+"name": "Seaport Centre (Healthpeak 'Seaport Center' campus)",
+"address": "Chesapeake Dr (200-900), Saginaw Dr (300-900), Cardinal Wy (100, 200), Redwood City, CA 94063",
+"city": "Redwood City",
+"site_type": "R&D / lab / office campus (15 buildings, surface parking)",
+"owner": "Healthpeak Properties (property page on healthpeak.com lists the 15-building campus)",
+"manager": "unverified (Healthpeak; property manager not identified)",
+"contact_name": "Chris Jacobs; Rick Friday",
+"contact_title": "Vice Chairman, CBRE (Healthpeak Bay Area portfolio brokers)",
+"phone": "+1 650 577 2919 (Jacobs); +1 650 577 2932 (Friday); CBRE Burlingame office +1 650 577 2900",
+"email": "chris.jacobs@cbre.com; rick.friday@cbre.com",
+"contact_url": "https://www.healthpeakbayarea.com",
+"size": "~646,000 SF across 15 buildings (parking count not sourced)",
+"sunday_fit": "Good: weekday R&D campus, quiet on Sundays; adjacent to Pacific Shores/Port area.",
+"concerns": "Lab tenants may run 7-day operations and have security concerns; brokers are leasing contacts - ask for Healthpeak asset/property management; east of 101, drive-to location.",
+"sources": [
+"https://healthpeak.com/property/seaport-center/",
+"https://www.healthpeakbayarea.com"
+],
+"region": "Redwood City / south",
+"tier": 1,
+"why": "Redwood City east of 101, with named CBRE brokers. Quiet on Sundays.",
+"id": "s5",
+"n": 13
+},
+{
+"rank": 4,
+"name": "Hillsdale Shopping Center - surface parking fields",
+"address": "60 31st Ave, San Mateo, CA 94403",
+"city": "San Mateo",
+"site_type": "Regional shopping mall lot",
+"owner": "Bohannon family companies (developer/long-time owner) in partnership with Northwood Investors since Dec 2021 - exact title-holder unverified",
+"manager": "Northwood Retail (management team transitioned to Northwood Retail per 2021 release)",
+"contact_name": "named contact not found",
+"contact_title": "Management office (sponsorships / on-property activations)",
+"phone": "(650) 586-7750 (per hillsdale.com FAQ as indexed by search; site is JS-rendered and could not be read directly)",
+"email": "not found",
+"contact_url": "https://www.hillsdale.com/contact-us",
+"size": "47-acre center (PR Newswire 2021); space count not sourced",
+"sunday_fit": "Mall opens 11am Sundays (per indexed FAQ) so outer lot sections are near-empty 8-11am; mall FAQ invites 'activations on property'; next to Hillsdale Caltrain/Bay Meadows.",
+"concerns": "Overlap 11am-2pm with mall shoppers - negotiate a remote lot section; ongoing 'Hillsdale Reimagined' redevelopment may remove lots; landlord may want restrictions vs. tenant grocers/restaurants.",
+"sources": [
+"https://www.prnewswire.com/news-releases/bohannon-companies-and-northwood-investors-form-new-partnership-with-hillsdale-shopping-center-301439727.html",
+"https://hillsdale.com/faqs",
+"https://www.cityofsanmateo.org/DocumentCenter/View/96513/05_Hillsdale-Reimagined_SB330-Plan-Set_lowres"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm4",
+"n": 14
+},
+{
+"rank": 7,
+"name": "College of San Mateo - parking lots",
+"address": "1700 W. Hillsdale Blvd, San Mateo, CA 94402",
+"city": "San Mateo",
+"site_type": "Community college campus lots",
+"owner": "San Mateo County Community College District (SMCCCD)",
+"manager": "CSM Facilities Rental office",
+"contact_name": "named contact not found",
+"contact_title": "CSM Facilities Rental",
+"phone": "not published on contact page",
+"email": "csmfacilitiesrental@smccd.edu",
+"contact_url": "https://collegeofsanmateo.edu/facilitiesrental/contactus.php",
+"size": "not sourced",
+"sunday_fit": "Large lots empty on Sundays; district has a formal facilities-use policy and already hosts a certified market.",
+"concerns": "Already hosts College of San Mateo Farmers Market on Saturdays 9am-1pm (Pacific Coast Farmers' Market Assn per secondary source) - district/operator may resist a second market; hilltop location off main retail corridors; insurance naming district required.",
+"sources": [
+"https://collegeofsanmateo.edu/facilitiesrental/contactus.php",
+"https://www.smcgov.org/agwm/find-certified-farmers-market",
+"https://collegeofsanmateo.edu/facilitiesrental/docs/Facility_Use_Policy.pdf"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm7",
+"n": 15
+},
+{
+"rank": 8,
+"name": "Hillsdale High School - parking lot",
+"address": "3115 Del Monte St, San Mateo, CA 94403",
+"city": "San Mateo",
+"site_type": "Public high school lot (Civic Center Act use)",
+"owner": "San Mateo Union High School District",
+"manager": "SMUHSD Facilities Use",
+"contact_name": "Kelvin Coggins (non-theater facilities); Kevin Sanchez (GM)",
+"contact_title": "Facilities Use Manager; General Manager of Facilities Use",
+"phone": "650-558-2416 (Coggins); 650-558-2275 (Sanchez); district 650-558-2299",
+"email": "kcoggins@smuhsd.org; kasanchez@smuhsd.org",
+"contact_url": "https://smuhsd.civicpermits.com (permit portal); https://www.smuhsd.org/community/facilities-use/rental-of-facilities-and-fields",
+"size": "not sourced",
+"sunday_fit": "School lots idle Sunday mornings; formal rental process with published contacts; central location near Hillsdale/Bay Meadows; PV canopy and EV projects planned on lots (shade).",
+"concerns": "School-site approval each term; possible weekend sports/events; facility rates per district schedule; residential neighbors; parking-lot construction (PV canopies) may disrupt.",
+"sources": [
+"https://www.smuhsd.org/community/facilities-use/rental-of-facilities-and-fields",
+"https://hhs.smuhsd.org",
+"https://ceqanet.lci.ca.gov/2024070323"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm8",
+"n": 16
+},
+{
+"rank": 9,
+"name": "Aragon High School - parking lot",
+"address": "900 Alameda de las Pulgas, San Mateo, CA 94402 (per OpenStreetMap)",
+"city": "San Mateo",
+"site_type": "Public high school lot (Civic Center Act use)",
+"owner": "San Mateo Union High School District",
+"manager": "SMUHSD Facilities Use",
+"contact_name": "Kelvin Coggins",
+"contact_title": "Facilities Use Manager",
+"phone": "650-558-2416",
+"email": "kcoggins@smuhsd.org",
+"contact_url": "https://smuhsd.civicpermits.com ; https://www.smuhsd.org/community/facilities-use/rental-of-facilities-and-fields",
+"size": "not sourced",
+"sunday_fit": "Same district process as Hillsdale HS; west-side neighborhood location.",
+"concerns": "Residential surroundings; weekend athletics (new baseball/softball/flex fields); EV/PV lot projects.",
+"sources": [
+"https://www.smuhsd.org/community/facilities-use/rental-of-facilities-and-fields",
+"https://ceqanet.lci.ca.gov/2024070317"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm9",
+"n": 17
+},
+{
+"rank": 10,
+"name": "Edgewater Place Shopping Center",
+"address": "919 Edgewater Blvd (Osaka Marketplace anchor), Foster City, CA 94404",
+"city": "Foster City",
+"site_type": "Neighborhood shopping center lot",
+"owner": "Edgewater Holding Corporation per San Mateo Daily Journal (article not directly readable - unverified)",
+"manager": "Landlord represented by Brian Bokman (Bokman Rock); JLL brokers Justin Choi (VP) and Jeffrey Badstubner (Managing Director)",
+"contact_name": "Brian Bokman",
+"contact_title": "Landlord representative, Bokman Rock",
+"phone": "not found",
+"email": "not found",
+"contact_url": "https://www.jll.com/en-us/newsroom/osaka-marketplace-signs-35k-sf-lease-at-edgewater-place",
+"size": "123,000 sq ft center",
+"sunday_fit": "Neighborhood center serving south Foster City; new grocery anchor draws shoppers who may also visit market.",
+"concerns": "Grocery anchor (Osaka Marketplace) may object to produce competition; Sunday grocery traffic; long-discussed mixed-use redevelopment.",
+"sources": [
+"https://www.jll.com/en-us/newsroom/osaka-marketplace-signs-35k-sf-lease-at-edgewater-place",
+"https://www.smdailyjournal.com/news/local/edgewater-redevelopment-in-foster-city-back-on-track-shopping-center-owner-seeking-public-input/article_22262c61-ac36-5cd7-b1c5-4ac0a650dd4a.html"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm10",
+"n": 18
+},
+{
+"rank": 11,
+"name": "Marlin Cove Shopping Center",
+"address": "1070 Foster City Blvd, Foster City, CA 94404",
+"city": "Foster City",
+"site_type": "Neighborhood shopping center lot",
+"owner": "unverified (Retail Opportunity Investments Corp. bought it in 2012 per GlobeSt; current owner not confirmed)",
+"manager": "Perform Properties",
+"contact_name": "Specialty Leasing Team (pop-up/short-term); Peter Shenon (property manager); Tommy Gibbs (leasing)",
+"contact_title": "Specialty Leasing; Property Manager; Leasing",
+"phone": "415-993-7366 (specialty leasing); 415-730-7083 (Shenon); 415-358-6800 (Gibbs)",
+"email": "specialtyleasing@performproperties.com; pshenon@performproperties.com; tgibbs@performproperties.com",
+"contact_url": "https://www.performproperties.com/property/marlin-cove-shopping-center/",
+"size": "73,943 sq ft GLA; parking not sourced",
+"sunday_fit": "Manager has a dedicated pop-up/short-term specialty leasing team - easiest path to a parking-lot license; central Foster City.",
+"concerns": "99 Ranch Market anchor (29,300 sf) is busy Sunday mornings and may object to produce competition; lot likely too small for 60 tents + parking.",
+"sources": [
+"https://www.performproperties.com/property/marlin-cove-shopping-center/",
+"https://globest.com/2012/06/05/roic-pays-17m-for-marlin-cove-shopping-center"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm11",
+"n": 19
+},
+{
+"rank": 12,
+"name": "Hayward Park Caltrain Station lot",
+"address": "401 Concar Dr, San Mateo, CA 94402",
+"city": "San Mateo",
+"site_type": "Transit agency surface lot",
+"owner": "Peninsula Corridor Joint Powers Board (Caltrain)",
+"manager": "Caltrain Real Estate & TOD",
+"contact_name": "named contact not found",
+"contact_title": "Caltrain Real Estate (leasing)",
+"phone": "not published",
+"email": "leasing@caltrain.com; 3pp@samtrans.com",
+"contact_url": "https://www.caltrain.com/about-caltrain/doing-business/real-estate-and-transit-oriented-development",
+"size": "213 parking spaces (Caltrain station page)",
+"sunday_fit": "Underused on Sundays; next to SR-92/Concar and Station Park Green housing; Caltrain lists farmers markets as an allowed leasing use.",
+"concerns": "213 spaces is tight for 60 tents plus customer parking (fits ~30 tents); same Caltrain lease process/timeline as Hillsdale.",
+"sources": [
+"https://www.caltrain.com/station/haywardpark",
+"https://www.caltrain.com/about-caltrain/doing-business/real-estate-and-transit-oriented-development"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm12",
+"n": 20
+},
+{
+"rank": 13,
+"name": "Peninsula Jewish Community Center (PJCC)",
+"address": "800 Foster City Blvd, Foster City, CA 94404",
+"city": "Foster City",
+"site_type": "Nonprofit community center lot",
+"owner": "unverified (PJCC occupies site)",
+"manager": "Peninsula Jewish Community Center",
+"contact_name": "named contact not found",
+"contact_title": "PJCC main office",
+"phone": "650-212-7522",
+"email": "info@pjcc.org",
+"contact_url": "https://pjcc.org/farmers-market",
+"size": "not sourced",
+"sunday_fit": "Already hosts a weekly certified farmers' market (Tuesdays 9am-1pm), so it is familiar with market logistics; could add a Sunday day.",
+"concerns": "Sunday is a busy program day at JCCs (classes, sports, Sunday programs) - lot may be needed; existing Tuesday market operator (Urban Table per LocalHarvest, unverified) may have exclusivity.",
+"sources": [
+"https://pjcc.org/farmers-market",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm13",
+"n": 21
+},
+{
+"rank": 14,
+"name": "Bowditch Middle School - parking lot",
+"address": "1450 Tarpon St, Foster City, CA 94404 (per OpenStreetMap)",
+"city": "Foster City",
+"site_type": "Public middle school lot (Civic Center Act use)",
+"owner": "San Mateo-Foster City School District",
+"manager": "SMFCSD Maintenance & Operations / Facilities Use",
+"contact_name": "Heather Rossetti",
+"contact_title": "Administrative Assistant, Facilities Use (non-theater)",
+"phone": "650-312-7825",
+"email": "hrossetti@smfc.k12.ca.us (page link points to dmarzillo@smfc.k12.ca.us - confirm)",
+"contact_url": "https://www.smfc.civicpermits.com ; https://www.smfcsd.net/district-departments/business-services/maintenance-operations-transportation/facilitiesuse-and-civic-permits",
+"size": "not sourced",
+"sunday_fit": "School lot idle on Sundays; district has a formal Civic Permits process (10 business days lead).",
+"concerns": "Residential neighborhood; weekend field users; school-site approval each year; lot size unknown.",
+"sources": [
+"https://www.smfcsd.net/district-departments/business-services/maintenance-operations-transportation/facilitiesuse-and-civic-permits"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm14",
+"n": 22
+},
+{
+"rank": 15,
+"name": "Borel Square",
+"address": "35-93 Bovet Rd (also listed as 1750 S. El Camino Real), San Mateo, CA 94402",
+"city": "San Mateo",
+"site_type": "Neighborhood shopping center lot",
+"owner": "unverified",
+"manager": "Leasing: JLL - Jeffrey Badstubner (Managing Director, Retail Services), Justin Choi (Vice President)",
+"contact_name": "Jeffrey Badstubner",
+"contact_title": "Managing Director, Retail Services, JLL",
+"phone": "not published on listing",
+"email": "not published on listing",
+"contact_url": "https://property.jll.com/listings/borel-square-35-93-bovet-rd-mid-peninsula",
+"size": "~96,700 sq ft center per CommercialCafe search snippet (not fetched)",
+"sunday_fit": "Central location at El Camino/SR-92 near office buildings that are empty on Sundays.",
+"concerns": "Restaurant/retail tenants open Sundays; lot likely too small for 60 tents; owner not identified - broker must relay.",
+"sources": [
+"https://property.jll.com/listings/borel-square-35-93-bovet-rd-mid-peninsula"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm15",
+"n": 23
+},
+{
+"rank": 16,
+"name": "Laurelwood Shopping Center",
+"address": "1212 W. Hillsdale Blvd, San Mateo, CA 94403",
+"city": "San Mateo",
+"site_type": "Neighborhood shopping center lot",
+"owner": "unverified",
+"manager": "Leasing: Matthews Real Estate Investment Services",
+"contact_name": "Marko Buljan",
+"contact_title": "Listing agent, Matthews",
+"phone": "(925) 718-7524; Matthews main (866) 889-0550",
+"email": "marko.buljan@matthews.com; contact@matthews.com",
+"contact_url": "https://www.matthews.com/properties/leasing-laurelwood-shopping-center-san-mateo-ca",
+"size": "not sourced",
+"sunday_fit": "Small center near CSM; some Sunday-morning lot capacity.",
+"concerns": "Small lot; residential neighbors; broker is leasing agent, not owner/manager.",
+"sources": [
+"https://www.matthews.com/properties/leasing-laurelwood-shopping-center-san-mateo-ca"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm16",
+"n": 24
+},
+{
+"rank": 17,
+"name": "Foster City Saturday market lot (Metro Center area)",
+"address": "1010 Metro Center Blvd, Foster City, CA (county lists 'OSH parking lot')",
+"city": "Foster City",
+"site_type": "Retail lot already used by a certified market",
+"owner": "unverified",
+"manager": "unverified",
+"contact_name": "named contact not found",
+"contact_title": "Contact via existing market operator or County Ag Commissioner",
+"phone": "not found",
+"email": "not found",
+"contact_url": "https://www.smcgov.org/agwm/find-certified-farmers-market",
+"size": "not sourced",
+"sunday_fit": "Lot is already permitted/zoned for a certified market (Saturdays 9am-1pm) - Sunday use could piggyback on existing approvals.",
+"concerns": "Existing operator (unverified; AARP listing names 'West Coast Farmers Markets') would likely object or want to run it; owner not identified.",
+"sources": [
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm17",
+"n": 25
+},
+{
+"rank": 18,
+"name": "Franklin Templeton campus",
+"address": "1 Franklin Pkwy, San Mateo, CA 94403",
+"city": "San Mateo",
+"site_type": "Corporate campus",
+"owner": "unverified",
+"manager": "Leasing brokers: Colliers - Tucker Forbes, Kevin Colombo",
+"contact_name": "Tucker Forbes / Kevin Colombo",
+"contact_title": "Leasing brokers, Colliers",
+"phone": "not published",
+"email": "not published",
+"contact_url": "https://www.commercialcafe.com/commercial-property/us/ca/san-mateo/franklin-templeton-hq-1/",
+"size": "listing shows ~519,000 sf available; parking details unclear",
+"sunday_fit": "Large office campus empty on Sundays, off Hwy 92/Hillsdale; space now being marketed for lease.",
+"concerns": "Owner/surface-lot extent unverified; corporate security/insurance; brokers are leasing agents and may not handle event licenses.",
+"sources": [
+"https://www.commercialcafe.com/commercial-property/us/ca/san-mateo/franklin-templeton-hq-1/"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm18",
+"n": 26
+},
+{
+"rank": 19,
+"name": "Seal Point Park",
+"address": "1901 J. Hart Clinton Dr, San Mateo, CA 94403",
+"city": "San Mateo",
+"site_type": "City park (bayfront)",
+"owner": "City of San Mateo",
+"manager": "City of San Mateo Parks & Recreation",
+"contact_name": "named contact not found",
+"contact_title": "Parks & Recreation admin office",
+"phone": "(650) 522-7400",
+"email": "not listed",
+"contact_url": "https://www.cityofsanmateo.org/3384/Seal-Point-Park",
+"size": "parking not sourced (3-acre dog park within park)",
+"sunday_fit": "City-owned, near Bridgepointe / Hwy 92 / Foster City border.",
+"concerns": "Parking supply unverified and likely limited; habitat/Bay Trail users; requires Special Community Event Permit.",
+"sources": [
+"https://www.cityofsanmateo.org/3384/Seal-Point-Park",
+"https://cityofsanmateo.org/556/Contact-Us"
+],
+"region": "San Mateo / Foster City",
+"tier": 2,
+"why": "",
+"id": "sm19",
+"n": 27
+},
+{
+"rank": 2,
+"name": "Millbrae Station – Caltrain-controlled parking (west side) / Millbrae intermodal station",
+"address": "Caltrain side: 100 California Drive; BART side: 200 North Rollins Road, Millbrae, CA 94030",
+"city": "Millbrae",
+"site_type": "Transit station parking (Caltrain/JPB lot; BART garage)",
+"owner": "Shared station. BART owns and operates its garage (bart.gov). Caltrain/Peninsula Corridor Joint Powers Board leases its station property through its Real Estate & TOD team. Exact parcel split unverified.",
+"manager": "Caltrain Real Estate & TOD (Caltrain lots); BART Real Estate/Parking (BART garage)",
+"contact_name": "named contact not found",
+"contact_title": "Caltrain leasing inbox; BART permits via OpenGov portal",
+"phone": "not listed",
+"email": "leasing@caltrain.com (Caltrain says this covers farmers markets); BART: apply at https://bartca.portal.opengov.com",
+"contact_url": "https://www.caltrain.com/about-caltrain/doing-business/real-estate-and-transit-oriented-development",
+"size": "Station total ~2,900 spaces per Wikipedia (2,200-space BART garage); BART 2026 portfolio lists 200 Millbrae spaces available for lease. Caltrain-side lot size not verified from an official source.",
+"sunday_fit": "Good. Caltrain's real-estate page explicitly lists 'recurring farmers markets' as a possible lease use, and the Belmont Sunday market already runs in a Caltrain lot. Commuter parking is light on Sundays. Strong transit access (BART, Caltrain, SamTrans). ~4 mi from downtown San Mateo.",
+"concerns": "Surface lots have been closed for transit-oriented development (BART phase notices; 2020 ABC7). Remaining BART parking is mostly a garage, which is poor for tents. BART's lease program bars 'commercial activity' and needs 25+ spaces for 6+ months. BART one-day event permits are fee-based. Caltrain lease minimum is $500/month. Millbrae has its own Saturday market on Broadway (different day).",
+"sources": [
+"https://www.caltrain.com/about-caltrain/doing-business/real-estate-and-transit-oriented-development",
+"https://www.bart.gov/stations/mlbr",
+"https://www.bart.gov/sites/default/files/2026-07/BART%20Parking%20Opportunities%202026.pdf",
+"https://bart.gov/about/business/permits",
+"https://en.wikipedia.org/wiki/Millbrae_station",
+"https://abc7news.com/5955441/",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "North county",
+"tier": 2,
+"why": "",
+"id": "n2",
+"n": 28
+},
+{
+"rank": 3,
+"name": "Mills High School parking lots",
+"address": "400 Murchison Drive, Millbrae, CA 94030",
+"city": "Millbrae",
+"site_type": "Public high school (Civic Center Act facility use)",
+"owner": "San Mateo Union High School District (SMUHSD)",
+"manager": "SMUHSD Facilities Use Department",
+"contact_name": "Kelvin Coggins (non-theater facilities); Kevin Sanchez",
+"contact_title": "Facilities Use Manager; General Manager of Facilities Use",
+"phone": "650-558-2416 (Coggins); 650-558-2275 (Sanchez); district 650-558-2299",
+"email": "kcoggins@smuhsd.org; kasanchez@smuhsd.org",
+"contact_url": "https://www.smuhsd.org/community/facilities-use/rental-of-facilities-and-fields",
+"size": "not sourced",
+"sunday_fit": "Good. School lots are empty on Sundays. District rents facilities to outside groups through an online permit portal (permit, payment, proof of insurance). ~4 mi from downtown San Mateo, closest no-Sunday-market city.",
+"concerns": "SMUHSD rental page does not say whether parking lots can be rented. Ask about a recurring weekly permit. School-related uses get priority. Lot size not sourced. Mostly residential neighborhood, so neighbors may object to noise. Address is from OSM/Nominatim, not a district page.",
+"sources": [
+"https://www.smuhsd.org/community/facilities-use/rental-of-facilities-and-fields",
+"Coordinates checked via OpenStreetMap Nominatim (nominatim.openstreetmap.org)"
+],
+"region": "North county",
+"tier": 2,
+"why": "",
+"id": "n3",
+"n": 29
+},
+{
+"rank": 4,
+"name": "Capuchino High School parking lots",
+"address": "1501 Magnolia Avenue, San Bruno, CA 94066",
+"city": "San Bruno",
+"site_type": "Public high school (Civic Center Act facility use)",
+"owner": "San Mateo Union High School District (SMUHSD)",
+"manager": "SMUHSD Facilities Use Department",
+"contact_name": "Kelvin Coggins (non-theater facilities); Kevin Sanchez",
+"contact_title": "Facilities Use Manager; General Manager of Facilities Use",
+"phone": "650-558-2416 (Coggins); 650-558-2275 (Sanchez); school main 650-558-2799",
+"email": "kcoggins@smuhsd.org; kasanchez@smuhsd.org",
+"contact_url": "https://www.smuhsd.org/community/facilities-use/rental-of-facilities-and-fields",
+"size": "not sourced",
+"sunday_fit": "Good. School lots are empty on Sundays, and San Bruno has no market on the county list. ~5.5 mi from downtown San Mateo.",
+"concerns": "SMUHSD page does not say whether parking lots can be rented. Lot size not sourced. Residential surroundings.",
+"sources": [
+"https://www.smuhsd.org/community/facilities-use/rental-of-facilities-and-fields",
+"https://chs.smuhsd.org/families/welcome/school-information"
+],
+"region": "North county",
+"tier": 2,
+"why": "",
+"id": "n4",
+"n": 30
+},
+{
+"rank": 6,
+"name": "South San Francisco BART station surface lots",
+"address": "1333 Mission Road, South San Francisco, CA 94080",
+"city": "South San Francisco",
+"site_type": "Transit station parking (surface lots + garage)",
+"owner": "BART (San Francisco Bay Area Rapid Transit District)",
+"manager": "BART Real Estate / Parking programs",
+"contact_name": "named contact not found",
+"contact_title": "BART permit portal (no named staff listed)",
+"phone": "not listed",
+"email": "none listed for special events; apply via OpenGov portal",
+"contact_url": "https://bartca.portal.opengov.com",
+"size": "BART July 2026 leasing portfolio lists 500 SSF spaces available. Station map shows surface 'Fee' and 'Reserved' lots plus a 4-level garage.",
+"sunday_fit": "Fair–good. BART says capacity is available at all times, and there is surplus parking. Transit access is strong. SSF has only a Saturday market (Orange Park).",
+"concerns": "BART's lease program bars commercial activity and requires 25+ spaces for 6+ months. One-day special event permits are fee-based ($220/hr staff time, fee schedule). A weekly market would need a custom agreement (PCFMA once ran a Glen Park station market, per search summary, not verified). ~9.5 mi from San Mateo.",
+"sources": [
+"https://www.bart.gov/stations/ssan",
+"https://www.bart.gov/sites/default/files/docs/BART%20Parking%20South%20San%20Francisco.pdf",
+"https://www.bart.gov/sites/default/files/2026-07/BART%20Parking%20Opportunities%202026.pdf",
+"https://bart.gov/about/business/permits"
+],
+"region": "North county",
+"tier": 2,
+"why": "",
+"id": "n6",
+"n": 31
+},
+{
+"rank": 8,
+"name": "Bayhill Shopping Center",
+"address": "851 Cherry Avenue, San Bruno, CA 94066",
+"city": "San Bruno",
+"site_type": "Grocery-anchored neighborhood shopping center",
+"owner": "Regency Centers (leasing plan copyright Regency Centers, L.P.)",
+"manager": "Regency Centers",
+"contact_name": "Raquel Laman",
+"contact_title": "Leasing Contact",
+"phone": "925-279-1896",
+"email": "raquellaman@regencycenters.com",
+"contact_url": "https://www.regencycenters.com/pdfdocuments/GetPropertyPdf/90012",
+"size": "121,846 SF center; lot space count not sourced",
+"sunday_fit": "Fair. Shoppers already come here (Mollie Stone's, CVS, Starbucks; ~2.1M annual visits per Regency). It sits next to YouTube/Google offices whose lots are empty on weekends. No San Bruno market competition.",
+"concerns": "Grocery-anchored center, so the lot is busy on Sunday mornings and the anchor may object. Mollie Stone's sells produce and may have lease restrictions on competing uses. Contact is leasing, not property management. Ask Regency for its specialty-leasing contact.",
+"sources": [
+"https://www.regencycenters.com/pdfdocuments/GetPropertyPdf/90012"
+],
+"region": "North county",
+"tier": 2,
+"why": "",
+"id": "n8",
+"n": 32
+},
+{
+"rank": 10,
+"name": "Westborough Square",
+"address": "2228-2278 Westborough Blvd, South San Francisco, CA 94080",
+"city": "South San Francisco",
+"site_type": "Grocery/drug-anchored neighborhood shopping center",
+"owner": "unverified (JLL marketed the 100% fee simple interest for sale; listing last updated Feb 28, 2025, and now returns 404, so it may have sold)",
+"manager": "unverified",
+"contact_name": "named contact not found",
+"contact_title": "JLL Capital Markets (listing broker), no named contact retrieved",
+"phone": "not found",
+"email": "not found",
+"contact_url": "https://invest.jll.com/us/en/listings/retail/westborough-square",
+"size": "not sourced",
+"sunday_fit": "Fair. Retail lot in a dense west-SSF residential area with no Sunday market nearby. Tenants include Pacific Supermarket and Walgreens (per search summary of the JLL listing).",
+"concerns": "Owner and manager unknown and may have changed. Grocery anchor means a busy Sunday lot and possible exclusive-use conflicts. Check San Mateo County Assessor records for the owner of record. ~9 mi from San Mateo.",
+"sources": [
+"https://invest.jll.com/us/en/listings/retail/westborough-square"
+],
+"region": "North county",
+"tier": 2,
+"why": "",
+"id": "n10",
+"n": 33
+},
+{
+"rank": 11,
+"name": "Oyster Point Marina/Park parking areas",
+"address": "95 Harbormaster Road #1, South San Francisco, CA 94080",
+"city": "South San Francisco",
+"site_type": "Public marina/park (bayfront)",
+"owner": "City of South San Francisco owns the site per 2023 BCDC presentation; operated by San Mateo County Harbor District under JPA/MOU (2026 status in flux)",
+"manager": "San Mateo County Harbor District",
+"contact_name": "named contact not found",
+"contact_title": "Deputy Secretary (event applications); Harbormaster's Office",
+"phone": "650-583-4400 (District admin); (650) 952-0808 (Harbormaster)",
+"email": "mhadden@smharbor.com (event application submissions)",
+"contact_url": "https://www.smharbor.com/permits-for-events-within-the-harbor-or-marina",
+"size": "not sourced",
+"sunday_fit": "Fair. Scenic waterfront with public parking open 6am–10:30pm daily. Ferry terminal nearby.",
+"concerns": "Remote from residential areas, so little walk-in traffic. City–District operating agreement is being renegotiated (Aug 2026 committee agenda), so authority over permits may shift. Weekend boat-launch and fishing parking demand. Insurance must name the District.",
+"sources": [
+"https://www.smharbor.com/permits-for-events-within-the-harbor-or-marina",
+"https://www.smharbor.com/oyster-point-marina-park-9b9e21d",
+"https://bcdc.ca.gov/wp-content/uploads/sites/354/2023/09/09-07-SSFUpdateOysterPoint-1.pdf",
+"https://www.smharbor.com/files/667cb5d3a/.2026_08_04_Agenda_OPM_Committee.pdf"
+],
+"region": "North county",
+"tier": 2,
+"why": "",
+"id": "n11",
+"n": 34
+},
+{
+"rank": 12,
+"name": "El Camino High School parking lots",
+"address": "1320 Mission Road, South San Francisco, CA 94080",
+"city": "South San Francisco",
+"site_type": "Public high school (Civic Center Act)",
+"owner": "South San Francisco Unified School District",
+"manager": "SSFUSD Facilities Department (Civic Permits system)",
+"contact_name": "named contact not found",
+"contact_title": "SSFUSD Facilities / Business Services",
+"phone": "(650) 877-8700",
+"email": "not listed",
+"contact_url": "https://www.ssfusd.org/departments/business-services/facilities-department/facility-rentals",
+"size": "not sourced",
+"sunday_fit": "Fair. Lots empty on Sundays, next to the SSF BART station.",
+"concerns": "SSFUSD page does not list parking lots as rentable. Ask by phone. Address is from OSM/Nominatim.",
+"sources": [
+"https://www.ssfusd.org/departments/business-services/facilities-department/facility-rentals",
+"Coordinates checked via OpenStreetMap Nominatim (nominatim.openstreetmap.org)"
+],
+"region": "North county",
+"tier": 2,
+"why": "",
+"id": "n12",
+"n": 35
+},
+{
+"rank": 13,
+"name": "Millbrae City Hall / Library parking area",
+"address": "621 Magnolia Avenue (City Hall) / 1 Library Avenue (library), Millbrae, CA 94030",
+"city": "Millbrae",
+"site_type": "Civic center lot",
+"owner": "City of Millbrae (City Hall); library is a San Mateo County Libraries branch. Lot ownership not verified.",
+"manager": "City of Millbrae Recreation Dept (special events)",
+"contact_name": "named contact not found",
+"contact_title": "Recreation Department",
+"phone": "650-259-2360",
+"email": "recreation@ci.millbrae.ca.us",
+"contact_url": "https://ci.millbrae.ca.us/356/Special-Events",
+"size": "not sourced",
+"sunday_fit": "Fair. Civic lots are quiet Sunday mornings. Central Millbrae location.",
+"concerns": "Likely small lot. City fees are high: FY26-27 schedule lists a $628.92 special-event application fee and a $2,016.86 temporary special event permit. Possible overlap with the city-supported Saturday Broadway market.",
+"sources": [
+"https://ci.millbrae.ca.us/356/Special-Events",
+"https://www.ci.millbrae.ca.us/DocumentCenter/View/1484/City-Fee-Schedule-PDF-",
+"Coordinates checked via OpenStreetMap Nominatim (nominatim.openstreetmap.org)"
+],
+"region": "North county",
+"tier": 2,
+"why": "",
+"id": "n13",
+"n": 36
+},
+{
+"rank": 14,
+"name": "San Bruno City Park",
+"address": "251 City Park Way, San Bruno, CA 94066 (Recreation Division address)",
+"city": "San Bruno",
+"site_type": "City park",
+"owner": "City of San Bruno",
+"manager": "San Bruno Community Services Dept",
+"contact_name": "Travis Karlen; Dan Venezia",
+"contact_title": "Community Services Director; Parks Services Manager",
+"phone": "650-616-7181 (Karlen); 650-616-7194 (Venezia)",
+"email": "tkarlen@sanbruno.ca.gov; dvenezia@sanbruno.ca.gov",
+"contact_url": "https://sanbruno.ca.gov/Directory.aspx?did=20",
+"size": "not sourced",
+"sunday_fit": "Fair. Central San Bruno community park. City has no current certified market.",
+"concerns": "Park parking is limited and shared with weekend sports and picnics. Needs a Temporary Use Permit through Community Development, submitted 60 days ahead.",
+"sources": [
+"https://sanbruno.ca.gov/Directory.aspx?did=20",
+"https://sanbruno.ca.gov/439/Facility-Rentals",
+"https://sanbruno.ca.gov/DocumentCenter/View/7606/Temporary-Use-Permit-Application---2025"
+],
+"region": "North county",
+"tier": 2,
+"why": "",
+"id": "n14",
+"n": 37
+},
+{
+"rank": 3,
+"name": "10 Twin Dolphin Drive (vacant former Oracle campus)",
+"address": "10 Twin Dolphin Drive, Redwood City (Redwood Shores), CA 94065 (parcel bounded by Twin Dolphin Dr, Marine Pkwy and Belmont Creek)",
+"city": "Redwood City (Redwood Shores)",
+"site_type": "Vacant office campus awaiting redevelopment (surface lots)",
+"owner": "The Minkoff Group (bought from IQHQ for $56M, closed July 20, 2026)",
+"manager": "unverified",
+"contact_name": "named contact not found",
+"contact_title": "",
+"phone": "not found",
+"email": "not found",
+"contact_url": "https://sfyimby.com/2026/08/preliminary-permits-for-10-twin-dolphin-drive-redwood-city.html",
+"size": "~15 acres; 678 car spaces in several surface lots (SFYIMBY)",
+"sunday_fit": "Very good interim-use candidate: building is vacant, 678 surface spaces, owner has no tenants to displace; highly visible at Marine Pkwy; walkable from Redwood Shores homes.",
+"concerns": "Owner plans demolition and two new R&D buildings (application filed 2026) - market would be temporary (until construction starts); no public contact for Minkoff Group found - approach via Redwood City Planning (project file) or broker networks; vacant-site liability/security.",
+"sources": [
+"https://sfyimby.com/2026/08/preliminary-permits-for-10-twin-dolphin-drive-redwood-city.html",
+"https://traded.co/deals/california/office/sale/dan-minkoff-of-the-minkoff-group-acquires-former-oracle-campus-in-redwood-shores-for-56m/ (via search snippet; page returned 403)"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s3",
+"n": 38
+},
+{
+"rank": 6,
+"name": "Menlo Corporate Center (Kilroy Realty)",
+"address": "4100-4700 Bohannon Drive, Menlo Park, CA 94025 (management office: 4400 Bohannon Dr, Suite 100)",
+"city": "Menlo Park",
+"site_type": "Office campus (7 two-story buildings, surface parking)",
+"owner": "Kilroy Realty (Kilroy's own property site; purchase reported by news)",
+"manager": "Kilroy Realty - Menlo Corporate Center Management Office",
+"contact_name": "named contact not found (management office); search results also mention asset manager Rebecca Barnes and leasing contact Eileen Kong on Kilroy's page, not verified by fetch",
+"contact_title": "Management Office",
+"phone": "650.289.5320",
+"email": "MenloOffice@kilroyrealty.com",
+"contact_url": "https://menlocorporatecenter.kilroyrealty.com/property-overview/",
+"size": "7 two-story buildings (parking count not sourced)",
+"sunday_fit": "Good: weekday office park near US-101/Marsh Rd, empty Sundays; on-site management office makes a license agreement straightforward; serves Menlo Park east side, Belle Haven, North Fair Oaks.",
+"concerns": "COMPETITION: Menlo Park already has a year-round Sunday 9am-1pm certified market (Chestnut St/Crane, downtown, Lions Club) ~2 miles away; office-park setting has no walk-in traffic.",
+"sources": [
+"https://menlocorporatecenter.kilroyrealty.com/property-overview/",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s6",
+"n": 39
+},
+{
+"rank": 7,
+"name": "Meta (Facebook) Classic Campus - 1 Hacker Way parking lot",
+"address": "1 Hacker Way, Menlo Park, CA 94025 (entrances via Willow Rd and Bayfront Expwy)",
+"city": "Menlo Park",
+"site_type": "Corporate HQ campus",
+"owner": "Meta affiliates (Hibiscus Properties LLC / Facebook hold >$4B assessed value in Menlo Park per Palo Alto Online, June 2026); HQ originally under a 15-year lease from 2011 - fee owner of this parcel unverified",
+"manager": "unverified",
+"contact_name": "named contact not found",
+"contact_title": "",
+"phone": "not found",
+"email": "not found",
+"contact_url": "https://www.nbcbayarea.com/news/local/facebook-farmers-market-menlo-park/1979471/?amp=1",
+"size": "not sourced",
+"sunday_fit": "Proven concept: Facebook launched a year-round Sunday 10am-2pm farmers market in this parking lot in Oct 2015; next to Belle Haven, a food-access-limited neighborhood.",
+"concerns": "No evidence the 2015 market still runs and no public Meta community-relations contact verified; Meta's Menlo Park footprint is shrinking and Willow Village paused (2026); corporate security; Menlo Park downtown Sunday market ~3 miles away.",
+"sources": [
+"https://www.nbcbayarea.com/news/local/facebook-farmers-market-menlo-park/1979471/?amp=1",
+"https://www.paloaltoonline.com/menlo-park/2026/06/11/metas-footprint-in-menlo-park-is-shrinking/"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s7",
+"n": 40
+},
+{
+"rank": 8,
+"name": "Sequoia High School",
+"address": "1201 Brewster Avenue, Redwood City, CA 94062",
+"city": "Redwood City",
+"site_type": "Public high school (Sequoia Union HSD) - Civic Center Act facility use",
+"owner": "Sequoia Union High School District",
+"manager": "Sequoia HS facility rentals via Facilitron",
+"contact_name": "Griselda 'Grace' Horton",
+"contact_title": "AVP Secretary (facility rentals contact)",
+"phone": "650.367.9780 ext. 60031; Facilitron support 800-272-2962 ext. 1",
+"email": "not listed (Facilitron support: support@facilitron.com)",
+"contact_url": "https://www.facilitron.com/shs94062",
+"size": "~35-acre campus (CEQA filing via search); parking lot accessed from Elwood Ave (lot size not sourced)",
+"sunday_fit": "Good: school lots empty Sundays; central location next to downtown and Caltrain; Civic Center Act gives a formal application path; nonprofit/community framing may lower fees.",
+"concerns": "Kiwanis Saturday market is ~0.5 mi away on Arguello St; districts may restrict recurring commercial use or charge direct costs + custodial; 2026 facilities master plan (CEQA) could bring construction.",
+"sources": [
+"https://www.sequoiahs.org/resources/facilities-use-calendar"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s8",
+"n": 41
+},
+{
+"rank": 9,
+"name": "Cañada College",
+"address": "4200 Farm Hill Blvd, Redwood City, CA 94061",
+"city": "Redwood City",
+"site_type": "Community college (San Mateo County Community College District)",
+"owner": "San Mateo County Community College District",
+"manager": "Cañada College Facilities Rental Office",
+"contact_name": "Cañada Facilities Rental (general); Kathleen Sullivan-Torrez for fields",
+"contact_title": "Facilities Rental Office; Dean & Athletic Director (fields/tennis courts)",
+"phone": "(650) 306-3270 (Facilities Rental); (650) 381-2236 (Sullivan-Torrez)",
+"email": "canfacilitiesrental@smccd.edu; sullivantorrezk@smccd.edu",
+"contact_url": "https://canadacollege.edu/facilitiesrental/contactus.php",
+"size": "Upper Quad holds up to 2,000 people; parking lot size not sourced",
+"sunday_fit": "Fair-good: campus largely idle Sunday mornings; large lots; SMCCD sister campus (College of San Mateo) already hosts a Saturday farmers market, so district has precedent.",
+"concerns": "Hilltop location off I-280/Farm Hill Blvd, away from foot traffic; rental policy says reserved parking is not included and requests need 60 days' notice to the rental coordinator; Sunday classes/athletics may conflict.",
+"sources": [
+"https://canadacollege.edu/facilitiesrental/contactus.php",
+"https://canadacollege.edu/facilitiesrental/outdoor.php",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s9",
+"n": 42
+},
+{
+"rank": 10,
+"name": "Port of Redwood City - Public Waterfront & Promenade",
+"address": "Port Administration: 675 Seaport Blvd, Redwood City, CA 94063 (venue #16 on Port map, next to fishing pier)",
+"city": "Redwood City",
+"site_type": "Public port waterfront park / parking (special district)",
+"owner": "Port of Redwood City",
+"manager": "Port of Redwood City - Event Permits",
+"contact_name": "named contact not found (Attention: Event Permits)",
+"contact_title": "",
+"phone": "(650) 306-4150",
+"email": "info@redwoodcityport.com",
+"contact_url": "https://www.redwoodcityport.com/events",
+"size": "Promenade permitted for events from ~20 to 2,000+ guests; parking count not stated",
+"sunday_fit": "Good: established event venue with a written permit process; waterfront draw on weekends; adjacent to Pacific Shores lots for overflow parking.",
+"concerns": "Permit application covers one-off events (60-day deadline, deposit, restrooms, COIs) - a recurring weekly market would need a separate agreement; Port is an industrial area; limited on-site parking.",
+"sources": [
+"https://www.redwoodcityport.com/events",
+"https://redwoodcityport.com/publicwaterfront",
+"https://www.redwoodcityport.com/_files/ugd/521530_f33ca0023b1b4c1ea1118901552f4503.pdf?index=true"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s10",
+"n": 43
+},
+{
+"rank": 12,
+"name": "Courthouse Square (downtown plaza)",
+"address": "Courthouse Square, downtown Redwood City, CA 94063 (OSM 37.4867,-122.2297)",
+"city": "Redwood City",
+"site_type": "City-programmed public plaza",
+"owner": "City of Redwood City (programming) - fee ownership of plaza vs. County courthouse not verified",
+"manager": "Redwood City Parks, Recreation & Community Services",
+"contact_name": "Lucas Wilder",
+"contact_title": "Assistant Director, Parks/Special Events, Youth & Sports (per SM Daily Journal snippet)",
+"phone": "650.780.7250 (PRCS general)",
+"email": "lwilder@redwoodcity.org (Courthouse Square events, per city special-events page); recreation@redwoodcity.org",
+"contact_url": "https://www.redwoodcity.org/departments/police-department/information/special-events-permit",
+"size": "not sourced; hosts 'hundreds of events every year' (2026 downtown guide)",
+"sunday_fit": "Fair: high-visibility downtown venue with event infrastructure; Sunday mornings typically quiet downtown.",
+"concerns": "Plaza (not a lot) likely fits fewer than 30-60 tents without street closure; no dedicated customer parking (uses downtown garages); heavily programmed; Kiwanis Saturday market is one block away.",
+"sources": [
+"https://www.redwoodcity.org/departments/police-department/information/special-events-permit (403 to fetch; content via search index)",
+"https://www.smdailyjournal.com/news/local/event-programming-slated-for-summer-in-redwood-city/article_ad0dcf73-d0a2-4f60-b4b6-6b313dfa5618.html (via search snippet)",
+"https://www.redwoodcity.org/Home/Components/Calendar/Event/89551/4566"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s12",
+"n": 44
+},
+{
+"rank": 13,
+"name": "Woodside Central shopping center",
+"address": "2501-2545 El Camino Real, Redwood City, CA 94061",
+"city": "Redwood City",
+"site_type": "Shopping center (Target, Marshalls, Chuck E. Cheese)",
+"owner": "Regency Centers",
+"manager": "Regency Centers",
+"contact_name": "Raquel Laman",
+"contact_title": "Leasing contact, Regency Centers",
+"phone": "925 279 1896",
+"email": "raquellaman@regencycenters.com; info@regencycenters.com",
+"contact_url": "https://www.regencycenters.com/property/detail/631/WoodsideCentral",
+"size": "80,591 SF GLA (parking not sourced)",
+"sunday_fit": "Fair: Regency runs a pop-up program and search results show a 'Parking / Vacant Lot Space at Woodside Central' pop-up listing (popup.regencycenters.com - not fetchable from this session); El Camino visibility.",
+"concerns": "Target and other anchors trade on Sunday - anchors' parking covenants may bar tents; pop-up listing could not be verified directly.",
+"sources": [
+"https://www.regencycenters.com/property/detail/631/WoodsideCentral",
+"https://popup.regencycenters.com/en/united-states/redwood-city/parking-vacant-lot-space-at-woodside-central (search result only)"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s13",
+"n": 45
+},
+{
+"rank": 16,
+"name": "The Marketplace at Redwood Shores",
+"address": "270 Redwood Shores Pkwy (center spans 220-282), Redwood City, CA 94065",
+"city": "Redwood City (Redwood Shores)",
+"site_type": "Grocery-anchored shopping center (Nob Hill)",
+"owner": "unverified",
+"manager": "The Econic Company (leasing)",
+"contact_name": "Nicole Lyon; Stephen Rusher",
+"contact_title": "Leasing brokers, The Econic Company",
+"phone": "not listed",
+"email": "not listed",
+"contact_url": "https://www.commercialsearch.com/commercial-property/us/ca/redwood-city/redwood-shores-marketplace/",
+"size": "120,476 SF on 11.36 acres",
+"sunday_fit": "Fair: center of Redwood Shores; a market could drive shopper traffic.",
+"concerns": "Nob Hill grocery anchor trades heavily on Sundays and may object (competing produce, lost parking); owner not identified.",
+"sources": [
+"https://www.commercialsearch.com/commercial-property/us/ca/redwood-city/redwood-shores-marketplace/"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s16",
+"n": 46
+},
+{
+"rank": 17,
+"name": "Ravenswood shopping center (East Bayshore)",
+"address": "1761 Bayshore Rd E, East Palo Alto, CA 94303",
+"city": "East Palo Alto",
+"site_type": "Retail center by US-101",
+"owner": "unverified",
+"manager": "Cushman & Wakefield (leasing for 30,978 SF space)",
+"contact_name": "Erik Hallgrimson",
+"contact_title": "Vice Chairman, Cushman & Wakefield (San Jose)",
+"phone": "+1 (408) 615-3435",
+"email": "not listed",
+"contact_url": "https://www.cushmanwakefield.com/en/united-states/properties/for-lease/retail/ca/east-palo-alto/1761-bayshore-rd-e/s119844039s119862703-l",
+"size": "30,978 SF space available (center parking not sourced)",
+"sunday_fit": "Fair: 101 frontage; East Palo Alto has no Sunday market (only Fresh Approach Wednesday market).",
+"concerns": "Big-box retail neighbors are busy Sundays; broker handles one vacancy, not the whole center; ownership unknown.",
+"sources": [
+"https://www.cushmanwakefield.com/en/united-states/properties/for-lease/retail/ca/east-palo-alto/1761-bayshore-rd-e/s119844039s119862703-l",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s17",
+"n": 47
+},
+{
+"rank": 18,
+"name": "East Palo Alto city sites - Bell Street Park / City Hall area",
+"address": "Bell Street Park (Bell St & University Ave, next to Senior Center and YMCA); City Hall 2415 University Ave, East Palo Alto, CA 94303",
+"city": "East Palo Alto",
+"site_type": "City park / civic site",
+"owner": "City of East Palo Alto",
+"manager": "Community Services & Recreation Division",
+"contact_name": "Maurice Baker (per search snippet of city P&R page - may be outdated)",
+"contact_title": "Community Services Manager",
+"phone": "650-853-3100 (City Hall); 650.853.5907 (Baker, unverified by fetch)",
+"email": "commservices@cityofepa.org; mbaker@cityofepa.org (unverified by fetch)",
+"contact_url": "https://www.cityofepa.org/node/3941",
+"size": "not sourced",
+"sunday_fit": "Fair: community-centred; no Sunday market in EPA; City could co-sponsor (food access, CalFresh/Market Match).",
+"concerns": "Bell Street Park has no electricity and no restrooms; little dedicated parking; better as a small/community market than 60 tents.",
+"sources": [
+"https://www.cityofepa.org/node/3941",
+"https://www.cityofepa.org/node/23721"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s18",
+"n": 48
+},
+{
+"rank": 20,
+"name": "Stanford Redwood City campus",
+"address": "University Hall 485 Broadway; Barron Garage 2855 Bay Rd; Bay Lot, Redwood City, CA 94063",
+"city": "Redwood City",
+"site_type": "University administrative campus",
+"owner": "Stanford University",
+"manager": "Stanford Transportation / SRWC Operations",
+"contact_name": "named contact not found",
+"contact_title": "",
+"phone": "650.723.9362 (Parking Operations, per search snippet)",
+"email": "parkingoperations@stanford.edu (per search snippet)",
+"contact_url": "https://transportation.stanford.edu/parking-stanford/purchase-parking/event-parking/stanford-redwood-city-campus-event-parking-options",
+"size": "not sourced",
+"sunday_fit": "Weak-fair: weekday admin campus with garage + Bay Lot, idle Sundays.",
+"concerns": "Event venues reserved for SRWC staff / Stanford-sponsored groups; event parking requires a Stanford affiliate sponsor - would need a Stanford partner.",
+"sources": [
+"https://transportation.stanford.edu/parking-stanford/purchase-parking/event-parking/stanford-redwood-city-campus-event-parking-options",
+"https://redwoodcity.stanford.edu/events/srwc/plan-your-next-event"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s20",
+"n": 49
+},
+{
+"rank": 21,
+"name": "Kaiser Permanente Redwood City Medical Center",
+"address": "1100 Veterans Blvd, Redwood City (garage 1250 Veterans Blvd per Patch)",
+"city": "Redwood City",
+"site_type": "Hospital campus (already hosts Tuesday market)",
+"owner": "Kaiser Permanente (unverified by fetch)",
+"manager": "unverified",
+"contact_name": "named contact not found",
+"contact_title": "",
+"phone": "not verified",
+"email": "not verified",
+"contact_url": "https://www.smcgov.org/agwm/find-certified-farmers-market",
+"size": "not sourced",
+"sunday_fit": "Fair: already hosts a certified market (Tue 9:30-1:30, county list), so it is a known market host; garage parking.",
+"concerns": "Hospital operates 7 days - Sunday parking demand; Kaiser site-market programs typically weekday/employee-focused.",
+"sources": [
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "Redwood City / south",
+"tier": 2,
+"why": "",
+"id": "s21",
+"n": 50
+},
+{
+"rank": 20,
+"name": "Central Park / downtown city lots",
+"address": "Central Park bounded by El Camino Real, 5th Ave, Laurel Ave, 9th Ave, San Mateo",
+"city": "San Mateo",
+"site_type": "City park + public parking",
+"owner": "City of San Mateo",
+"manager": "City of San Mateo Parks & Recreation / Public Works",
+"contact_name": "named contact not found",
+"contact_title": "Public Works Counter (Special Community Event Permits)",
+"phone": "650-522-7300",
+"email": "publicworks@cityofsanmateo.org",
+"contact_url": "https://www.cityofsanmateo.org/4801/Special-Community-Events-Permit-Guide-an",
+"size": "16.5-acre park (Wikipedia via search)",
+"sunday_fit": "Iconic downtown park; city lots near downtown.",
+"concerns": "NOT RECOMMENDED: city park in the downtown core, 1.6 mi from the Burlingame Sunday market (the downtown San Mateo Sunday market tried in 2025 moved to Thursdays in 2026); Pavilion lot closed for playground project (expected through Jan 2027).",
+"sources": [
+"https://www.smcgov.org/agwm/find-certified-farmers-market",
+"https://www.cityofsanmateo.org/4801/Special-Community-Events-Permit-Guide-an"
+],
+"region": "San Mateo / Foster City",
+"tier": 3,
+"why": "",
+"id": "sm20",
+"n": 51
+},
+{
+"rank": 15,
+"name": "Burlingame High School parking lots",
+"address": "1 Mangini Way, Burlingame, CA 94010",
+"city": "Burlingame",
+"site_type": "Public high school (Civic Center Act)",
+"owner": "San Mateo Union High School District",
+"manager": "SMUHSD Facilities Use Department",
+"contact_name": "Kelvin Coggins; Kevin Sanchez",
+"contact_title": "Facilities Use Manager; General Manager of Facilities Use",
+"phone": "650-558-2416; 650-558-2275",
+"email": "kcoggins@smuhsd.org; kasanchez@smuhsd.org",
+"contact_url": "https://www.smuhsd.org/community/facilities-use/rental-of-facilities-and-fields",
+"size": "not sourced",
+"sunday_fit": "Weak. COMPETES directly with the Burlingame Fresh Market (Sundays 9am–1pm, Park Rd, about 0.3 mi away).",
+"concerns": "Direct competition with an existing Sunday market run by the Burlingame Chamber. Parking-lot rental not confirmed.",
+"sources": [
+"https://www.smuhsd.org/community/facilities-use/rental-of-facilities-and-fields",
+"https://www.burlingame.org/parksandrec/facilities/facilities_and_rentals/additional_rental_facilities_burlingame.php",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "North county",
+"tier": 3,
+"why": "",
+"id": "n15",
+"n": 52
+},
+{
+"rank": 16,
+"name": "Bayside Park / Bayside Fields lot",
+"address": "1125 Airport Blvd, Burlingame, CA 94010",
+"city": "Burlingame",
+"site_type": "City park / bayfront athletic complex",
+"owner": "City of Burlingame",
+"manager": "Burlingame Parks & Recreation",
+"contact_name": "Nicole Acquisti",
+"contact_title": "Deputy Director of Parks and Recreation",
+"phone": "650.558.7337; Recreation main 650.558.7300",
+"email": "nacquisti@burlingame.org; recreation@burlingame.org",
+"contact_url": "https://www.burlingame.org/Directory.aspx?did=55",
+"size": "not sourced",
+"sunday_fit": "Weak. COMPETES with Burlingame's Sunday market about 1 mi away. Lot is used by weekend youth sports.",
+"concerns": "Sports-league parking demand on weekend mornings. Bayfront location has little walk-in traffic. Competes with an existing market.",
+"sources": [
+"https://www.burlingame.org/Directory.aspx?did=55",
+"https://burlingame.org/parksandrec/facilities/parks_and_playgrounds/",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "North county",
+"tier": 3,
+"why": "",
+"id": "n16",
+"n": 53
+},
+{
+"rank": 17,
+"name": "Belmont Sports Complex",
+"address": "550 Island Parkway, Belmont, CA 94002 (per search; OSM places complex on Island Pkwy)",
+"city": "Belmont",
+"site_type": "City sports complex",
+"owner": "City of Belmont",
+"manager": "Belmont Parks & Recreation",
+"contact_name": "named contact not found",
+"contact_title": "Parks and Recreation Office",
+"phone": "(650) 595-7441",
+"email": "parksrec@belmont.gov",
+"contact_url": "https://www.belmont.gov/departments/parks-and-recreation/rentals",
+"size": "not sourced",
+"sunday_fit": "Weak. COMPETES with the Belmont Farmers Market (Sundays 9am–1pm, Caltrain lot, about 0.6 mi away). Weekend sports use.",
+"concerns": "Direct competition with the PCFMA-run Belmont Sunday market. Belmont.gov blocked automated fetch, so contact details come from search snippets of belmont.gov pages.",
+"sources": [
+"https://www.belmont.gov/departments/parks-and-recreation/rentals",
+"https://pcfma.org/belmont",
+"https://www.smcgov.org/agwm/find-certified-farmers-market",
+"Coordinates checked via OpenStreetMap Nominatim (nominatim.openstreetmap.org)"
+],
+"region": "North county",
+"tier": 3,
+"why": "",
+"id": "n17",
+"n": 54
+},
+{
+"rank": 18,
+"name": "Carlmont Village shopping center",
+"address": "1001-1049 Alameda de las Pulgas, Belmont, CA 94002",
+"city": "Belmont",
+"site_type": "Neighborhood shopping center",
+"owner": "unverified",
+"manager": "unverified",
+"contact_name": "Matt Sweeney / Josh Shumsky (leasing brokers, per listing snippet)",
+"contact_title": "Brokers, The Econic Company",
+"phone": "(408) 400-7017 (Econic Company main line, third-party directories – unverified)",
+"email": "not found",
+"contact_url": "https://www.commercialcafe.com/commercial-property/us/ca/belmont/carlmont-village",
+"size": "not sourced",
+"sunday_fit": "Weak. COMPETES with the Belmont Sunday market about 1.2 mi away. Grocery-anchored center (Lunardi's, per blog), so the lot is busy on Sundays.",
+"concerns": "Owner not verified. The broker represents leasing, not events. Competes with the existing market.",
+"sources": [
+"https://www.commercialcafe.com/commercial-property/us/ca/belmont/carlmont-village",
+"https://www.smcgov.org/agwm/find-certified-farmers-market"
+],
+"region": "North county",
+"tier": 3,
+"why": "",
+"id": "n18",
+"n": 55
+},
+{
+"rank": 19,
+"name": "Notre Dame de Namur University campus lots",
+"address": "1500 Ralston Avenue, Belmont, CA 94002",
+"city": "Belmont",
+"site_type": "University campus (sold to UC Investments, NDNU leasing back)",
+"owner": "UC Investments (Regents of the University of California), sale completed Sept 2025",
+"manager": "NDNU (occupant for up to ~5 years)",
+"contact_name": "named contact not found",
+"contact_title": "named contact not found",
+"phone": "not found",
+"email": "not found",
+"contact_url": "https://ndnu.edu/press-release/ndnu-announces-completed-sale-of-belmont-campus-to-uc-investments.html",
+"size": "not sourced",
+"sunday_fit": "Weak. COMPETES with the Belmont Sunday market about 0.6 mi away.",
+"concerns": "Two-party approval (UC owner plus NDNU tenant). Hillside campus. Competes with the existing market.",
+"sources": [
+"https://ndnu.edu/press-release/ndnu-announces-completed-sale-of-belmont-campus-to-uc-investments.html"
+],
+"region": "North county",
+"tier": 3,
+"why": "",
+"id": "n19",
+"n": 56
+},
+{
+"rank": 20,
+"name": "Twin Pines Park",
+"address": "30 Twin Pines Lane, Belmont, CA 94002",
+"city": "Belmont",
+"site_type": "City park",
+"owner": "City of Belmont",
+"manager": "Belmont Parks & Recreation",
+"contact_name": "named contact not found",
+"contact_title": "Parks and Recreation Office",
+"phone": "(650) 595-7441",
+"email": "parksrec@belmont.gov",
+"contact_url": "https://www.belmont.gov/departments/parks-and-recreation/rentals",
+"size": "not sourced",
+"sunday_fit": "Weak. COMPETES with the Belmont Sunday market about 0.4 mi away. Parking is limited.",
+"concerns": "Third-party listings say the park's lots fill up. Competes with the existing market.",
+"sources": [
+"https://www.belmont.gov/departments/parks-and-recreation/rentals",
+"https://pcfma.org/belmont"
+],
+"region": "North county",
+"tier": 3,
+"why": "",
+"id": "n20",
+"n": 57
+},
+{
+"rank": 11,
+"name": "Menlo-Atherton High School",
+"address": "555 Middlefield Road, Atherton, CA (ZIP shown as 94025 and 94027 on school page)",
+"city": "Atherton",
+"site_type": "Public high school (Sequoia Union HSD) - Civic Center Act facility use",
+"owner": "Sequoia Union High School District",
+"manager": "M-A facility use via Facilitron",
+"contact_name": "named contact not found (school facility-use line)",
+"contact_title": "",
+"phone": "650.322.5311 ext. 50134 (facility use); Facilitron 800-272-2962 ext. 1",
+"email": "support@facilitron.com (Facilitron support)",
+"contact_url": "https://www.facilitron.com/mahs94027",
+"size": "not sourced",
+"sunday_fit": "Fair-good: school lots empty on Sundays; only realistic large-lot option in Atherton; serves Atherton, North Fair Oaks, Menlo Park.",
+"concerns": "Menlo Park's Sunday market is ~1.5 miles away; Atherton is residential with strict use norms; district approval required.",
+"sources": [
+"https://www.mabears.org/students/forms/facility-use"
+],
+"region": "Redwood City / south",
+"tier": 3,
+"why": "",
+"id": "s11",
+"n": 58
+},
+{
+"rank": 14,
+"name": "San Carlos Airport (County of San Mateo) - landside lots",
+"address": "Airports Division office: 620 Airport Drive, Ste 10, San Carlos, CA 94070 (terminal building)",
+"city": "San Carlos",
+"site_type": "County general-aviation airport",
+"owner": "County of San Mateo (Public Works - Airports Division)",
+"manager": "San Mateo County Airports Division",
+"contact_name": "named contact not found",
+"contact_title": "",
+"phone": "(650) 573-3700",
+"email": "airports@smcgov.org",
+"contact_url": "https://www.smcgov.org/publicworks/san-mateo-county-airports-contact",
+"size": "not sourced",
+"sunday_fit": "Fair: county land adjacent to US-101 and Redwood Shores; hosted Airport Day (parking on Skyway Rd).",
+"concerns": "COMPETITION: San Carlos already has a year-round Sunday 9am-1pm certified market on Laurel St (Urban Village) ~1.5 mi away; FAA grant assurances restrict non-aeronautical use and require fair-market rent; no published event-permit process found.",
+"sources": [
+"https://www.smcgov.org/publicworks/san-mateo-county-airports-contact",
+"https://www.cityofsancarlos.org/business_detail_T10_R23.php"
+],
+"region": "Redwood City / south",
+"tier": 3,
+"why": "",
+"id": "s14",
+"n": 59
+},
+{
+"rank": 15,
+"name": "Hiller Aviation Museum lot",
+"address": "601 Skyway Rd, San Carlos, CA 94070",
+"city": "San Carlos",
+"site_type": "Nonprofit museum on airport land (private event venue)",
+"owner": "unverified (museum on San Carlos Airport property)",
+"manager": "Hiller Aviation Museum",
+"contact_name": "Lanie Agulay",
+"contact_title": "Events Manager",
+"phone": "(650) 654-0200 x205",
+"email": "lanie@hiller.org",
+"contact_url": "https://www.hiller.org/private-events",
+"size": "not sourced (free museum parking lot)",
+"sunday_fit": "Fair: event-oriented operator, family audience; could co-brand.",
+"concerns": "Museum is open to visitors and needs its lot on Sundays; lot likely too small for 60 tents + parking; San Carlos Sunday market competition; outdoor/lot rental not offered on its page.",
+"sources": [
+"https://www.hiller.org/private-events"
+],
+"region": "Redwood City / south",
+"tier": 3,
+"why": "",
+"id": "s15",
+"n": 60
+},
+{
+"rank": 19,
+"name": "Menlo College",
+"address": "1000 El Camino Real, Atherton, CA 94027",
+"city": "Atherton",
+"site_type": "Private college (Conference Services)",
+"owner": "Menlo College",
+"manager": "Menlo College Conference Services",
+"contact_name": "named contact not found (Conference Coordinator)",
+"contact_title": "Conference Coordinator",
+"phone": "650-543-3753 (general)",
+"email": "conferences@menlo.edu (page's link points to summerhousing@menlo.edu - confirm)",
+"contact_url": "https://www.menlo.edu/about/conference-services/",
+"size": "not sourced",
+"sunday_fit": "Fair: campus quiet Sunday mornings; El Camino frontage.",
+"concerns": "Atherton residential context; parking specifics not published; Menlo Park Sunday market ~1 mile.",
+"sources": [
+"https://www.menlo.edu/about/conference-services/"
+],
+"region": "Redwood City / south",
+"tier": 3,
+"why": "",
+"id": "s19",
+"n": 61
+}
+]</script>
+<script>
+(function(){
+  var SITES=JSON.parse(document.getElementById('data').textContent);
+  var strip=[
+    ['Daly City','gap-ish','Stonestown (SF) nearby'],['South SF','gap','No Sunday market'],['San Bruno','gap','No Sunday market'],['Millbrae','gap','Sat only'],
+    ['Burlingame','sun','Sun 9–1'],['San Mateo','moved','Downtown: Sun→Thu 2026'],['Foster City','gap','Sat & Tue only'],['Belmont','sun','Sun 9–1'],
+    ['Redwood Shores','gap','None'],['San Carlos','sun','Sun 9–1'],['Redwood City','gap','Sat Apr–Nov only'],['Menlo Park','sun','Sun 9–1'],
+    ['Palo Alto','sun','Cal Ave Sun 9–1'],['Mountain View','sun','Sun 9–1'],['Cupertino','sun','De Anza Sun 9–1']];
+  var s=document.getElementById('strip');
+  strip.forEach(function(x){var d=document.createElement('div');d.className='stop';
+    var cls=x[1]==='gap-ish'?'':x[1];
+    d.innerHTML='<span class="dot '+cls+'"></span><span class="nm"></span><span class="sub"></span>';
+    d.querySelector('.nm').textContent=x[0];d.querySelector('.sub').textContent=x[2];s.appendChild(d);});
+
+  function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function linkify(t){var e=esc(t);return e.replace(/(https?:\/\/[^\s|;,)]+)/g,function(u){return '<a href="'+u+'" target="_blank" rel="noopener">'+u.replace(/^https?:\/\/(www\.)?/,'').slice(0,70)+'</a>';});}
+  var tierLabel={1:'Tier 1 · call first',2:'Tier 2',3:'Tier 3'};
+  var box=document.getElementById('sites');
+  SITES.forEach(function(x){
+    var el=document.createElement('article');el.className='site'+(x.tier===1?' tier1':'');
+    var contactName=[x.contact_name,x.contact_title].filter(Boolean).join(', ');
+    var rows=[['Contact',contactName],['Phone',x.phone],['Email',x.email],['Web',x.contact_url],['Owner',x.owner],['Manager',x.manager]]
+      .filter(function(r){return r[1]&&String(r[1]).trim();})
+      .map(function(r){return '<dt>'+r[0]+'</dt><dd>'+(r[0]==='Web'?linkify(r[1]):esc(r[1]))+'</dd>';}).join('');
+    var srcs=(x.sources||[]).map(function(u){return '<div>'+linkify(u)+'</div>';}).join('');
+    el.innerHTML='<div class="top"><span class="num">#'+x.n+' · '+esc(x.region)+'</span><span class="chip t'+x.tier+'">'+tierLabel[x.tier]+'</span></div>'+
+      '<div><h3>'+esc(x.name)+'</h3><div class="addr">'+esc(x.address)+'</div></div>'+
+      (x.why?'<p class="why">'+esc(x.why)+'</p>':'')+
+      '<dl class="contact">'+rows+'</dl>'+
+      '<details><summary>Size, Sunday fit, concerns, sources</summary><div class="body">'+
+      '<div><div class="lbl">Type · size</div>'+esc(x.site_type)+(x.size?' · '+esc(x.size):'')+'</div>'+
+      '<div><div class="lbl">Sunday fit</div>'+esc(x.sunday_fit)+'</div>'+
+      '<div><div class="lbl">Concerns</div>'+esc(x.concerns)+'</div>'+
+      '<div><div class="lbl">Sources</div><div class="srcs">'+srcs+'</div></div></div></details>';
+    el.dataset.tier=x.tier;el.dataset.region=x.region;
+    el.dataset.text=[x.name,x.address,x.city,x.contact_name,x.manager,x.owner,x.site_type,x.email].join(' ').toLowerCase();
+    box.appendChild(el);
+  });
+  var q=document.getElementById('q'),t=document.getElementById('tier'),r=document.getElementById('region'),c=document.getElementById('count');
+  function apply(){var qq=q.value.trim().toLowerCase(),n=0;
+    Array.prototype.forEach.call(box.children,function(el){var ok=(!t.value||el.dataset.tier===t.value)&&(!r.value||el.dataset.region===r.value)&&(!qq||el.dataset.text.indexOf(qq)>-1);el.hidden=!ok;if(ok)n++;});
+    c.textContent=n+' of '+SITES.length+' sites';}
+  [q,t,r].forEach(function(e){e.addEventListener('input',apply);});apply();
+  document.getElementById('copyTpl').addEventListener('click',function(){var b=this,txt=document.getElementById('tpl').textContent;
+    function sel(){var rg=document.createRange();rg.selectNodeContents(document.getElementById('tpl'));var s=getSelection();s.removeAllRanges();s.addRange(rg);b.textContent='Selected, press Ctrl+C';}
+    try{navigator.clipboard.writeText(txt).then(function(){b.textContent='Copied';},sel);}catch(e){sel();}});
+})();
+</script>
