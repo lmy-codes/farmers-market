@@ -2,3 +2,4 @@ build/report.html
 build/directory.html
 node_modules/
 .DS_Store
+build/handbook/handbook.html

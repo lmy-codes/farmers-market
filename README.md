@@ -8,6 +8,7 @@ Research and pitch materials for starting a Sunday certified farmers' market aro
 |---|---|---|
 | [`reports/01_Market_Analysis_Report.pdf`](reports/01_Market_Analysis_Report.pdf) | Findings, existing Sunday markets, where the gap is, recommendation, value proposition, permits, next steps (12 pages) | Our team, the farmer partner |
 | [`reports/02_Site_and_Contact_Directory.pdf`](reports/02_Site_and_Contact_Directory.pdf) | All 124 candidate sites (61 from round 1, 63 added in round 2 covering Daly City, the coast and more of the north and mid county) with owner, manager, contact, phone, email, concerns and sources (70 pages) | Our team, for outreach |
+| [`reports/03_Compliance_Handbook.pdf`](reports/03_Compliance_Handbook.pdf) | **Start here if you are new.** 53-page beginner’s handbook on every legal and compliance requirement: market certification, farmer rules, scales, food safety, CalFresh/EBT, fines and real enforcement stories, business setup, nonprofit route, sales tax, contracts, insurance, hiring, site permits, and records. 132 linked original sources; includes a launch checklist, compliance calendar, contact list, glossary and quizzes | Whole team |
 | [`decks/01_Farmer_Partner_Pitch.pptx`](decks/01_Farmer_Partner_Pitch.pptx) ([PDF](decks/01_Farmer_Partner_Pitch.pdf)) | 11-slide pitch to the farmer partner | Farmer partner meeting |
 | [`decks/02_Landlord_Pitch.pptx`](decks/02_Landlord_Pitch.pptx) ([PDF](decks/02_Landlord_Pitch.pdf)) | 6-slide proposal for property owners. Fill in `[Property name]` and the rent terms before sending | Site owners and managers |
 | [`data/Sunday_Market_Sites_Contacts.xlsx`](data/Sunday_Market_Sites_Contacts.xlsx) | Call tracker: all 124 sites, plus Status, Date contacted and Notes columns | Our team |
@@ -27,12 +28,12 @@ Research and pitch materials for starting a Sunday certified farmers' market aro
 ## Folder layout
 
 ```
-reports/   PDF reports (analysis + site directory)
+reports/   PDF reports (analysis, site directory, compliance handbook)
 decks/     Slide decks (.pptx) with PDF exports
 data/      sites.json / sites.csv / call-tracker .xlsx
 research/  Full research notes with source URLs, one per research area
 web/       Interactive HTML version of the report
-build/     Scripts that regenerate the PDFs and decks from data/sites.json
+build/     Scripts that regenerate the PDFs and decks (handbook source in build/handbook/)
 ```
 
 ## Rebuilding
@@ -42,6 +43,7 @@ Edit `data/sites.json`, then:
 ```bash
 python3 build/make_pdfs.py && node build/render_pdfs.js   # needs Playwright + Chromium
 node build/make_decks.js                                   # needs pptxgenjs, react, react-dom, react-icons, sharp
+python3 build/handbook/make_handbook.py && node build/handbook/render_handbook.js   # compliance handbook
 ```
 
 ## Caveats
