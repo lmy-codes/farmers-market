@@ -62,21 +62,43 @@ Thank you,
 
 ---
 
-## C. Churches and faith communities
+## C. Catholic and Sunday-worship churches
 
-*Our partner is opening a market at a church in Cupertino. Many churches have large lots that aren't full outside service times. Offer to fit around services.*
+*Read `reports/04_Funding_and_Church_Lots_Brief.pdf` (Part B) first. The Archdiocese of San Francisco's policy forbids for-profit rentals of parish property except in rare or temporary cases. Don't offer a "rental fee." Offer a pilot, a community-benefit framing, and an arrangement that protects the church's tax exemption. Best targets are parishes with a single Sunday Mass, such as St. Luke (Foster City, 8:30am) and St. Matthias (Redwood City, 9:45am).*
 
 **Subject:** A Sunday farmers' market for the [Church name] community
 
 Dear [Father / Pastor / Name],
 
-I'm [Your name] with [Company]. We run certified farmers' markets with local California farmers, and we're looking for a community-minded home for a Sunday market in [City]. [Church name] came to mind because of its location and the space it has.
+I'm [Your name] with [Company]. We work with local California farmers to run certified farmers' markets, and we're looking for a community-minded home for a Sunday market in [City]. [Church name] came to mind because of its location and its space.
 
-We'd plan the market around your services, using only part of the lot and setting the hours you're comfortable with, so parishioners can shop before or after Mass. We handle permits, insurance, setup and cleanup, and the church would receive a regular rental fee.
+We'd plan around your Mass schedule: starting after [last Mass time], using only part of the lot, and keeping the entrance and accessible parking clear. We'd also like the market to give back to the parish, for example with a booth for your St. Vincent de Paul or ministry groups and produce donations to your food pantry.
 
-Our partner is a family farmer who has sold directly to Bay Area families for years. We're currently setting up a similar market at a church in Cupertino.
+We handle the permits, insurance (naming the Archdiocese as additional insured), setup and cleanup. We know church property has to be used carefully to protect its tax exemption, so we'd suggest a short pilot under your standard occasional-use process and an arrangement your finance council and the Chancery are comfortable with.
 
-Would you be open to a short conversation about whether this could work for your community?
+Would you be open to a short conversation?
+
+With thanks,
+[Your name]
+[Company] · [Phone] · [Email]
+
+---
+
+## C2. Saturday-worship congregations (Seventh-day Adventist churches, synagogues)
+
+*Sunday is their quiet day, so there is no service conflict. For SDA churches, the local conference (Central California Conference) legally owns the property, so copy or follow up with the conference treasurer. For synagogues, ask about Sunday school schedules.*
+
+**Subject:** Putting your Sunday parking lot to work for the community
+
+Dear [Pastor / Rabbi / Executive Director / Name],
+
+I'm [Your name] with [Company]. We work with local California farmers to run certified farmers' markets, and we're looking for a Sunday-morning home for a new market in [City].
+
+Since your congregation gathers on [Saturday / the Sabbath], your lot is often quiet on Sundays, which could make [Congregation name] a natural fit. We're thinking of Sunday mornings only, roughly 9am to 1pm, with the lot cleaned and cleared by mid-afternoon.
+
+We'd handle the county certification, city permits, insurance (naming [Congregation / Conference] as additional insured), setup and cleanup. We're open to whatever arrangement works for your board and protects your tax exemption, and the market could also support your community programs, for example with a booth for your food or outreach ministry.
+
+Could we set up a short call or a site visit?
 
 With thanks,
 [Your name]

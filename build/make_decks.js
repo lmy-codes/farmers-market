@@ -38,7 +38,7 @@ async function farmerDeck() {
   s = pres.addSlide({ masterName: 'DARK', sectionTitle: 'Opening' });
   s.addText('A Sunday market for San Mateo', { placeholder: 'title' });
   s.addText('Partnership proposal: you bring the certificate and the farmers, we bring the site, the permits, the crew and the customers', { placeholder: 'body' });
-  s.addNotes('Open with the gap, then show we did the work: 124 researched sites. End with a concrete ask.');
+  s.addNotes('Open with the gap, then show we did the work: 161 researched sites. End with a concrete ask.');
 
   s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Opening' });
   s.addText('San Mateo has 103,000 people and no Sunday market', { placeholder: 'title' });
@@ -79,7 +79,7 @@ async function farmerDeck() {
   s.addText('We recommend leading with the Event Center and keeping Skyline College or South SF ready as a second market.', tb({ x:0.6, y:6.45, w:12.1, h:0.4, fontSize:14, italic:true, color:C.accent1 }));
 
   s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Market' });
-  s.addText('124 sites researched, with who controls each one', { placeholder: 'title' });
+  s.addText('161 sites researched, with who controls each one', { placeholder: 'title' });
   const rows=[['Site','City','Why it’s strong','Who to call'],
    ['SM County Event Center','San Mateo','3,687 spaces; venue lists farmers markets as a use','Sharon Lee, (650) 574-3247'],
    ['Hillsdale Caltrain lots','San Mateo','Caltrain lists farmers markets as a lease use','leasing@caltrain.com'],
@@ -91,7 +91,7 @@ async function farmerDeck() {
    ['Cow Palace','Daly City','State fair-board land, ~2,200 spaces','Andrew Shreve, 415-404-4100']];
   s.addTable(rows.map((r,i)=>r.map(c=>({ text:c, options:{ bold:i===0, color: i===0?C.background1:C.text1, fill:{ color: i===0?C.accent1:(i%2?C.background1:C.background2) } } }))),
     { x:0.6, y:1.55, w:12.1, colW:[3.1,1.8,4.3,2.9], fontSize:13, rowH:0.5, border:{ type:'solid', pt:0.5, color:'D9E1D6' }, valign:'middle', margin:[0.04,0.1,0.04,0.1] });
-  s.addText('Full directory, 124 sites with owners, managers, phones, emails and sources: reports/02_Site_and_Contact_Directory.pdf', tb({ x:0.6, y:6.45, w:12.1, h:0.35, fontSize:12, color:C.accent4 }));
+  s.addText('Full directory, 161 sites with owners, managers, phones, emails and sources: reports/02_Site_and_Contact_Directory.pdf', tb({ x:0.6, y:6.45, w:12.1, h:0.35, fontSize:12, color:C.accent4 }));
 
   pres.addSection({ title: 'Partnership' });
   s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Partnership' });
@@ -148,7 +148,7 @@ async function farmerDeck() {
   pres.addSection({ title: 'Next steps' });
   s = pres.addSlide({ masterName: 'CONTENT', sectionTitle: 'Next steps' });
   s.addText('From handshake to opening day', { placeholder: 'title' });
-  const steps=[['Week 1','Call the downtown and Bay Meadows operators to learn why their markets ended; confirm the structure with the Agricultural Commissioner'],['Week 1–2','You confirm how many farms are free on Sundays, which sets the market size'],['Week 2–3','We contact the 22 priority sites, starting with the Event Center and Caltrain'],['Week 3–4','Walk the top two sites together; a lawyer reviews the agreement'],['Week 4','File the city permit (90 days’ notice in San Mateo)'],['Spring 2027','Opening Sunday']];
+  const steps=[['Week 1','Call the downtown and Bay Meadows operators to learn why their markets ended; confirm the structure with the Agricultural Commissioner'],['Week 1–2','You confirm how many farms are free on Sundays, which sets the market size'],['Week 2–3','We contact the 24 priority sites, starting with the Event Center and Caltrain'],['Week 3–4','Walk the top two sites together; a lawyer reviews the agreement'],['Week 4','File the city permit (90 days’ notice in San Mateo)'],['Spring 2027','Opening Sunday']];
   steps.forEach((st,i)=>{ const x=0.6+i*2.04;
     s.addShape(pres.shapes.OVAL,{ x:x+0.62, y:1.75, w:0.6, h:0.6, fill:{color: i===5?C.accent2:C.accent1}, line:{color: i===5?C.accent2:C.accent1}, objectName:'step'+i });
     s.addText(String(i+1), tb({ x:x+0.62, y:1.75, w:0.6, h:0.6, fontSize:18, bold:true, color:C.background1, align:'center', valign:'middle' }));

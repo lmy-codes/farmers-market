@@ -34,8 +34,8 @@ rep=re.sub(r'<script id="data".*?</script>\s*<script>.*?</script>','<script>(fun
 strip=[['Daly City','','Stonestown (SF) nearby'],['South SF','gap','No Sunday market'],['San Bruno','gap','No Sunday market'],['Millbrae','gap','Sat only'],['Burlingame','sun','Sun 9–1'],['San Mateo','moved','Downtown: Sun→Thu 2026'],['Foster City','gap','Sat & Tue only'],['Belmont','sun','Sun 9–1'],['Redwood Shores','gap','None'],['San Carlos','sun','Sun 9–1'],['Redwood City','gap','Sat Apr–Nov only'],['Menlo Park','sun','Sun 9–1'],['Palo Alto','sun','Cal Ave Sun 9–1'],['Mountain View','sun','Sun 9–1'],['Cupertino','sun','De Anza Sun 9–1']]
 rep=rep.replace('STRIPDATA',json.dumps(strip))
 rows=''.join(f"<tr><td class='num'>{s['n']}</td><td><strong>{e(s['name'])}</strong><br><span class='small'>{e(s['address'])}</span></td><td>{e(s['why'])}</td><td>{e(', '.join(x for x in [s.get('contact_name'),s.get('contact_title')] if x))}<br>{e(s.get('phone'))}<br>{e(s.get('email'))}</td></tr>" for s in sites if s['tier']==1)
-pri=f"""<section class="newpage"><div class="head"><div class="eyebrow">Priority sites · Tier 1 of 124</div><h2>The 22 sites to call first</h2>
-<p class="small">The full list of 124 sites, with owners, managers, concerns and sources for each one, is in <strong>02_Site_and_Contact_Directory.pdf</strong> and in the spreadsheet in <code>data/</code>.</p></div>
+pri=f"""<section class="newpage"><div class="head"><div class="eyebrow">Priority sites · Tier 1 of 161</div><h2>The 24 sites to call first</h2>
+<p class="small">The full list of 161 sites, with owners, managers, concerns and sources for each one, is in <strong>02_Site_and_Contact_Directory.pdf</strong> and in the spreadsheet in <code>data/</code>.</p></div>
 <div class="tbl"><table><thead><tr><th>#</th><th>Site</th><th>Why it’s on the list</th><th>Contact</th></tr></thead><tbody>{rows}</tbody></table></div></section>"""
 rep=rep.replace('__PRIORITY__',pri)
 # page breaks before major sections
@@ -63,7 +63,7 @@ for reg in regions:
     blocks.append(f'<h2 class="reg">{e(reg)} <span>· {len(rs)} sites</span></h2>')
     for s in sorted(rs,key=lambda x:x['n']):
         dl=''.join(f'<dt>{k}</dt><dd>{e(v)}</dd>' for k,v in [('Contact',', '.join(x for x in [s.get('contact_name'),s.get('contact_title')] if x)),('Phone',s.get('phone')),('Email',s.get('email')),('Web / form',s.get('contact_url')),('Owner',s.get('owner')),('Manager',s.get('manager')),('Type',s.get('site_type')),('Size',s.get('size'))] if v)
-        blocks.append(f"""<article class="site t{s['tier']}"><div class="hd"><span class="n">#{s['n']}{' · new' if s.get('round')=='Round 2' else ''}</span><h3>{e(s['name'])}</h3><span class="chip c{s['tier']}">{tl[s['tier']]}</span></div>
+        blocks.append(f"""<article class="site t{s['tier']}"><div class="hd"><span class="n">#{s['n']}{' · new' if s.get('round','').startswith(('Round 2','Round 3')) else ''}</span><h3>{e(s['name'])}</h3><span class="chip c{s['tier']}">{tl[s['tier']]}</span></div>
 <div class="addr">{e(s['address'])}</div>{f"<p class='why'>{e(s['why'])}</p>" if s['why'] else ''}
 <dl>{dl}</dl><div class="cols"><div><div class="lbl">Sunday fit</div><p>{e(s['sunday_fit'])}</p></div><div><div class="lbl">Concerns</div><p>{e(s['concerns'])}</p></div></div>
 <div class="lbl">Sources</div>{links(s.get('sources') or [])}</article>""")
@@ -101,8 +101,8 @@ a{{color:var(--leaf);text-decoration:none}}
 </style></head><body>
 <section class="cover"><div class="eyebrow">Peninsula Sunday Market Study · Document 2 of 2 · Researched Nov 22, 2026</div>
 <h1>Site and Contact Directory</h1>
-<p>124 locations across 18 San Mateo County cities and towns that could host a Sunday certified farmers’ market, with the person or office to contact at each. Every entry lists the pages it was sourced from. Where no named person was published, the leasing office or city department is listed instead. No email address was guessed. Owners marked “unverified” should be checked against San Mateo County Assessor parcel records before negotiating.</p>
-<div class="key"><div><span class="chip c1">Tier 1 · call first</span><p>22 sites. In a Sunday-market gap, large, or the owner already allows markets.</p></div><div><span class="chip c2">Tier 2</span><p>65 workable sites, with smaller lots, unclear access or no named contact.</p></div><div><span class="chip c3">Tier 3</span><p>37 sites within about 2 mi of an existing Sunday market, or not recommended.</p></div></div>
+<p>161 locations across 18 San Mateo County cities and towns, including 37 churches and synagogues (round 3) that could host a Sunday certified farmers’ market, with the person or office to contact at each. Every entry lists the pages it was sourced from. Where no named person was published, the leasing office or city department is listed instead. No email address was guessed. Owners marked “unverified” should be checked against San Mateo County Assessor parcel records before negotiating.</p>
+<div class="key"><div><span class="chip c1">Tier 1 · call first</span><p>24 sites. In a Sunday-market gap, large, or the owner already allows markets.</p></div><div><span class="chip c2">Tier 2</span><p>84 workable sites, with smaller lots, unclear access or no named contact.</p></div><div><span class="chip c3">Tier 3</span><p>53 sites within about 2 mi of an existing Sunday market, or not recommended.</p></div></div>
 <p class="small" style="color:var(--muted);font-size:8.5pt">Note: the downtown San Mateo Sunday market (222 E 4th Ave) moved to Thursdays in spring 2026. Where an entry still mentions a downtown Sunday market, it reflects the county’s outdated list.</p>
 <div class="eyebrow" style="margin-top:12px">Index</div>
 <table><thead><tr><th>#</th><th>Site</th><th>City</th><th>Tier</th><th>Named contact</th></tr></thead><tbody>{idx}</tbody></table>

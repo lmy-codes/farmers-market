@@ -89,3 +89,11 @@
 8. Which grant was he thinking of?
 9. How will we handle his prices compared with other farmers at our own markets?
 10. Timeline: which market first, and when?
+
+---
+
+## Follow-up research (Nov 25, 2026)
+See `reports/04_Funding_and_Church_Lots_Brief.pdf`.
+- **Grants:** Jerry's "$100k for advertising" is USDA's **Farmers Market Promotion Program, Turnkey Marketing & Promotion track**: $50k–$100k over 24 months with a 25% match. Our LLC is eligible. The FY2026 round closed June 5, 2026, so the next likely deadline is around June 2027, with money arriving in fall 2027 (after opening).
+- **Church lots:** the Archdiocese of San Francisco's policy forbids for-profit rentals except rarely and temporarily. Ask Jerry which agreement and insurance his Cupertino parish (Diocese of San Jose) used. Saturday-worship congregations (Seventh-day Adventist churches, synagogues) are the easiest fit.
+- **Conflicting sources on downtown San Mateo:** CDFA's statewide market list "as of Oct 1, 2026" still shows a Downtown San Mateo market on **Sundays 9am–2pm** (222 E 4th Ave, managed by WCFMA / Jerry Lami). The Downtown San Mateo Association's newsletters said it moved to Thursdays in spring 2026. **Go see it on a Sunday** before relying on either source.

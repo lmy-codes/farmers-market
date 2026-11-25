@@ -200,6 +200,65 @@
 },
 {
 "rank": 1,
+"name": "St. Luke Catholic Church",
+"address": "1111 Beach Park Blvd., Foster City, CA 94404",
+"city": "Foster City",
+"site_type": "Catholic parish church + parking lot",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office (St. Luke is administered together with St. Timothy, San Mateo; the shared website lists both Mass schedules)",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "(650) 345-6660",
+"email": "info@saintlukefc.org",
+"contact_url": "https://saintlukefc.org/join",
+"size": "Not verified on site. OpenStreetMap maps a ~3,700 m2 (~40,000 sq ft) surface parking polygon about 110 m from the church geocode (way/42916756, Moonsail Ln side); ownership not confirmed in OSM. Verify on aerial.",
+"sunday_fit": "Sunday Mass only at 8:30 am (Sat. vigil 5:30 pm). Lot should be clear from roughly 9:45 am, so a 10 am-2 pm market fits with setup starting ~9:30 (early setup would overlap the 8:30 Mass crowd).",
+"concerns": "Corner of Beach Park Blvd & Foster City Blvd next to housing; Foster City already has a Saturday CFM (Metro Center/OSH lot) and a Tuesday PJCC CFM; ADSF tax-exemption policy on non-exempt users; lot size/ownership unverified. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://saintlukefc.org/join",
+"https://sttims.us/",
+"https://sfarch.org/facility/saint-luke-parish/",
+"https://www.openstreetmap.org/way/42916756 (read via Nominatim API)",
+"https://parishconnect.sfarch.org/wp-content/uploads/2021/08/Financial-Policies_9.20.19-2.pdf",
+"https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf"
+],
+"why": "Only one Sunday Mass (8:30 am) in a priority gap city, so the lot is likely empty for a 10-2 market.",
+"region": "San Mateo / Foster City",
+"tier": 1,
+"round": "Round 3 (faith sites)",
+"id": "r3f1",
+"n": 8
+},
+{
+"rank": 2,
+"name": "Peninsula Sinai Congregation (synagogue)",
+"address": "499 Boothbay Ave., Foster City, CA 94404",
+"city": "Foster City",
+"site_type": "Conservative synagogue + parking lot",
+"owner": "Peninsula Sinai Congregation (nonprofit; ownership of parcel not verified)",
+"manager": "Synagogue administrator",
+"contact_name": "Inbal Avida",
+"contact_title": "Administrator (per J. Weekly resource listing)",
+"phone": "(650) 349-2816 (via search snippet)",
+"email": "info@peninsulasinai.org (as decoded from J. Weekly listing)",
+"contact_url": "https://jweekly.com/resource/peninsula-sinai-congregation/",
+"size": "OpenStreetMap maps a ~2,000 m2 (~22,000 sq ft) surface lot about 60 m from the synagogue (way/27273897, Boothbay Ave); fits roughly 20-25 tents in a single aisle layout (rule-of-thumb estimate, not measured).",
+"sunday_fit": "Main worship is Saturday (Shabbat), so Sunday is the off day; any Sunday religious school/ELC use of the lot was NOT found and must be confirmed.",
+"concerns": "Residential Foster City lagoon neighborhood; Sunday school use unknown; Foster City Saturday CFM already exists; lot is mid-size. Rabbi Cantor Doron Shapira is listed as clergy.",
+"sources": [
+"https://jweekly.com/resource/peninsula-sinai-congregation/",
+"https://www.openstreetmap.org/way/27273897 (read via Nominatim API)",
+"https://www.openstreetmap.org/way/302407904 (read via Nominatim API)"
+],
+"why": "Saturday-worship congregation in Foster City with an adjacent surface lot, so Sunday is naturally free.",
+"region": "San Mateo / Foster City",
+"tier": 1,
+"round": "Round 3 (faith sites)",
+"id": "r3f2",
+"n": 9
+},
+{
+"rank": 1,
 "name": "Skyline College – Lot L and other campus parking lots",
 "address": "3300 College Drive, San Bruno, CA 94066",
 "city": "San Bruno",
@@ -224,7 +283,7 @@
 "tier": 1,
 "why": "Real Sunday gap. The college says its lots are rentable; Lot L has about 500 spaces. Named events contact.",
 "id": "n1",
-"n": 8,
+"n": 10,
 "round": "Round 1"
 },
 {
@@ -255,7 +314,7 @@
 "tier": 1,
 "why": "Gap city. A Sunday market ran here in 2012. Interim only: the site is being redeveloped.",
 "id": "n5",
-"n": 9,
+"n": 11,
 "round": "Round 1"
 },
 {
@@ -282,7 +341,7 @@
 "tier": 1,
 "why": "Biotech campus with an empty promenade on Sundays, in South SF, which has no Sunday market.",
 "id": "n7",
-"n": 10,
+"n": 12,
 "round": "Round 1"
 },
 {
@@ -310,7 +369,7 @@
 "tier": 1,
 "why": "City park in South SF. Uncontested Sunday market area; named rentals contact.",
 "id": "n9",
-"n": 11,
+"n": 13,
 "round": "Round 1"
 },
 {
@@ -340,7 +399,7 @@
 "tier": 1,
 "round": "Round 2",
 "id": "r2b1",
-"n": 12
+"n": 14
 },
 {
 "rank": 2,
@@ -367,7 +426,7 @@
 "tier": 1,
 "round": "Round 2",
 "id": "r2b2",
-"n": 13
+"n": 15
 },
 {
 "rank": 1,
@@ -398,7 +457,7 @@
 "tier": 1,
 "round": "Round 2",
 "id": "r2c1",
-"n": 14
+"n": 16
 },
 {
 "rank": 2,
@@ -425,7 +484,7 @@
 "tier": 1,
 "round": "Round 2",
 "id": "r2c2",
-"n": 15
+"n": 17
 },
 {
 "rank": 3,
@@ -452,7 +511,7 @@
 "tier": 1,
 "round": "Round 2",
 "id": "r2c3",
-"n": 16
+"n": 18
 },
 {
 "rank": 4,
@@ -481,7 +540,7 @@
 "tier": 1,
 "round": "Round 2",
 "id": "r2c4",
-"n": 17
+"n": 19
 },
 {
 "rank": 1,
@@ -508,7 +567,7 @@
 "tier": 1,
 "why": "About 4,000 spaces on a campus that sits empty on Sundays, east of 101 and away from downtown markets. New owner as of May 2026.",
 "id": "s1",
-"n": 18,
+"n": 20,
 "round": "Round 1"
 },
 {
@@ -534,7 +593,7 @@
 "tier": 1,
 "why": "Large Redwood Shores campus. JLL brokers’ direct phones and emails are published.",
 "id": "s2",
-"n": 19,
+"n": 21,
 "round": "Round 1"
 },
 {
@@ -562,7 +621,7 @@
 "tier": 1,
 "why": "Caltrain lists farmers markets as an allowed lease use; 557 spaces. Redwood City has no Sunday market.",
 "id": "s4",
-"n": 20,
+"n": 22,
 "round": "Round 1"
 },
 {
@@ -589,7 +648,7 @@
 "tier": 1,
 "why": "Redwood City east of 101, with named CBRE brokers. Quiet on Sundays.",
 "id": "s5",
-"n": 21,
+"n": 23,
 "round": "Round 1"
 },
 {
@@ -616,7 +675,7 @@
 "tier": 1,
 "round": "Round 2",
 "id": "r2m3",
-"n": 22
+"n": 24
 },
 {
 "rank": 4,
@@ -643,7 +702,7 @@
 "tier": 2,
 "why": "",
 "id": "sm4",
-"n": 23,
+"n": 25,
 "round": "Round 1"
 },
 {
@@ -671,7 +730,7 @@
 "tier": 2,
 "why": "",
 "id": "sm7",
-"n": 24,
+"n": 26,
 "round": "Round 1"
 },
 {
@@ -699,7 +758,7 @@
 "tier": 2,
 "why": "",
 "id": "sm8",
-"n": 25,
+"n": 27,
 "round": "Round 1"
 },
 {
@@ -726,7 +785,7 @@
 "tier": 2,
 "why": "",
 "id": "sm9",
-"n": 26,
+"n": 28,
 "round": "Round 1"
 },
 {
@@ -753,7 +812,7 @@
 "tier": 2,
 "why": "",
 "id": "sm10",
-"n": 27,
+"n": 29,
 "round": "Round 1"
 },
 {
@@ -780,7 +839,7 @@
 "tier": 2,
 "why": "",
 "id": "sm11",
-"n": 28,
+"n": 30,
 "round": "Round 1"
 },
 {
@@ -807,7 +866,7 @@
 "tier": 2,
 "why": "",
 "id": "sm12",
-"n": 29,
+"n": 31,
 "round": "Round 1"
 },
 {
@@ -834,7 +893,7 @@
 "tier": 2,
 "why": "",
 "id": "sm13",
-"n": 30,
+"n": 32,
 "round": "Round 1"
 },
 {
@@ -860,7 +919,7 @@
 "tier": 2,
 "why": "",
 "id": "sm14",
-"n": 31,
+"n": 33,
 "round": "Round 1"
 },
 {
@@ -886,7 +945,7 @@
 "tier": 2,
 "why": "",
 "id": "sm15",
-"n": 32,
+"n": 34,
 "round": "Round 1"
 },
 {
@@ -912,7 +971,7 @@
 "tier": 2,
 "why": "",
 "id": "sm16",
-"n": 33,
+"n": 35,
 "round": "Round 1"
 },
 {
@@ -938,7 +997,7 @@
 "tier": 2,
 "why": "",
 "id": "sm17",
-"n": 34,
+"n": 36,
 "round": "Round 1"
 },
 {
@@ -964,7 +1023,7 @@
 "tier": 2,
 "why": "",
 "id": "sm18",
-"n": 35,
+"n": 37,
 "round": "Round 1"
 },
 {
@@ -991,7 +1050,7 @@
 "tier": 2,
 "why": "",
 "id": "sm19",
-"n": 36,
+"n": 38,
 "round": "Round 1"
 },
 {
@@ -1020,7 +1079,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2m4",
-"n": 37
+"n": 39
 },
 {
 "rank": 5,
@@ -1046,7 +1105,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2m5",
-"n": 38
+"n": 40
 },
 {
 "rank": 6,
@@ -1073,7 +1132,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2m6",
-"n": 39
+"n": 41
 },
 {
 "rank": 11,
@@ -1100,7 +1159,60 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2m11",
-"n": 40
+"n": 42
+},
+{
+"rank": 6,
+"name": "Peninsula Temple Beth El (synagogue)",
+"address": "1700 Alameda de las Pulgas, San Mateo, CA 94403",
+"city": "San Mateo",
+"site_type": "Reform synagogue campus (education wing, cemetery program)",
+"owner": "Peninsula Temple Beth El (nonprofit; parcel ownership not verified)",
+"manager": "Temple office",
+"contact_name": "",
+"contact_title": "Temple office",
+"phone": "650-341-7701",
+"email": "mail@ptbe.org",
+"contact_url": "https://www.ptbe.org/",
+"size": "Not verified (Nominatim did not geocode the temple; no lot polygon found). A search snippet says the temple issues parking permits for its lot.",
+"sunday_fit": "Shabbat is Saturday. The homepage lists a 'Sunday Sandwich Hevre' program, so some Sunday use exists; religious-school day/time not found.",
+"concerns": "Residential Alameda de las Pulgas corridor (south San Mateo); Sunday programs may use the lot; lot size unknown; permit-controlled parking (via search snippet).",
+"sources": [
+"https://www.ptbe.org/"
+],
+"why": "Saturday-worship campus in south San Mateo (a gap area), but Sunday programs and lot size need checking.",
+"region": "San Mateo / Foster City",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f6",
+"n": 43
+},
+{
+"rank": 9,
+"name": "St. Gregory Catholic Church & School",
+"address": "2715 Hacienda St., San Mateo, CA 94403",
+"city": "San Mateo (Hillsdale / 28th Ave)",
+"site_type": "Catholic parish church + parish school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "650-345-8506",
+"email": "info@stgregs-sanmateo.org",
+"contact_url": "https://saintgregorychurch.org/",
+"size": "Not verified; OSM has only a point for the church. Parish school on campus (website).",
+"sunday_fit": "Sunday Masses 7:30, 9:00, 11:30 am, 3:00 pm (Mandarin), 5:30 pm; Sat. 5 pm. The church lot is in use all Sunday; only a separate school yard/lot portion could work.",
+"concerns": "Continuous Sunday Mass traffic; residential blocks; website mentions a parish Festival and St. Vincent de Paul (shows event experience). ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://saintgregorychurch.org/",
+"https://sfarch.org/facility/saint-gregory-parish/"
+],
+"why": "Right in the east/south San Mateo gap with a school campus, but Masses run all Sunday.",
+"region": "San Mateo / Foster City",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f9",
+"n": 44
 },
 {
 "rank": 2,
@@ -1131,7 +1243,7 @@
 "tier": 2,
 "why": "",
 "id": "n2",
-"n": 41,
+"n": 45,
 "round": "Round 1"
 },
 {
@@ -1158,7 +1270,7 @@
 "tier": 2,
 "why": "",
 "id": "n3",
-"n": 42,
+"n": 46,
 "round": "Round 1"
 },
 {
@@ -1185,7 +1297,7 @@
 "tier": 2,
 "why": "",
 "id": "n4",
-"n": 43,
+"n": 47,
 "round": "Round 1"
 },
 {
@@ -1214,7 +1326,7 @@
 "tier": 2,
 "why": "",
 "id": "n6",
-"n": 44,
+"n": 48,
 "round": "Round 1"
 },
 {
@@ -1240,7 +1352,7 @@
 "tier": 2,
 "why": "",
 "id": "n8",
-"n": 45,
+"n": 49,
 "round": "Round 1"
 },
 {
@@ -1266,7 +1378,7 @@
 "tier": 2,
 "why": "",
 "id": "n10",
-"n": 46,
+"n": 50,
 "round": "Round 1"
 },
 {
@@ -1295,7 +1407,7 @@
 "tier": 2,
 "why": "",
 "id": "n11",
-"n": 47,
+"n": 51,
 "round": "Round 1"
 },
 {
@@ -1322,7 +1434,7 @@
 "tier": 2,
 "why": "",
 "id": "n12",
-"n": 48,
+"n": 52,
 "round": "Round 1"
 },
 {
@@ -1350,7 +1462,7 @@
 "tier": 2,
 "why": "",
 "id": "n13",
-"n": 49,
+"n": 53,
 "round": "Round 1"
 },
 {
@@ -1378,7 +1490,7 @@
 "tier": 2,
 "why": "",
 "id": "n14",
-"n": 50,
+"n": 54,
 "round": "Round 1"
 },
 {
@@ -1406,7 +1518,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2b3",
-"n": 51
+"n": 55
 },
 {
 "rank": 4,
@@ -1433,7 +1545,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2b4",
-"n": 52
+"n": 56
 },
 {
 "rank": 5,
@@ -1459,7 +1571,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2b5",
-"n": 53
+"n": 57
 },
 {
 "rank": 6,
@@ -1487,7 +1599,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2b6",
-"n": 54
+"n": 58
 },
 {
 "rank": 7,
@@ -1514,7 +1626,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2b7",
-"n": 55
+"n": 59
 },
 {
 "rank": 8,
@@ -1541,7 +1653,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2b8",
-"n": 56
+"n": 60
 },
 {
 "rank": 9,
@@ -1568,7 +1680,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2b9",
-"n": 57
+"n": 61
 },
 {
 "rank": 10,
@@ -1595,7 +1707,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2b10",
-"n": 58
+"n": 62
 },
 {
 "rank": 11,
@@ -1623,7 +1735,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2b11",
-"n": 59
+"n": 63
 },
 {
 "rank": 12,
@@ -1650,7 +1762,173 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2b12",
-"n": 60
+"n": 64
+},
+{
+"rank": 4,
+"name": "San Francisco Samoan SDA Church",
+"address": "209 Country Club Dr., South San Francisco, CA 94080",
+"city": "South San Francisco",
+"site_type": "Seventh-day Adventist church",
+"owner": "Central California Conference of SDA (parent per eAdventist)",
+"manager": "Pastor per eAdventist",
+"contact_name": "Manuao P. Maui'a",
+"contact_title": "Pastor (per eAdventist)",
+"phone": "(650) 588-1698",
+"email": "",
+"contact_url": "https://www.eadventist.net/search/iframe?locale=en&org=ANP8MQ",
+"size": "Not verified. OSM lots of ~660 m2 and ~760 m2 lie 100-140 m away (ways 305493800, 305493797) but ownership is unknown.",
+"sunday_fit": "Sabbath school 9:30 am and worship 11:00 am on Saturday; eAdventist also lists a SUNDAY 7 am prayer meeting, so a 9-1 or 10-2 market would start after it.",
+"concerns": "Lot size unknown and probably small; Sunday 7 am prayer meeting; residential street.",
+"sources": [
+"https://www.eadventist.net/search/iframe?locale=en&org=ANP8MQ",
+"https://www.openstreetmap.org/way/305493800 (read via Nominatim API)"
+],
+"why": "Saturday-worship church in a SSF gap area, but the lot looks small.",
+"region": "North county",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f4",
+"n": 65
+},
+{
+"rank": 10,
+"name": "St. Veronica Catholic Church & School",
+"address": "434 Alida Way, South San Francisco, CA 94080",
+"city": "South San Francisco",
+"site_type": "Catholic parish church + parish school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Pastor (Fr. Driscoll named on website)",
+"contact_name": "Fr. Driscoll",
+"contact_title": "Pastor (website 'Welcome from Fr. Driscoll')",
+"phone": "650-588-1455",
+"email": "ChurchOffice@StVeronicaSSF.com",
+"contact_url": "https://www.stveronicassf.com/",
+"size": "OSM maps the St. Veronica school/campus polygon at ~21,900 m2 (~5.4 acres) (way/1410477239); separate lot areas not broken out.",
+"sunday_fit": "Sunday Masses 7:00, 8:30, 10:00, 11:30 am and 1:30 pm (Spanish). Parking demand runs past 2:30 pm; only a separate school yard could host a market.",
+"concerns": "Heavy Sunday use; residential Westborough-area streets; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.stveronicassf.com/",
+"https://sfarch.org/facility/saint-veronica-parish/",
+"https://www.openstreetmap.org/way/1410477239 (read via Nominatim API)"
+],
+"why": "One of the largest campuses mapped, in a SSF gap, but Masses fill Sunday until mid-afternoon.",
+"region": "North county",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f10",
+"n": 66
+},
+{
+"rank": 14,
+"name": "All Souls Catholic Church & School",
+"address": "315 Walnut Ave., South San Francisco, CA 94080",
+"city": "South San Francisco (Old Town)",
+"site_type": "Catholic parish church + parish school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Pastoral team",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "650-871-8944",
+"email": "officeallsoulsssf@gmail.com",
+"contact_url": "https://www.allsoulsparishssf.org/",
+"size": "OSM maps a ~2,900 m2 surface lot ~80 m away on Miller Ave (way/366411792); ownership not confirmed (could be a city lot).",
+"sunday_fit": "Sunday Masses 8:30 am (Spanish), 10:30 am, 12:00 pm (Spanish), 5:15 pm. Lot busy through ~1:15 pm.",
+"concerns": "Dense downtown SSF; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.allsoulsparishssf.org/",
+"https://sfarch.org/facility/all-souls-parish/",
+"https://www.openstreetmap.org/way/366411792 (read via Nominatim API)"
+],
+"why": "Downtown SSF location with walk-in demand, but Masses run through midday.",
+"region": "North county",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f14",
+"n": 67
+},
+{
+"rank": 15,
+"name": "South San Francisco Latin-American SDA Church",
+"address": "540 Miller Ave., South San Francisco, CA 94080",
+"city": "South San Francisco (Old Town)",
+"site_type": "Seventh-day Adventist church",
+"owner": "Central California Conference of SDA (parent per eAdventist)",
+"manager": "Pastor per eAdventist",
+"contact_name": "Constantin Cristian Mardarie",
+"contact_title": "Pastor (per eAdventist)",
+"phone": "415-623-0674",
+"email": "",
+"contact_url": "https://www.eadventist.net/search/iframe?locale=en&org=ANP8MC",
+"size": "Not verified; OSM shows a ~670 m2 lot ~75 m away (way/136922661) with unknown owner. Likely small.",
+"sunday_fit": "Saturday Sabbath school 9:00 am; worship listed '12:30AM' (likely 12:30 pm, Saturday). No Sunday service listed.",
+"concerns": "Probably too small alone; could pair with All Souls/Miller Ave lots; conference approval.",
+"sources": [
+"https://www.eadventist.net/search/iframe?locale=en&org=ANP8MC",
+"https://www.openstreetmap.org/way/136922661 (read via Nominatim API)"
+],
+"why": "Saturday-worship church in downtown SSF, but likely too small on its own.",
+"region": "North county",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f15",
+"n": 68
+},
+{
+"rank": 17,
+"name": "St. Robert Catholic Church & School",
+"address": "1380 Crystal Springs Rd., San Bruno, CA 94066",
+"city": "San Bruno",
+"site_type": "Catholic parish church + parish school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "(650) 589-2800",
+"email": "",
+"contact_url": "https://saintroberts.org/mass-times-and-schedules/",
+"size": "Not verified; OSM shows small lots of ~790 m2 (35 m) and ~620 m2 (150 m) (ways 1291207890, 109023461).",
+"sunday_fit": "Sunday Masses 7:30, 9:30, 11:30 am, 5:00 pm. Lot busy through ~12:45 pm.",
+"concerns": "Mapped lots are small; residential; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://saintroberts.org/mass-times-and-schedules/",
+"https://sfarch.org/facility/saint-robert-parish/",
+"https://www.openstreetmap.org/way/1291207890 (read via Nominatim API)"
+],
+"why": "School campus in a San Bruno gap area, but Sunday Masses overlap and mapped lots are small.",
+"region": "North county",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f17",
+"n": 69
+},
+{
+"rank": 22,
+"name": "St. Dunstan Catholic Church",
+"address": "1133 Broadway, Millbrae, CA 94030",
+"city": "Millbrae",
+"site_type": "Catholic parish church + lot",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "(650) 697-4730",
+"email": "",
+"contact_url": "https://saintdunstanchurch.org/contact-us/",
+"size": "Not verified; no OSM lot found.",
+"sunday_fit": "Sunday Masses 7:00, 10:00, 11:30 am. Busy through ~12:45 pm.",
+"concerns": "Millbrae already has a Saturday CFM; residential; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://saintdunstanchurch.org/mass/",
+"https://saintdunstanchurch.org/contact-us/",
+"https://sfarch.org/facility/saint-dunstan-parish/"
+],
+"why": "Millbrae parish in a gap city, but morning Masses overlap.",
+"region": "North county",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f22",
+"n": 70
 },
 {
 "rank": 5,
@@ -1677,7 +1955,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2c5",
-"n": 61
+"n": 71
 },
 {
 "rank": 6,
@@ -1706,7 +1984,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2c6",
-"n": 62
+"n": 72
 },
 {
 "rank": 7,
@@ -1733,7 +2011,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2c7",
-"n": 63
+"n": 73
 },
 {
 "rank": 8,
@@ -1760,7 +2038,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2c8",
-"n": 64
+"n": 74
 },
 {
 "rank": 9,
@@ -1787,7 +2065,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2c9",
-"n": 65
+"n": 75
 },
 {
 "rank": 10,
@@ -1814,7 +2092,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2c10",
-"n": 66
+"n": 76
 },
 {
 "rank": 11,
@@ -1841,7 +2119,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2c11",
-"n": 67
+"n": 77
 },
 {
 "rank": 12,
@@ -1868,7 +2146,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2c12",
-"n": 68
+"n": 78
 },
 {
 "rank": 13,
@@ -1896,7 +2174,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2c13",
-"n": 69
+"n": 79
 },
 {
 "rank": 14,
@@ -1923,7 +2201,174 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2c14",
-"n": 70
+"n": 80
+},
+{
+"rank": 5,
+"name": "San Francisco Filipino SDA Church",
+"address": "533 Hickey Blvd., Pacifica, CA 94044",
+"city": "Pacifica (Daly City border)",
+"site_type": "Seventh-day Adventist church",
+"owner": "Central California Conference of SDA (parent per eAdventist)",
+"manager": "Pastor per eAdventist",
+"contact_name": "Manuao P. Maui'a",
+"contact_title": "Pastor (per eAdventist, 2022 update)",
+"phone": "(650) 355-8864",
+"email": "",
+"contact_url": "https://www.eadventist.net/search/iframe?locale=en&org=ANP8M1",
+"size": "Not verified; OSM has the church as a point with no mapped lot (node/3457953093).",
+"sunday_fit": "Sabbath school 9:30 am and worship 11:00 am Saturday; prayer meetings Wed & Fri 7:30 pm. No Sunday service listed.",
+"concerns": "Lot size unknown; eAdventist record last updated 2022; Fairmont Shopping Center (already a candidate) is on the same corridor.",
+"sources": [
+"https://www.eadventist.net/search/iframe?locale=en&org=ANP8M1",
+"https://nominatim.openstreetmap.org/search?q=533+Hickey+Boulevard+Pacifica&format=json"
+],
+"why": "Saturday-worship church on the Pacifica/Daly City line, but lot size is unknown.",
+"region": "Coast & Daly City",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f5",
+"n": 81
+},
+{
+"rank": 11,
+"name": "St. Andrew Catholic Church",
+"address": "1571 Southgate Ave., Daly City, CA 94015",
+"city": "Daly City (Serramonte)",
+"site_type": "Catholic parish church + lot",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "(650) 756-3223",
+"email": "",
+"contact_url": "https://www.standrew-dalycity.org/",
+"size": "OSM maps a private ~4,200 m2 (~45,000 sq ft) surface lot ~130 m from the parish address (way/854489454, Cerro Dr side); ownership not confirmed.",
+"sunday_fit": "Sunday Masses 8:00, 9:30, 11:00 am, 12:30 pm; Sat. vigil 4:45 pm. Lot busy until ~1:45 pm; a 2-6 pm afternoon market would be the only clean window.",
+"concerns": "Serramonte Center already hosts a Thu/Sat Daly City CFM nearby; residential; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.standrew-dalycity.org/",
+"https://sfarch.org/facility/saint-andrew-parish/",
+"https://www.openstreetmap.org/way/854489454 (read via Nominatim API)",
+"https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf"
+],
+"why": "Possibly a large lot in Daly City, but morning Masses conflict with a 9-1 market.",
+"region": "Coast & Daly City",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f11",
+"n": 82
+},
+{
+"rank": 12,
+"name": "St. Peter Catholic Church",
+"address": "700 Oddstad Blvd., Pacifica, CA 94044",
+"city": "Pacifica (Linda Mar)",
+"site_type": "Catholic parish church + lot",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Pastor",
+"contact_name": "Rev. Jerome P. Foley",
+"contact_title": "Pastor (website)",
+"phone": "(650) 359-6313",
+"email": "stpeterpacifica@comcast.net",
+"contact_url": "https://stpeterpacifica.org/",
+"size": "OSM maps a public ~2,600 m2 surface lot ~130 m from the church polygon (way/69206186); ownership unverified.",
+"sunday_fit": "Sunday Masses 8:30 and 11:00 am; Sat. 4:30 pm. The 11 am Mass overlaps a 9-1 market; a 12:30-4 or partial-lot setup would be needed.",
+"concerns": "Residential Linda Mar valley; Linda Mar Shopping Center (already a candidate) nearby; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://stpeterpacifica.org/",
+"https://sfarch.org/facility/saint-peter-parish/",
+"https://www.openstreetmap.org/way/69206186 (read via Nominatim API)"
+],
+"why": "Only two Sunday Masses in an underserved coastal city, but the 11 am Mass sits in the middle of market hours.",
+"region": "Coast & Daly City",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f12",
+"n": 83
+},
+{
+"rank": 13,
+"name": "Good Shepherd Catholic Church & School",
+"address": "901 Oceana Blvd., Pacifica, CA 94044",
+"city": "Pacifica (Sharp Park)",
+"site_type": "Catholic parish church + school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Pastor",
+"contact_name": "Fr. Charito Suan",
+"contact_title": "Pastor (named on website)",
+"phone": "(650) 355-2593",
+"email": "",
+"contact_url": "https://www.gschurchca.org/",
+"size": "Not verified; OSM shows the school as a point. A ~3,600 m2 lot ~180 m away is on the Oceana High School side (way/1279650199), not the parish.",
+"sunday_fit": "Sunday Masses 9:00 and 11:00 am; Sat. 5:00 pm. Conflicts with 9-1; a 12:30-4 market is possible.",
+"concerns": "School lot size unknown; Oceana High (already a candidate) next door; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.gschurchca.org/",
+"https://sfarch.org/facility/church-of-the-good-shepherd/"
+],
+"why": "Few Sunday Masses in Pacifica, but timing overlaps standard market hours.",
+"region": "Coast & Daly City",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f13",
+"n": 84
+},
+{
+"rank": 24,
+"name": "Our Lady of Mercy Catholic Church & School",
+"address": "1 Elmwood Dr., Daly City, CA 94015",
+"city": "Daly City (Westlake)",
+"site_type": "Catholic parish church + parish school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Pastor ('Fr Doming's Letter' on parish page)",
+"contact_name": "",
+"contact_title": "Rectory",
+"phone": "650-755-2727",
+"email": "rectory@olmdalycity.org",
+"contact_url": "https://www.olmbulldogs.com/parish",
+"size": "Not verified; OSM has the school as a point.",
+"sunday_fit": "Mass times NOT found (parish site olmdalycity.org shows 'Coming Soon'); verify before outreach.",
+"concerns": "Unknown Sunday schedule; Westlake Shopping Center (already a candidate) nearby; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.olmbulldogs.com/parish",
+"https://www.olmdalycity.org/",
+"https://sfarch.org/facility/our-lady-of-mercy-parish/"
+],
+"why": "Westlake parish with a school in a Daly City gap; schedule and lot need confirming.",
+"region": "Coast & Daly City",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f24",
+"n": 85
+},
+{
+"rank": 26,
+"name": "Our Lady of the Pillar Catholic Church",
+"address": "400 Church St., Half Moon Bay, CA 94019",
+"city": "Half Moon Bay",
+"site_type": "Catholic parish church + lot",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Administrator",
+"contact_name": "Rev. Antonio 'Andy' de Guzman",
+"contact_title": "Administrator (website clergy list)",
+"phone": "(650) 726-4674",
+"email": "office@ourladyofthepillar.org",
+"contact_url": "https://www.ourladyofthepillar.org/",
+"size": "Not verified; OSM church polygon ~320 m2; a public ~7,400 m2 lot ~115 m away (way/154613423, Cabrillo Hwy S) appears to be a separate public lot.",
+"sunday_fit": "Sunday Masses 8:00, 10:00 am, 12:00 pm (Spanish), 6:00 pm; Sat. 5 pm and 7 pm (Spanish). Busy through ~1 pm.",
+"concerns": "Coastside Saturday CFM at Shoreline Station already serves HMB; downtown traffic; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.ourladyofthepillar.org/",
+"https://sfarch.org/facility/our-lady-of-the-pillar-parish/",
+"https://www.openstreetmap.org/way/154613423 (read via Nominatim API)"
+],
+"why": "Downtown HMB location in a coastal gap, but Masses overlap until early afternoon.",
+"region": "Coast & Daly City",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f26",
+"n": 86
 },
 {
 "rank": 3,
@@ -1949,7 +2394,7 @@
 "tier": 2,
 "why": "",
 "id": "s3",
-"n": 71,
+"n": 87,
 "round": "Round 1"
 },
 {
@@ -1976,7 +2421,7 @@
 "tier": 2,
 "why": "",
 "id": "s6",
-"n": 72,
+"n": 88,
 "round": "Round 1"
 },
 {
@@ -2003,7 +2448,7 @@
 "tier": 2,
 "why": "",
 "id": "s7",
-"n": 73,
+"n": 89,
 "round": "Round 1"
 },
 {
@@ -2029,7 +2474,7 @@
 "tier": 2,
 "why": "",
 "id": "s8",
-"n": 74,
+"n": 90,
 "round": "Round 1"
 },
 {
@@ -2057,7 +2502,7 @@
 "tier": 2,
 "why": "",
 "id": "s9",
-"n": 75,
+"n": 91,
 "round": "Round 1"
 },
 {
@@ -2085,7 +2530,7 @@
 "tier": 2,
 "why": "",
 "id": "s10",
-"n": 76,
+"n": 92,
 "round": "Round 1"
 },
 {
@@ -2113,7 +2558,7 @@
 "tier": 2,
 "why": "",
 "id": "s12",
-"n": 77,
+"n": 93,
 "round": "Round 1"
 },
 {
@@ -2140,7 +2585,7 @@
 "tier": 2,
 "why": "",
 "id": "s13",
-"n": 78,
+"n": 94,
 "round": "Round 1"
 },
 {
@@ -2166,7 +2611,7 @@
 "tier": 2,
 "why": "",
 "id": "s16",
-"n": 79,
+"n": 95,
 "round": "Round 1"
 },
 {
@@ -2193,7 +2638,7 @@
 "tier": 2,
 "why": "",
 "id": "s17",
-"n": 80,
+"n": 96,
 "round": "Round 1"
 },
 {
@@ -2220,7 +2665,7 @@
 "tier": 2,
 "why": "",
 "id": "s18",
-"n": 81,
+"n": 97,
 "round": "Round 1"
 },
 {
@@ -2247,7 +2692,7 @@
 "tier": 2,
 "why": "",
 "id": "s20",
-"n": 82,
+"n": 98,
 "round": "Round 1"
 },
 {
@@ -2273,7 +2718,7 @@
 "tier": 2,
 "why": "",
 "id": "s21",
-"n": 83,
+"n": 99,
 "round": "Round 1"
 },
 {
@@ -2301,7 +2746,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2m7",
-"n": 84
+"n": 100
 },
 {
 "rank": 8,
@@ -2327,7 +2772,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2m8",
-"n": 85
+"n": 101
 },
 {
 "rank": 9,
@@ -2354,7 +2799,7 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2m9",
-"n": 86
+"n": 102
 },
 {
 "rank": 10,
@@ -2381,7 +2826,146 @@
 "tier": 2,
 "round": "Round 2",
 "id": "r2m10",
-"n": 87
+"n": 103
+},
+{
+"rank": 3,
+"name": "Redwood City English SDA Church / Redwood City Hispanic SDA Church",
+"address": "1504 Brewster Ave., Redwood City, CA 94062",
+"city": "Redwood City",
+"site_type": "Seventh-day Adventist church (two congregations share building)",
+"owner": "Central California Conference of Seventh-day Adventists is the parent conference (eAdventist); Adventist Risk Management guidance says the local conference is the legal owner of church property",
+"manager": "Pastors per eAdventist",
+"contact_name": "Samuel Hsiao (English); Constantin Cristian Mardarie (Hispanic)",
+"contact_title": "Pastor (per eAdventist listings)",
+"phone": "(650) 727-2977 (English); (650) 261-9375 (Hispanic)",
+"email": "",
+"contact_url": "https://www.eadventist.net/search/iframe?locale=en&org=ANP8RE",
+"size": "Not verified. OSM building ~375 m2; OSM maps a ~2,800 m2 surface lot ~100 m away (way/1491631912) whose owner is unknown (could belong to a neighbor). Verify on aerial.",
+"sunday_fit": "Worship is Saturday: English Sabbath school 10:00 am / worship 11:00 am; Hispanic Sabbath school 3:00 pm / worship 4:00 pm. No Sunday services listed, so Sunday 7am-3pm appears free.",
+"concerns": "Lot may be small; SDA churches sometimes rent Sunday time to other congregations (check); near Sequoia HS and the Saturday Redwood City Kiwanis CFM on Brewster; conference approval needed.",
+"sources": [
+"https://www.eadventist.net/search/iframe?locale=en&org=ANP8RE",
+"https://www.eadventist.net/search/iframe?locale=en&org=ANP8RF",
+"https://michigan.adventist.org/file/76/c0a99e0c5c19df262d2eb0f5.pdf",
+"https://www.openstreetmap.org/way/1491631912 (read via Nominatim API)"
+],
+"why": "Saturday-worship church in Redwood City, so Sunday is free, but lot size is unproven.",
+"region": "Redwood City / south",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f3",
+"n": 104
+},
+{
+"rank": 7,
+"name": "Congregation Beth Jacob (synagogue)",
+"address": "1550 Alameda de las Pulgas, Redwood City, CA 94061",
+"city": "Redwood City",
+"site_type": "Conservative synagogue + early learning center",
+"owner": "Congregation Beth Jacob (nonprofit; parcel ownership not verified)",
+"manager": "Synagogue office",
+"contact_name": "",
+"contact_title": "Office",
+"phone": "(650) 366-8481 (via search snippet)",
+"email": "cbj@bethjacobrwc.org (via search snippet)",
+"contact_url": "https://www.bethjacobrwc.org/",
+"size": "Not verified; not found in OSM search.",
+"sunday_fit": "Shabbat is Saturday (Junior Congregation Sat. 10-11:15 am, via search snippet). Religious-school days not confirmed; an early learning center is on site.",
+"concerns": "Residential Alameda corridor; Sunday religious school may use lot; lot size unknown.",
+"sources": [
+"https://www.bethjacobrwc.org/worship (via search snippet)",
+"https://jweekly.com/resource/congregation-beth-jacob/ (via search snippet)"
+],
+"why": "Saturday-worship campus in Redwood City; needs a site visit to confirm lot size and Sunday use.",
+"region": "Redwood City / south",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f7",
+"n": 105
+},
+{
+"rank": 8,
+"name": "St. Matthias Catholic Church",
+"address": "1685 Cordilleras Rd., Redwood City, CA 94062",
+"city": "Redwood City (Emerald Hills)",
+"site_type": "Catholic parish church + preschool",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish (linked with St. Charles, San Carlos per website)",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "",
+"email": "",
+"contact_url": "https://www.stmatthiasparish.org/",
+"size": "Not verified; OSM has only a point for the church (node/350649318).",
+"sunday_fit": "Only one Sunday Mass, at 9:45 am. Lot should be clear by about 11 am, so an 11-3 or noon-start market is possible, but not 9-1.",
+"concerns": "Hillside residential area, poor visibility/through traffic; preschool on site; ADSF non-exempt-use policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.stmatthiasparish.org/",
+"https://sfarch.org/facility/saint-matthias-parish/"
+],
+"why": "Single 9:45 am Sunday Mass frees the lot by late morning, but the site is tucked into a hillside neighborhood.",
+"region": "Redwood City / south",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f8",
+"n": 106
+},
+{
+"rank": 18,
+"name": "St. Pius Catholic Church & School",
+"address": "1100 Woodside Rd., Redwood City, CA 94061",
+"city": "Redwood City",
+"site_type": "Catholic parish church + parish school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "(650) 361-1411 (via search snippet); school office (650) 368-8327 (via search snippet)",
+"email": "",
+"contact_url": "https://www.pius.org/",
+"size": "Not verified; OSM church polygon ~2,400 m2 (way/240583633) with no mapped lot. Website blocked to automated reading.",
+"sunday_fit": "Sunday 8:00, 9:30 am, 11:30 am (Spanish), possibly 5 pm; Sat. 5 pm (all via search snippet, third-party directories). Busy through ~12:45 pm.",
+"concerns": "Woodside Rd frontage helps visibility, but Mass overlap; Woodside Plaza (already a candidate) is nearby; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://masstime.us/st-pius-catholic-church-redwood-city-california/ (via search snippet)",
+"https://sfarch.org/facility/saint-pius-parish/",
+"https://www.openstreetmap.org/way/240583633 (read via Nominatim API)"
+],
+"why": "Visible Redwood City campus with a school, but Masses run through late morning.",
+"region": "Redwood City / south",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f18",
+"n": 107
+},
+{
+"rank": 19,
+"name": "Our Lady of Mount Carmel Church & School",
+"address": "300 Fulton St., Redwood City, CA 94062",
+"city": "Redwood City",
+"site_type": "Catholic parish church + parish school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "(650) 366-3802",
+"email": "olmcredwoodcity@outlook.com",
+"contact_url": "https://www.mountcarmelrc.org/",
+"size": "Not verified; OSM church polygon ~1,500 m2 (way/240427511); a ~2,800 m2 lot is mapped ~170 m away (way/490588285, Elwood St) with unknown owner.",
+"sunday_fit": "Sunday Masses 8:00, 10:00 am (English), 12:00 pm (Spanish); Sat. 5:00 pm. Busy through ~1 pm.",
+"concerns": "Residential; Mass overlap; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.mountcarmelrc.org/",
+"https://sfarch.org/facility/our-lady-of-mount-carmel-parish/",
+"https://www.openstreetmap.org/way/490588285 (read via Nominatim API)"
+],
+"why": "Established Redwood City parish with a school, but Masses overlap market hours.",
+"region": "Redwood City / south",
+"tier": 2,
+"round": "Round 3 (faith sites)",
+"id": "r3f19",
+"n": 108
 },
 {
 "rank": 20,
@@ -2407,7 +2991,7 @@
 "tier": 3,
 "why": "",
 "id": "sm20",
-"n": 88,
+"n": 109,
 "round": "Round 1"
 },
 {
@@ -2434,7 +3018,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2m16",
-"n": 89
+"n": 110
 },
 {
 "rank": 17,
@@ -2461,7 +3045,171 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2m17",
-"n": 90
+"n": 111
+},
+{
+"rank": 20,
+"name": "St. Matthew Catholic Church & School",
+"address": "1 Notre Dame Ave., San Mateo, CA 94402",
+"city": "San Mateo",
+"site_type": "Catholic parish church + parish school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Pastor",
+"contact_name": "Msgr. John Talesfore",
+"contact_title": "Pastor (website)",
+"phone": "",
+"email": "parish@stmatthewcath.org",
+"contact_url": "https://www.stmatthew-parish.org/mass-times",
+"size": "OSM maps a ~6,900 m2 parking polygon ~70 m from the church (way/1276221717, Castilian Way) plus ~1,700 m2 (way/548048302); ownership not confirmed.",
+"sunday_fit": "Sunday Masses 7:00, 8:30 (Spanish), 10:15 am, 12:30 pm, 5:30 pm (Spanish). Busy all day.",
+"concerns": "CDFA list (as of Oct 1, 2026) shows a Downtown San Mateo CFM on SUNDAY 9am-2pm at 222 E. 4th Ave, so this area is not a Sunday gap; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.stmatthew-parish.org/mass-times",
+"https://www.stmatthew-parish.org/about/pastoral-staff",
+"https://www.openstreetmap.org/way/1276221717 (read via Nominatim API)",
+"https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf"
+],
+"why": "Possibly large lot, but all-day Masses and an existing Sunday downtown San Mateo market.",
+"region": "San Mateo / Foster City",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f20",
+"n": 112
+},
+{
+"rank": 28,
+"name": "Central Peninsula Church - Foster City campus",
+"address": "1005 Shell Blvd., Foster City, CA 94404 (via search snippet)",
+"city": "Foster City",
+"site_type": "Evangelical church campus",
+"owner": "Central Peninsula Church (not verified)",
+"manager": "Church office",
+"contact_name": "",
+"contact_title": "",
+"phone": "",
+"email": "",
+"contact_url": "https://www.cpcweb.org/ (site returned 503 when read)",
+"size": "Not verified; OSM maps a ~6,300 m2 'destination' lot ~120 m from 1000 Shell Blvd (way/138191088) whose owner is unknown (could serve this campus, the LDS building or a park).",
+"sunday_fit": "Sunday services reported at 9:00 and 11:00 am (via search snippet, third-party directories). Lot busy until ~12:30 pm.",
+"concerns": "Service overlap; next to the LDS meetinghouse; Foster City Saturday CFM exists.",
+"sources": [
+"https://learnofchrist.com/churches/california/foster-city/central-peninsula-church-d162cbbb (via search snippet)",
+"https://www.openstreetmap.org/way/138191088 (read via Nominatim API)"
+],
+"why": "Possibly large shared lot, but Sunday services overlap.",
+"region": "San Mateo / Foster City",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f28",
+"n": 113
+},
+{
+"rank": 29,
+"name": "St. Timothy Catholic Church & School",
+"address": "1515 Dolan Ave., San Mateo, CA 94401",
+"city": "San Mateo (North Central)",
+"site_type": "Catholic parish church + school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office (shared with St. Luke, Foster City)",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "(650) 342-2468",
+"email": "massintentions@sttims.us (mass-intention address on site)",
+"contact_url": "https://sttims.us/",
+"size": "Not verified; OSM shows the school as a point.",
+"sunday_fit": "Sunday Masses 10:30 am (English) and 12:30 pm (Spanish); Sat. 4:00 pm. Lot busy ~10 am-1:45 pm, the core of market hours.",
+"concerns": "Mid-day Mass conflict; residential; close to the Sunday Downtown San Mateo CFM; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://sttims.us/",
+"https://sfarch.org/facility/saint-timothy-parish/"
+],
+"why": "Mid-day Sunday Masses and nearness to an existing Sunday downtown market.",
+"region": "San Mateo / Foster City",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f29",
+"n": 114
+},
+{
+"rank": 30,
+"name": "St. Bartholomew Catholic Church",
+"address": "600 Columbia Dr., San Mateo, CA 94402",
+"city": "San Mateo (west hills)",
+"site_type": "Catholic parish church + lot",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "650-347-0701",
+"email": "",
+"contact_url": "https://www.barts.org/",
+"size": "Not verified; not found in OSM; website blocked to automated reading.",
+"sunday_fit": "Sunday 9 am, 11 am, 3 pm, 5 pm; Sat. 5 pm (via search snippet, third-party directories). Busy all day.",
+"concerns": "Western hillside, away from the east/south gap; all-day Masses; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://sfarch.org/facility/saint-bartholomew-parish/",
+"https://catholicmasstime.org/church/st-bartholomews-church/1548 (via search snippet)"
+],
+"why": "All-day Masses in a hillside neighborhood outside the priority gap.",
+"region": "San Mateo / Foster City",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f30",
+"n": 115
+},
+{
+"rank": 31,
+"name": "Church of Jesus Christ of Latter-day Saints - Foster City meetinghouse",
+"address": "1000 Shell Blvd., Foster City, CA 94404 (via search snippet of official unit page)",
+"city": "Foster City",
+"site_type": "LDS meetinghouse",
+"owner": "The Church of Jesus Christ of Latter-day Saints",
+"manager": "Stake president / Church facilities manager",
+"contact_name": "",
+"contact_title": "Facilities manager via stake president",
+"phone": "",
+"email": "",
+"contact_url": "https://www.churchofjesuschrist.org/study/manual/general-handbook/35?lang=eng",
+"size": "OSM maps 'destination' lots of ~1,600 m2 and ~6,300 m2 within ~120 m of this address (ways 138191090, 138191088); ownership not confirmed.",
+"sunday_fit": "Sunday is the main worship day for LDS wards (sacrament meeting times not verified).",
+"concerns": "BLOCKED BY POLICY: General Handbook 35.5.6.1 says Church property may not be used for commercial purposes, including 'buying, selling, or promoting products'; 35.5.x says parking lots should follow these rules. Do not pursue for a vendor market.",
+"sources": [
+"https://www.churchofjesuschrist.org/study/manual/general-handbook/35?lang=eng",
+"https://www.openstreetmap.org/way/138191088 (read via Nominatim API)"
+],
+"why": "LDS handbook bans commercial use of meetinghouses and lots, and Sunday is their worship day.",
+"region": "San Mateo / Foster City",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f31",
+"n": 116
+},
+{
+"rank": 32,
+"name": "San Mateo Hispanic SDA Church",
+"address": "25 S. Humboldt St., San Mateo, CA 94401",
+"city": "San Mateo (downtown/east)",
+"site_type": "Seventh-day Adventist church",
+"owner": "Central California Conference of SDA (parent per eAdventist)",
+"manager": "Pastor per eAdventist",
+"contact_name": "Constantin Cristian Mardarie",
+"contact_title": "Pastor (per eAdventist)",
+"phone": "415-299-5232",
+"email": "",
+"contact_url": "https://www.eadventist.net/search/iframe?locale=en&org=ANP8SE",
+"size": "Not verified; no OSM lot found near the address.",
+"sunday_fit": "Saturday Sabbath school 9:00 am, worship 11:00 am. No Sunday service listed.",
+"concerns": "Likely small urban lot; close to the existing Sunday Downtown San Mateo CFM (222 E. 4th Ave).",
+"sources": [
+"https://www.eadventist.net/search/iframe?locale=en&org=ANP8SE",
+"https://www.cdfa.ca.gov/is/docs/CurrentMrktsCounty.pdf"
+],
+"why": "Sunday is free, but the site is small and near an existing Sunday market.",
+"region": "San Mateo / Foster City",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f32",
+"n": 117
 },
 {
 "rank": 15,
@@ -2488,7 +3236,7 @@
 "tier": 3,
 "why": "",
 "id": "n15",
-"n": 91,
+"n": 118,
 "round": "Round 1"
 },
 {
@@ -2516,7 +3264,7 @@
 "tier": 3,
 "why": "",
 "id": "n16",
-"n": 92,
+"n": 119,
 "round": "Round 1"
 },
 {
@@ -2545,7 +3293,7 @@
 "tier": 3,
 "why": "",
 "id": "n17",
-"n": 93,
+"n": 120,
 "round": "Round 1"
 },
 {
@@ -2572,7 +3320,7 @@
 "tier": 3,
 "why": "",
 "id": "n18",
-"n": 94,
+"n": 121,
 "round": "Round 1"
 },
 {
@@ -2598,7 +3346,7 @@
 "tier": 3,
 "why": "",
 "id": "n19",
-"n": 95,
+"n": 122,
 "round": "Round 1"
 },
 {
@@ -2625,7 +3373,7 @@
 "tier": 3,
 "why": "",
 "id": "n20",
-"n": 96,
+"n": 123,
 "round": "Round 1"
 },
 {
@@ -2652,7 +3400,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2b13",
-"n": 97
+"n": 124
 },
 {
 "rank": 14,
@@ -2679,7 +3427,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2b14",
-"n": 98
+"n": 125
 },
 {
 "rank": 15,
@@ -2705,7 +3453,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2b15",
-"n": 99
+"n": 126
 },
 {
 "rank": 16,
@@ -2732,7 +3480,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2b16",
-"n": 100
+"n": 127
 },
 {
 "rank": 17,
@@ -2758,7 +3506,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2b17",
-"n": 101
+"n": 128
 },
 {
 "rank": 18,
@@ -2785,7 +3533,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2b18",
-"n": 102
+"n": 129
 },
 {
 "rank": 19,
@@ -2811,7 +3559,144 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2b19",
-"n": 103
+"n": 130
+},
+{
+"rank": 16,
+"name": "St. Augustine Catholic Church",
+"address": "3700 Callan Blvd., South San Francisco, CA 94080",
+"city": "South San Francisco (Westborough)",
+"site_type": "Catholic parish church + lot",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Pastor",
+"contact_name": "Rev. Raymund 'Fr. Ray' Reyes",
+"contact_title": "Pastor (website)",
+"phone": "(650) 873-2282",
+"email": "staugustinessf@aol.com",
+"contact_url": "https://www.staugustinessf.org/",
+"size": "Not verified; OSM has the church as a point only.",
+"sunday_fit": "Sunday Masses 7:30, 9:00, 11:00 am, 12:30 pm, 5:30 pm; Sat. vigil 4:30 pm. Busy all day.",
+"concerns": "All-day Mass schedule; Westborough Square (already a candidate) is nearby; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.staugustinessf.org/",
+"https://www.staugustinessf.org/about",
+"https://sfarch.org/facility/saint-augustine-parish/"
+],
+"why": "Large Westborough parish, but Masses fill Sunday from 7:30 am to evening.",
+"region": "North county",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f16",
+"n": 131
+},
+{
+"rank": 21,
+"name": "Mater Dolorosa Catholic Church",
+"address": "1040 Miller Ave., South San Francisco, CA 94080",
+"city": "South San Francisco",
+"site_type": "Catholic parish church (with monastery chapel)",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Pastor / Parish Manager",
+"contact_name": "Rev. Fr. Vito Perrone",
+"contact_title": "Pastor (website contact page)",
+"phone": "(650) 583-4131",
+"email": "contact@mdssf.org",
+"contact_url": "https://www.mdssf.org/contact",
+"size": "OSM polygon for the church/campus ~14,000 m2 (way/102528289); lot breakdown not mapped.",
+"sunday_fit": "Sunday Masses 8:00, 10:00 am, 12:00 noon; Latin Mass 2:00 pm; Byzantine liturgy 8 am in monastery. Busy all day.",
+"concerns": "All-day Sunday liturgies; hillside residential; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.mdssf.org/",
+"https://www.mdssf.org/contact",
+"https://www.openstreetmap.org/way/102528289 (read via Nominatim API)"
+],
+"why": "Large campus but liturgies run from 8 am to mid-afternoon.",
+"region": "North county",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f21",
+"n": 132
+},
+{
+"rank": 23,
+"name": "St. Bruno Catholic Church",
+"address": "555 W. San Bruno Ave., San Bruno, CA 94066",
+"city": "San Bruno",
+"site_type": "Catholic parish church + lots",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "(650) 588-2121",
+"email": "",
+"contact_url": "https://www.saintbrunos.org/",
+"size": "OSM shows several small lots nearby: ~1,570 m2 (83 m, way/1538487236), ~380 m2 x2, ~165 m2; ownership not confirmed.",
+"sunday_fit": "Sunday Masses 8:00 am, 10:00 am (Spanish), 12:00 noon; Sat. 9 am, 4:30 pm vigil, 6 pm (Spanish). Busy through ~1 pm.",
+"concerns": "Lots appear fragmented/small; downtown San Bruno; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.saintbrunos.org/",
+"https://sfarch.org/facility/saint-bruno-parish/",
+"https://www.openstreetmap.org/way/1538487236 (read via Nominatim API)"
+],
+"why": "Small, split lots and Masses through noon.",
+"region": "North county",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f23",
+"n": 133
+},
+{
+"rank": 33,
+"name": "Burlingame SDA Church",
+"address": "707 El Camino Real, Burlingame, CA 94010",
+"city": "Burlingame",
+"site_type": "Seventh-day Adventist church",
+"owner": "Central California Conference of SDA (parent per eAdventist)",
+"manager": "Pastor per eAdventist",
+"contact_name": "Samuel Hsiao",
+"contact_title": "Pastor (per eAdventist)",
+"phone": "650-727-2977",
+"email": "",
+"contact_url": "https://www.eadventist.net/search/iframe?locale=en&org=ANP8CG",
+"size": "Not verified; no OSM lot found near the address.",
+"sunday_fit": "Saturday Sabbath school 9:25 am, worship 10:50 am. No Sunday service listed.",
+"concerns": "In Burlingame, which already has the Sunday Burlingame Fresh Market (Park Rd/Burlingame Ave).",
+"sources": [
+"https://www.eadventist.net/search/iframe?locale=en&org=ANP8CG"
+],
+"why": "Sunday-free church, but in a city that already has a Sunday market.",
+"region": "North county",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f33",
+"n": 134
+},
+{
+"rank": 34,
+"name": "Our Lady of Angels Catholic Church & School",
+"address": "1721 Hillside Dr., Burlingame, CA 94010",
+"city": "Burlingame",
+"site_type": "Catholic parish church + K-8 school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "(650) 347-7768",
+"email": "",
+"contact_url": "https://ola.community/parish",
+"size": "Not verified.",
+"sunday_fit": "Sunday Masses 7:00, 8:30, 10:00, 11:30 am, 6:00 pm; Sat. 8 am & 5 pm.",
+"concerns": "Near the existing Sunday Burlingame market; all-morning Masses; ADSF policy.",
+"sources": [
+"https://ola.community/parish",
+"https://sfarch.org/facility/our-lady-of-angels-parish/"
+],
+"why": "Sunday Masses all morning and an existing Sunday market in town.",
+"region": "North county",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f34",
+"n": 135
 },
 {
 "rank": 15,
@@ -2839,7 +3724,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2c15",
-"n": 104
+"n": 136
 },
 {
 "rank": 16,
@@ -2866,7 +3751,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2c16",
-"n": 105
+"n": 137
 },
 {
 "rank": 17,
@@ -2894,7 +3779,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2c17",
-"n": 106
+"n": 138
 },
 {
 "rank": 18,
@@ -2921,7 +3806,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2c18",
-"n": 107
+"n": 139
 },
 {
 "rank": 19,
@@ -2948,7 +3833,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2c19",
-"n": 108
+"n": 140
 },
 {
 "rank": 20,
@@ -2975,7 +3860,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2c20",
-"n": 109
+"n": 141
 },
 {
 "rank": 21,
@@ -3002,7 +3887,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2c21",
-"n": 110
+"n": 142
 },
 {
 "rank": 22,
@@ -3028,7 +3913,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2c22",
-"n": 111
+"n": 143
 },
 {
 "rank": 23,
@@ -3055,7 +3940,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2c23",
-"n": 112
+"n": 144
 },
 {
 "rank": 24,
@@ -3081,7 +3966,36 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2c24",
-"n": 113
+"n": 145
+},
+{
+"rank": 25,
+"name": "Our Lady of Perpetual Help Church & School",
+"address": "60 Wellington Ave., Daly City, CA 94014",
+"city": "Daly City (Top of the Hill)",
+"site_type": "Catholic parish church + school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Pastor",
+"contact_name": "Rev. Augusto E. Villote",
+"contact_title": "Pastor (parish staff page)",
+"phone": "(650) 755-9786",
+"email": "",
+"contact_url": "https://www.olphparishdc.org/parish-staff",
+"size": "OSM parish polygon ~5,000 m2 (way/375753460); a private ~2,200 m2 lot ~100 m away (way/886816879) and a municipal lot ~150 m away; ownership of private lot unknown.",
+"sunday_fit": "Sunday Masses 7:00, 8:30, 10:00, 11:30 am, 1:00 pm (Spanish), 6:00 pm. Busy all day.",
+"concerns": "Full Sunday schedule; dense Mission St area; ADSF policy. ADSF policy (Financial Policy Manual Sec. K) forbids use of archdiocesan property for purposes not covered by the property-tax exemption except rare/temporary cases, says the exemption does not allow rentals to for-profit organizations, and requires the standard Archdiocesan Occasional Use or Lease form; a weekly for-profit market is therefore unlikely to be approved unless run by/with a nonprofit operator or as a parish activity.",
+"sources": [
+"https://www.olphparishdc.org/mass-schedule",
+"https://www.olphparishdc.org/parish-staff",
+"https://www.openstreetmap.org/way/375753460 (read via Nominatim API)",
+"https://www.openstreetmap.org/way/886816879 (read via Nominatim API)"
+],
+"why": "Six Sunday Masses leave no market window.",
+"region": "Coast & Daly City",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f25",
+"n": 146
 },
 {
 "rank": 11,
@@ -3106,7 +4020,7 @@
 "tier": 3,
 "why": "",
 "id": "s11",
-"n": 114,
+"n": 147,
 "round": "Round 1"
 },
 {
@@ -3133,7 +4047,7 @@
 "tier": 3,
 "why": "",
 "id": "s14",
-"n": 115,
+"n": 148,
 "round": "Round 1"
 },
 {
@@ -3159,7 +4073,7 @@
 "tier": 3,
 "why": "",
 "id": "s15",
-"n": 116,
+"n": 149,
 "round": "Round 1"
 },
 {
@@ -3185,7 +4099,7 @@
 "tier": 3,
 "why": "",
 "id": "s19",
-"n": 117,
+"n": 150,
 "round": "Round 1"
 },
 {
@@ -3213,7 +4127,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2m12",
-"n": 118
+"n": 151
 },
 {
 "rank": 13,
@@ -3239,7 +4153,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2m13",
-"n": 119
+"n": 152
 },
 {
 "rank": 14,
@@ -3266,7 +4180,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2m14",
-"n": 120
+"n": 153
 },
 {
 "rank": 15,
@@ -3293,7 +4207,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2m15",
-"n": 121
+"n": 154
 },
 {
 "rank": 18,
@@ -3320,7 +4234,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2m18",
-"n": 122
+"n": 155
 },
 {
 "rank": 19,
@@ -3347,7 +4261,7 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2m19",
-"n": 123
+"n": 156
 },
 {
 "rank": 20,
@@ -3373,6 +4287,113 @@
 "tier": 3,
 "round": "Round 2",
 "id": "r2m20",
-"n": 124
+"n": 157
+},
+{
+"rank": 27,
+"name": "Peninsula Covenant Church",
+"address": "3560 Farm Hill Blvd., Redwood City, CA 94061",
+"city": "Redwood City",
+"site_type": "Evangelical Covenant church campus",
+"owner": "Peninsula Covenant Church (not verified)",
+"manager": "Church office",
+"contact_name": "",
+"contact_title": "Church office",
+"phone": "650-365-8094",
+"email": "info@wearepcc.com",
+"contact_url": "https://wearepcc.com/",
+"size": "Not verified; OSM church polygon ~1,100 m2 (way/240427366), no lot mapped nearby.",
+"sunday_fit": "Sunday services 9:00 and 10:45 am. Lot busy until ~12:15 pm; a 12:30-4 market might fit.",
+"concerns": "Residential Farm Hill area next to Canada College (already a candidate); Mass/service overlap.",
+"sources": [
+"https://wearepcc.com/",
+"https://www.openstreetmap.org/way/240427366 (read via Nominatim API)"
+],
+"why": "Two morning services conflict with standard market hours.",
+"region": "Redwood City / south",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f27",
+"n": 158
+},
+{
+"rank": 35,
+"name": "St. Raymond Catholic Church & School",
+"address": "1100 Santa Cruz Ave., Menlo Park, CA 94025",
+"city": "Menlo Park",
+"site_type": "Catholic parish church + school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "(650) 323-1755",
+"email": "",
+"contact_url": "https://straymondmp.org/",
+"size": "Not verified.",
+"sunday_fit": "Sunday Masses 8:00, 10:00 am, 5:00 pm; Sat. 5:00 pm.",
+"concerns": "Menlo Park already has the Sunday Chestnut St. market; ADSF policy.",
+"sources": [
+"https://straymondmp.org/",
+"https://sfarch.org/facility/saint-raymond-parish/"
+],
+"why": "Too close to the existing Sunday Menlo Park market.",
+"region": "Redwood City / south",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f35",
+"n": 159
+},
+{
+"rank": 36,
+"name": "St. Charles Catholic Church & School",
+"address": "880 Tamarack Ave., San Carlos, CA 94070",
+"city": "San Carlos",
+"site_type": "Catholic parish church + school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Pastor ('Fr. Roy' per website)",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "650-591-7349",
+"email": "",
+"contact_url": "https://www.stcharlesparish.org/",
+"size": "Not verified.",
+"sunday_fit": "Sunday Masses 8:30 and 11:00 am; Sat. 5:00 pm (schedule shown on the linked St. Matthias site).",
+"concerns": "San Carlos already has the Sunday Laurel St. market; website lists a Parish Festival (event experience).",
+"sources": [
+"https://www.stcharlesparish.org/",
+"https://www.stmatthiasparish.org/"
+],
+"why": "Inside a city that already has a Sunday market.",
+"region": "Redwood City / south",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f36",
+"n": 160
+},
+{
+"rank": 37,
+"name": "Immaculate Heart of Mary Catholic Church & School",
+"address": "1040 Alameda de las Pulgas, Belmont, CA 94002",
+"city": "Belmont",
+"site_type": "Catholic parish church + school",
+"owner": "Roman Catholic Archbishop of San Francisco, a corporation sole (ADSF financial policy manual lists parishes under this corporation)",
+"manager": "Parish office",
+"contact_name": "",
+"contact_title": "Parish office",
+"phone": "650-593-6157",
+"email": "",
+"contact_url": "http://ihmbelmont.org",
+"size": "Not verified; website blocked to automated reading.",
+"sunday_fit": "Sunday Mass times not read from the parish site (blocked); verify.",
+"concerns": "Belmont already has the Sunday market at 1201 El Camino Real; ADSF policy.",
+"sources": [
+"https://sfarch.org/facility/immaculate-heart-of-mary-parish/"
+],
+"why": "Too close to the existing Sunday Belmont market.",
+"region": "Redwood City / south",
+"tier": 3,
+"round": "Round 3 (faith sites)",
+"id": "r3f37",
+"n": 161
 }
 ]

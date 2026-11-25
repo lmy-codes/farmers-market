@@ -122,36 +122,32 @@ def resolve(key):
     if key not in S: raise SystemExit(f'Unknown source key: {key}')
     return S[key]
 
-src = ''.join((H / f'part{i}.html').read_text() for i in (1, 2, 3))
-src = re.sub(r'\{\{tel:(\w+)\}\}', lambda m: TEL[m.group(1)], src)
-
-used_total = set()
-def process_block(block):
-    order = []
-    def rep(m):
-        key = m.group(1)
-        url, title = resolve(key)
-        if url not in order: order.append(url)
-        used_total.add(url)
-        n = order.index(url) + 1
-        return f'<a class="cite" href="{html.escape(url)}">{n}</a>'
-    body = re.sub(r'\{\{([\w:.\-]+)\}\}', rep, block)
-    titles = {}
-    for k in re.findall(r'\{\{([\w:.\-]+)\}\}', block):
-        u, t = resolve(k); titles[u] = t
-    if order:
-        items = ''.join(f'<li><span class="st">{html.escape(titles[u])}</span><br><a href="{html.escape(u)}">{html.escape(u)}</a></li>' for u in order)
-        body = body.rstrip()
-        body = re.sub(r'(</section>|</div>)\s*$', lambda m: f'<div class="sources"><h4>Sources</h4><ol>{items}</ol></div>' + m.group(1), body)
-    return body
-
-# split into top-level blocks: <section ...>...</section> or <div class="part|quiz">...</div>
-blocks = re.split(r'(?=<section |<div class="part"|<div class="quiz")', src)
-out = ''.join(process_block(b) if '{{' in b else b for b in blocks)
-
-css = (H / 'handbook.css').read_text()
-doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Running a Certified Farmers’ Market in San Mateo County</title>
+def build(parts, out_html, title, extra=None):
+    if extra: S.update(extra)
+    src = ''.join((H / p).read_text() for p in parts)
+    src = re.sub(r'\{\{tel:(\w+)\}\}', lambda m: TEL[m.group(1)], src)
+    used_total = set()
+    def process_block(block):
+        order = []
+        def rep(m):
+            url, title_ = resolve(m.group(1))
+            if url not in order: order.append(url)
+            used_total.add(url)
+            return f'<a class="cite" href="{html.escape(url)}">{order.index(url) + 1}</a>'
+        body = re.sub(r'\{\{([\w:.\-]+)\}\}', rep, block)
+        titles = {resolve(k)[0]: resolve(k)[1] for k in re.findall(r'\{\{([\w:.\-]+)\}\}', block)}
+        if order:
+            items = ''.join(f'<li><span class="st">{html.escape(titles[u])}</span><br><a href="{html.escape(u)}">{html.escape(u)}</a></li>' for u in order)
+            body = re.sub(r'(</section>|</div>)\s*$', lambda m: f'<div class="sources"><h4>Sources</h4><ol>{items}</ol></div>' + m.group(1), body.rstrip())
+        return body
+    blocks = re.split(r'(?=<section |<div class="part"|<div class="quiz")', src)
+    out = ''.join(process_block(b) if '{{' in b else b for b in blocks)
+    css = (H / 'handbook.css').read_text()
+    doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{html.escape(title)}</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>{css}</style></head><body>{out}</body></html>"""
-(H / 'handbook.html').write_text(doc)
-print('sources used:', len(used_total))
+    (H / out_html).write_text(doc)
+    print(out_html, 'sources used:', len(used_total))
+
+if __name__ == '__main__':
+    build(['part1.html', 'part2.html', 'part3.html'], 'handbook.html', 'Running a Certified Farmers’ Market in San Mateo County')

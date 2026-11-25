@@ -3,3 +3,4 @@ build/directory.html
 node_modules/
 .DS_Store
 build/handbook/handbook.html
+build/handbook/brief_built.html
