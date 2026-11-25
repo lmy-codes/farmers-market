@@ -1,6 +1,6 @@
 # Peninsula Sunday Market Study
 
-Research and pitch materials for starting a Sunday certified farmers' market around San Mateo, CA. The plan: our team finds the site and runs the market, and a certified-producer partner holds the market certificate and brings the farmers. Research date: **Nov 22, 2026**.
+Research and pitch materials for starting certified farmers' markets around San Mateo, CA. **Sunday is the first target; other days are now in scope too** (see `research/11_Multi_Day_Expansion.md`). The plan: our team finds the site and runs the market, and a certified-producer partner holds the market certificate and brings the farmers. Research date: **Nov 22, 2026**.
 
 ## Start here
 

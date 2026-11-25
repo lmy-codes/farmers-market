@@ -89,6 +89,7 @@
 8. Which grant was he thinking of?
 9. How will we handle his prices compared with other farmers at our own markets?
 10. Timeline: which market first, and when?
+11. **Other days:** which days are you and your vendors free? Have you run weekday or evening markets, and how did they do? (Monday and Friday have no markets anywhere in San Mateo County.)
 
 ---
 
