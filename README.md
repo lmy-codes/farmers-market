@@ -11,6 +11,8 @@ Research and pitch materials for starting a Sunday certified farmers' market aro
 | [`reports/03_Compliance_Handbook.pdf`](reports/03_Compliance_Handbook.pdf) | **Start here if you are new.** 53-page beginner’s handbook on every legal and compliance requirement: market certification, farmer rules, scales, food safety, CalFresh/EBT, fines and real enforcement stories, business setup, nonprofit route, sales tax, contracts, insurance, hiring, site permits, and records. 132 linked original sources; includes a launch checklist, compliance calendar, contact list, glossary and quizzes | Whole team |
 | [`decks/01_Farmer_Partner_Pitch.pptx`](decks/01_Farmer_Partner_Pitch.pptx) ([PDF](decks/01_Farmer_Partner_Pitch.pdf)) | 11-slide pitch to the farmer partner | Farmer partner meeting |
 | [`decks/02_Landlord_Pitch.pptx`](decks/02_Landlord_Pitch.pptx) ([PDF](decks/02_Landlord_Pitch.pdf)) | 6-slide proposal for property owners. Fill in `[Property name]` and the rent terms before sending | Site owners and managers |
+| [`notes/2026-11_Call_with_Jerry_Partner.md`](notes/2026-11_Call_with_Jerry_Partner.md) | Notes from the first call with Jerry (our partner, not Jerry Lami of WCFMA): his proposed deal, numbers, expectations, and what it means for us | Our team |
+| [`outreach/Email_Templates_Site_Owners.md`](outreach/Email_Templates_Site_Owners.md) | Email templates for landlords, public agencies, churches, plus a follow-up | Our team, for outreach |
 | [`data/Sunday_Market_Sites_Contacts.xlsx`](data/Sunday_Market_Sites_Contacts.xlsx) | Call tracker: all 124 sites, plus Status, Date contacted and Notes columns | Our team |
 | [`web/Peninsula_Sunday_Market_Study.html`](web/Peninsula_Sunday_Market_Study.html) | Interactive version with a searchable site directory. Open it in a browser. | Anyone |
 
@@ -31,6 +33,8 @@ Research and pitch materials for starting a Sunday certified farmers' market aro
 reports/   PDF reports (analysis, site directory, compliance handbook)
 decks/     Slide decks (.pptx) with PDF exports
 data/      sites.json / sites.csv / call-tracker .xlsx
+notes/     Partner call notes
+outreach/  Email templates for site outreach
 research/  Full research notes with source URLs, one per research area
 web/       Interactive HTML version of the report
 build/     Scripts that regenerate the PDFs and decks (handbook source in build/handbook/)
